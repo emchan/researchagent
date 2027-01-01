@@ -38,5 +38,6 @@ All commits are `git -C <repo> rev-parse HEAD` as of 2026-12-08/09; accessed dat
 | tensorrt-llm | 1cebe64b248006ae552b5647afd28d935dcc17ca | 2026-12-07 | NVIDIA license mix (LICENSE) | CUDA (XQA cubins, FMHA v2 host wrappers; noted) |
 | tensorflow | 9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf | 2026-11-30 | Apache-2.0 (LICENSE) | TFLite CL/OpenCL kernels catalogued in kernels.md; not excerpted here (not-checked) |
 | Megatron-LM | 7f4f86c2d878cd7abb72f9de4350a07b039af803 | 2026-12-05 | NVIDIA (per-file; LICENSE) | Python-level fusions (noted) |
-| linux | 292ac9b693fa0ccb541abb54c60a8507507ce364 | 2026-12-06 | GPL-2.0 (COPYING) | Accelerator driver (drivers/accel/; cross-ref drivers.md) |</div>
+| linux | 292ac9b693fa0ccb541abb54c60a8507507ce364 | 2026-12-06 | GPL-2.0 (COPYING) | Accelerator driver (drivers/accel/; cross-ref drivers.md) |
+</div>
 **Tag legend.** `verified` = read in source at the named commit. `abridged` = excerpt shortened (boundaries marked). `not-checked` = family/backend combination not examined in this pass. `no-snippet-found` = searched, nothing source-present in the clones. `inferred` = conclusion drawn from source structure, not from a comment. `reported` = upstream comment/doc claim, not independently verified. `unverified` = seen but not cross-checked.

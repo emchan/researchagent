@@ -11,7 +11,8 @@ Verification / Table 14 — method taxonomy
 | Verifier-gated scoring | reward integrity vs hacking | TB 4.1 hardening; AKA gated checks | verifier false pos/neg remain |
 | Formal proof (Lean) | theorem-level correctness | RTL-BenchLS, LeanHardware, tensorverify domain | specification correctness is assumed |
 | Human review | judgment, safety, remediation ownership | medical signing; security disclosure; finance gates | cost; inter-rater variance |
-| Production outcomes | real-world value | JPMorgan use-case counts; support resolutions | attribution; survivorship |</div>
+| Production outcomes | real-world value | JPMorgan use-case counts; support resolutions | attribution; survivorship |
+</div>
 <div class="takeaways"><strong>Takeaways — verification</strong>
 
 - Map every score to the verification layer that produced it; "verified" without a layer is meaningless.

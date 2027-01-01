@@ -15,7 +15,8 @@ Gaps are cells where a backend has **no dedicated kernel** (`—`) or only deleg
 | OpenCL | pool, allreduce, optimizer step | OpenCL has no dedicated pooling/collective/optimizer kernels in these clones. |
 | Vulkan | allreduce (otherwise very complete) | Only collectives is missing — everything else is covered by the 206 shaders. |
 | MUSA (Moore Threads) | linear attention, collectives, optimizer step; mostly delegates to muDNN | MUSA ships only mudnn.cu + a few SGLang kernels; most work goes through the cuDNN→muDNN shim. |
-| NPU / CANN (Huawei) | no dedicated kernels for many families — everything is an ACLNN graph call | NPU inference delegates to the vendor runtime rather than hand-written kernels. |</div>
+| NPU / CANN (Huawei) | no dedicated kernels for many families — everything is an ACLNN graph call | NPU inference delegates to the vendor runtime rather than hand-written kernels. |
+</div>
 <a id="how-gaps-can-be-filled"></a>
 ## How gaps can be filled [#](#how-gaps-can-be-filled)
 Two complementary paths: **substitution** (reuse an existing kernel or vendor runtime) and **AI-assisted authoring** (adapt a reference kernel, or write one from scratch with LLM help). For each gap below, both are sketched.

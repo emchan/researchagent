@@ -22,5 +22,6 @@ For the traced end-to-end NCCL/RCCL call path — framework (c10d) → enqueue/p
 | SGLang shm | SGLang project | CPU, GPU staging | Shared-memory all-gather/reduce-scatter for CPU and small messages | SGLang data parallel |
 | PyTorch c10d | Meta/PyTorch | CUDA, ROCm, CPU, XPU, others | Process groups over NCCL/RCCL/Gloo/MPI/UCC; symmetric memory; FSDP/DTensor | PyTorch, DeepSpeed, Transformers, Diffusers, vLLM, SGLang |
 | XLA collectives | Google/OpenXLA | GPU, TPU, CPU | CollectiveOps lowered to NCCL/oneCCL/RCCL or TPU ICI; Triton all-reduce/all-gather emitters | JAX, TensorFlow |
-| Neuron collectives | AWS | Trainium/Inferentia, EFA | Neuron SDK collective primitives exposed through PyTorch/XLA | TGI Neuron, Transformers Neuron, Diffusers Neuron |</div>
+| Neuron collectives | AWS | Trainium/Inferentia, EFA | Neuron SDK collective primitives exposed through PyTorch/XLA | TGI Neuron, Transformers Neuron, Diffusers Neuron |
+</div>
 A useful distinction: **NCCL, RCCL, oneCCL, HCCL and Habana CCL are libraries you link**; **MSCCL is a modified NCCL runtime**, not a drop-in library; **DeepEP and NVSHMEM are communication runtimes for expert dispatch and one-sided memory**; **Gloo, MPI and UCC are host-first fallbacks**; **PyTorch c10d and XLA are the framework-level abstraction** above all of them.

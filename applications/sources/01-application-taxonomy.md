@@ -12,7 +12,8 @@ Application taxonomy / Table 2 — status × stakes
 | Deep research | yes | yes | yes | yes | low–medium (cited output) | review of citations/claims |
 | Hardware design (RTL) | limited | yes | yes | yes | high (tapeout cost) | expert review + formal checks |
 | Coding agents | yes | yes | yes | yes | medium (merged code) | PR review; CI gates |
-| Security-bug finding | vendor tooling | yes | yes | yes | high (disclosure) | maintainer validation; responsible disclosure |</div>
+| Security-bug finding | vendor tooling | yes | yes | yes | high (disclosure) | maintainer validation; responsible disclosure |
+</div>
 A realistic workflow in every domain follows the same spine — *gather evidence → analyze → challenge assumptions → test sensitivity → produce supported conclusions → route exceptions and irreversible decisions to accountable humans* — with the domain-specific correctness checks inserted at each step. The two worked flow diagrams below (financial risk, security bugs) show the pattern; the per-domain sections give the checks.
 
 Application taxonomy / Figure 1 — financial-risk workflow (human gates marked)

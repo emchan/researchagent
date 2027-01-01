@@ -15,5 +15,6 @@ Llama 3 405B pre-training (16,384 H100s, 54-day snapshot): **466 job interruptio
 | NCCL watchdog timeouts | 7 | 1.7% | the catch-all symptom class (§4) |
 | Silent data corruption | 6 | 1.4% | counted separately from HBM3 faults |
 | GPU thermal interface + sensor | 6 | 1.4% | temperature fluctuations affect throughput |
-| SSD / PSU / chassis / IO board / CPU / system memory | 14 | 3.3% | the long tail |</div>
+| SSD / PSU / chassis / IO board / CPU / system memory | 14 | 3.3% | the long tail |
+</div>
 Cross-checks: MegaScale (10k+ GPUs) found >90% of exceptions auto-detected/located/recovered, and identified **computational stragglers** — specific hosts taking ~10% longer on identical forward compute, consistently across experiments, i.e. hardware-inherent, not software; removing them recovered ~0.7% MFU. Epoch AI's reading of the same census: ~2,100 GPU-days (~50,000 GPU-hours) between failures at 16k-GPU scale. The lesson from both papers is the same: **the fault rate is a fact of life at scale; the surviving variable is mean-time-to-recovery, not fault avoidance.**

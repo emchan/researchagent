@@ -102,16 +102,22 @@ reproducible; text description alone is not.
 <li>The Undo experiment is the proof: with a deterministic recording the agents fixed a GDB use-after-free first try; without it they failed every time.</li>
 </ul></div>
 
-- **Sources (orientation):** agentrr (github.com/ip174/agentrr, github.com/prhks/agentrr);
-  Chronicle (ACL 2026 Realm, aclanthology.org/2026.realm.1.71); AgentRewind (arXiv 2608.14380);
-  "Measuring Session State Recovery for Crashed LLM Agents" (arXiv 2612.00477); PromptCrash
-  (arXiv 2612.18011); SynDebug / "Causal Attribution Meets Impact-aware Verification" (EMNLP 2026
-  Findings); AutoCrashFL (SAP HANA, coinse 2026); netcore-lldb (github.com/cadneowl/netcore-lldb);
-  Meziantou "Analyzing a .NET crash dump with an AI agent" (2026-11); bytesavant "From Crash Dump to
-  Root Cause" (2026-07); VS Code docs "Debug a runtime failure with an agent and the debugger";
-  Undo.io "We Let AI Debug a GDB Crash" (2025-11); Crab agent-sandbox turn checkpoint/restore
-  (Ra13s technical-knowledgebase); Daytona "Searching Over Sandbox States" (2026-09); LangGraph
-  checkpointers docs; Chidori "Checkpoint & Replay"; "Record and Replay Methods for SE
-  Reproducibility" (ACM REP 2026, rr/Flashback/DoublePlay taxonomy). Cross-links: academy ch17
-  (agent harnesses), ch11 (gVisor/UML isolation), llm numerics note (non-associativity → why
-  replay must record, not re-sample), hwaccel hw-dependent-bugs note (timing races need recording).
+- **Sources (orientation):**
+- agentrr (github.com/ip174/agentrr, github.com/prhks/agentrr)
+- Chronicle (ACL 2026 Realm, aclanthology.org/2026.realm.1.71)
+- AgentRewind (arXiv 2608.14380)
+- "Measuring Session State Recovery for Crashed LLM Agents" (arXiv 2612.00477)
+- PromptCrash (arXiv 2612.18011)
+- SynDebug / "Causal Attribution Meets Impact-aware Verification" (EMNLP 2026 Findings)
+- AutoCrashFL (SAP HANA, coinse 2026)
+- netcore-lldb (github.com/cadneowl/netcore-lldb)
+- Meziantou "Analyzing a .NET crash dump with an AI agent" (2026-11)
+- bytesavant "From Crash Dump to Root Cause" (2026-07)
+- VS Code docs "Debug a runtime failure with an agent and the debugger"
+- Undo.io "We Let AI Debug a GDB Crash" (2025-11)
+- Crab agent-sandbox turn checkpoint/restore (Ra13s technical-knowledgebase)
+- Daytona "Searching Over Sandbox States" (2026-09)
+- LangGraph checkpointers docs
+- Chidori "Checkpoint & Replay"
+- "Record and Replay Methods for SE Reproducibility" (ACM REP 2026, rr/Flashback/DoublePlay taxonomy).
+- **Cross-links:** academy ch17 (agent harnesses), ch11 (gVisor/UML isolation), llm numerics note (non-associativity → why replay must record, not re-sample), hwaccel hw-dependent-bugs note (timing races need recording).

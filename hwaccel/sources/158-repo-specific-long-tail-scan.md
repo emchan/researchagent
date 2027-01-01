@@ -46,7 +46,8 @@ Per README step 13, the following long-tail names are checked against source. St
 | ssm / ssm-conv / ssm-scan / mamba | source-present | §LIN-3, §LIN-7 |
 | wkv | source-present | §LIN-2 |
 | dsv4-hc | source-present | §LIN-11 |
-| DRM_ACCEL / DRM_IOCTL_ACCEL | source-present (driver) | linux drivers/accel/drm_accel.c (§DRIVER-1); canonical driver details in drivers.md |</div>
+| DRM_ACCEL / DRM_IOCTL_ACCEL | source-present (driver) | linux drivers/accel/drm_accel.c (§DRIVER-1); canonical driver details in drivers.md |
+</div>
 **Note on `hisparse`:** searched the clones for `hisparse` as a file/symbol; no match found under that exact name. The sparse-attention functionality it likely refers to is source-present under other names (§SPARSE: lightning-indexer, fattn-sparse, flash_attn_sparse_compact, minimax_sparse_ops). Recorded as `no-snippet-found` for the literal name, `unverified` for the alias hypothesis — not invented.
 
 <a id="lt-1-llamacpp-cuda-fwht-fwhtcu"></a>

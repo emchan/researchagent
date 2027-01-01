@@ -5,7 +5,7 @@ below hides table rows across this section as you type. Era bands are structural
 generations already documented in the compute / memory / interconnect chapters), not new measurements.</p>
 <label>Year: <strong id="evo-year">2024</strong>
 <input type="range" id="evo-range" min="2020" max="2028" value="2024" step="1"></label>
-<div class="chart-wrap" style="height:220px"><canvas id="evo-tl-canvas" role="img" aria-label="Co-evolution timeline of compute, memory and interconnect generations by year"></canvas></div>
+<div class="chart-wrap" style="height:220px"><canvas id="evo-tl-canvas" style="width:100%;height:100%;display:block" role="img" aria-label="Co-evolution timeline of compute, memory and interconnect generations by year"></canvas></div>
 </div>
 <script>
 (function(){

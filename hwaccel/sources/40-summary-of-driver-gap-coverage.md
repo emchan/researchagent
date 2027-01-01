@@ -14,4 +14,5 @@
 | Neuron | 3 projects (tgi, transformers, diffusers) | 8 (runtime-delegated) | Kernel catalog not applicable |
 | MUSA | 2 projects (sglang, llama-cpp) | 7 (most backends) | Most kernel families |
 | WebGPU | 1 project (llama-cpp) | 10 (most backends) | Almost no dedicated kernels |
-| DirectML | 1 project (directml) | 11 (all others) | DML device graph only |</div>
+| DirectML | 1 project (directml) | 11 (all others) | DML device graph only |
+</div>

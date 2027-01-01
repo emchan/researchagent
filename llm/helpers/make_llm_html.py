@@ -126,6 +126,14 @@ const paramValues = [
   671, 235, '—'
 ];
 
+// Chart.js loads from a CDN; degrade gracefully when it is blocked (CSP/offline)
+if(window.Chart){
+var __t=document.documentElement.getAttribute('data-theme');
+var __llmDark=__t==='dark'||(__t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+var __llmGrid=__llmDark?'#2a3550':'#d6deef';
+Chart.defaults.color=__llmDark?'#e8ecf5':'#17203a';
+Chart.defaults.borderColor=__llmGrid;
+
 const chart = new Chart(document.getElementById('param-growth-chart'), {
   type: 'bar',
   data: {
@@ -142,7 +150,7 @@ const chart = new Chart(document.getElementById('param-growth-chart'), {
     maintainAspectRatio: false,
     indexAxis: 'y',
     scales: {
-      y: { beginAtZero: true, max: 2000, grid: { color: '#eee' } },
+      y: { beginAtZero: true, max: 2000, grid: { color: __llmGrid } },
       x: { ticks: { callback: v => (v === '-' ? '—' : Math.round(v) + 'B') } },
     },
     plugins: { legend: { display: false } },
@@ -175,12 +183,13 @@ const chartBench = new Chart(document.getElementById('benchmark-performance-char
     maintainAspectRatio: false,
     indexAxis: 'x',
     scales: {
-      x: { grid: { color: '#eee' } },
+      x: { grid: { color: __llmGrid } },
       y: { beginAtZero: true, max: 100, ticks: { stepSize: 10 } },
     },
     plugins: { legend: { labels: { display: true, usePointStyle: true } }, crossing: { color: 'rgba(0,0,0,.2)' } },
   },
 });
+} /* end if(window.Chart) */
 
 // ============================================================
 // INTERACTIVE CARD HOVER REVEALS

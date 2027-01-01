@@ -28,7 +28,8 @@ Legend: **S** = source-present snippet excerpted in this atlas (section ref); **
 | Collectives | S (COLL-1,3,4,5) | S (COLL-2) | v (oneCCL) | s (distributed.py) | — | — | — | — | — | s (Gloo/MPI) | c (XLA) | v (HCCL) | — |
 | Optimizer step | S (OPT-1,2) | s | S (OPT-1) | — | v (MPS) | — | — | S (OPT-1) | — | S (OPT-2) | c | v (LAMB/Lion) | — |
 | Convolution / pooling / im2col | S (CONV-1) | v (MIOpen/CK) | s | — | v (MPS) | v | s (conv2d.wgsl) | s | s | s (oneDNN) | c (XLA) | v | — |
-| Long tail (fwht/snake/softcap/...) | S (LT-1..8) | s | s | — | s | — | s | s | s | — | — | — | — |</div>
+| Long tail (fwht/snake/softcap/...) | S (LT-1..8) | s | s | — | s | — | s | s | s | — | — | — | — |
+</div>
 **Reading the table.** A cell marked **S** has at least one snippet excerpted in this atlas (section ref given). **s** means source files exist (verified by inventory) but the body was not excerpted here (`not-checked`). **v** means the operation is delegated to a vendor runtime (cuBLAS/cuDLNN/MIOpen/oneDNN/ACLNN/DirectML.dll/MPS) — no hand-written kernel source in the clone. **c** means compiler/graph fusion only (XLA/Inductor/Triton compiler/runtime graph), no source kernel. **—** means no-snippet-found in the clones for that family × backend. This is *coverage of this atlas*, not a claim that a backend lacks the operation (vendor delegation may implement it in binary).
 
 <a id="per-backend-structural-comparison"></a>
@@ -45,7 +46,8 @@ Legend: **S** = source-present snippet excerpted in this atlas (section ref); **
 | Memory hierarchy | global→smem→registers/TMEM | global→LDS→registers | global→slm→registers | global→smem→registers (block) | device→threadgroup→thread | storage→workgroup@ | device→workgroup@ | global→local→private | global→L1/L2→AMX tile | HBM→VMEM→SMEM | HBM→AI core |
 | Sync | mbarrier, __syncthreads, clusters | LDS barrier, wavefront | SYCL group barrier / named barrier (findings #4) | tl.debug_barrier | threadgroup barrier | workgroup barrier | subgroup barrier | workgroup barrier | OpenMP | compiler-managed | ACLNN stream |
 | Numeric | FP32 acc; TF32/BF16/FP8/FP4 | FP32 acc; BF16/FP8 | FP32 acc; BF16/FP8 | FP32 acc; MX formats | FP32/FP16 acc | f32 acc | float acc | FP32/DP4A int | FP32/BF16 (AMX) | FP32 acc | FP32/BF16/INT8 |
-| Version sensitivity | high (arch-specific kernels) | high (CDNA/RDNA gating) | medium (ICX version; findings #4 named barrier needs IGC>=2.36) | medium (Triton release drift) | medium (OS/GPU) | low-medium | medium | medium | medium (AMX availability) | medium | high (CANN version) |</div>
+| Version sensitivity | high (arch-specific kernels) | high (CDNA/RDNA gating) | medium (ICX version; findings #4 named barrier needs IGC>=2.36) | medium (Triton release drift) | medium (OS/GPU) | low-medium | medium | medium | medium (AMX availability) | medium | high (CANN version) |
+</div>
 **Not compared (no measured evidence):** speed, occupancy, achieved bandwidth/FLOPS. Per README, no backend is ranked and no speedup is inferred. Structural differences above are source-present; performance differences would require measured benchmarks (none presented here).
 
 <a id="gaps-unsupported-missing-not-checked"></a>

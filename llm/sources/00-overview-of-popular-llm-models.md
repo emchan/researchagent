@@ -66,8 +66,9 @@ A Large Language Model is fundamentally a statistical function that maps sequenc
 | Multi-head attention | MHA = Concat(head_1 … head_h) · W_O | Heads run in parallel on different subspaces, then are re-mixed by one output projection. |
 | Residual connection | y = x + Sublayer(x) | The sublayer learns a correction to its input; the identity path stabilises deep stacks. |
 | Normalization (RMSNorm) | RMSNorm(x) = x / RMS(x) · γ | Rescales activations to unit RMS (no mean subtraction); pre-norm placement is the modern default. |
-| Next-token prediction | p(y_t \| y_ | Final logits z_t over the vocabulary give the next-token distribution. |
-| Cross-entropy loss | L = −Σ log p(y_t \| y_ | Training maximizes likelihood of the true next tokens; perplexity is its exponential. |</div>
+| Next-token prediction | p(y_t \| y_{&lt;t}) | Final logits z_t over the vocabulary give the next-token distribution. |
+| Cross-entropy loss | L = −Σ log p(y_t \| y_{&lt;t}) | Training maximizes likelihood of the true next tokens; perplexity is its exponential. |
+</div>
 
 **Key concepts:** Transformers stack N transformer layers, each with multi-head self-attention + FFN + residual connections. During training, the model minimizes cross-entropy loss over next-token predictions on a massive corpus (e.g., 100s of billions of tokens). At inference time, it generates text autoregressively — one token at a time.
 

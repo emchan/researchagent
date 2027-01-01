@@ -12,4 +12,5 @@
 | TensorFlow | XLA CollectiveOps, tf.distribute | All-reduce, all-gather, reduce-scatter, all-to-all | NCCL, oneCCL, RCCL, TPU runtime | XLA:GPU emits Triton all-reduce (a8856ffe) and AllGather (ff4121e6) |
 | JAX | jax.shard_map / pjit, XLA | All-reduce, all-gather, reduce-scatter, all-to-all | NCCL (GPU plugin), TPU ICI, Gloo/MPI (CPU) | Collectives are compiler-inserted, not user calls |
 | llama.cpp | Optional GGML_CUDA_NCCL / GGML_HIP_RCCL; RPC for tensor splitting | All-reduce where enabled | NCCL, RCCL | Most multi-GPU use is layer splitting, not collectives |
-| CUTLASS | examples/distributed/ | Device-initiated all-reduce over TMA/NVLink | Hand-written NVLink/TMA path | Not a general collective library; shows the primitive |</div>
+| CUTLASS | examples/distributed/ | Device-initiated all-reduce over TMA/NVLink | Hand-written NVLink/TMA path | Not a general collective library; shows the primitive |
+</div>

@@ -19,4 +19,5 @@
 | Hugging Face | 8 | 5 | llama-cpp, tgi, transformers | webgpu, neuron, amx, metal |
 | TensorFlow (Google) | 7 | 1 | tensorflow | opencl, vulkan, metal |
 | Microsoft (outlook) | 7 | 5 | sglang, deepspeed, ascend-pytorch, vllm | cuda, xpu, hccl, musa |
-| Red Hat | 6 | 1 | llama-cpp | vulkan |</div>
+| Red Hat | 6 | 1 | llama-cpp | vulkan |
+</div>

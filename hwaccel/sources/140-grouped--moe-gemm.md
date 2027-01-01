@@ -194,10 +194,10 @@ The official Triton tutorial for grouped GEMM (the MoE pattern): multiple indepe
     group_b_ptrs<span class="tok-op">,</span>
     group_c_ptrs<span class="tok-op">,</span>
     <span class="tok-com"># device tensor of gemm sizes. its shape is [group_size, 3]</span>
-    <span class="tok-com"># dim 0 is group_size, dim 1 is the values of <M, N, K> of each gemm</span>
+    <span class="tok-com"># dim 0 is group_size, dim 1 is the values of &lt;M, N, K&gt; of each gemm</span>
     group_gemm_sizes<span class="tok-op">,</span>
     <span class="tok-com"># device tensor of leading dimension sizes. its shape is [group_size, 3]</span>
-    <span class="tok-com"># dim 0 is group_size, dim 1 is the values of <lda, ldb, ldc> of each gemm</span>
+    <span class="tok-com"># dim 0 is group_size, dim 1 is the values of &lt;lda, ldb, ldc&gt; of each gemm</span>
     g_lds<span class="tok-op">,</span>
     <span class="tok-com"># number of gemms</span>
     group_size<span class="tok-op">,</span>

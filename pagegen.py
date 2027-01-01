@@ -21,6 +21,54 @@ DATE = os.environ.get("REPORT_DATE", datetime.date.today().isoformat())
 
 # ------------------------------------------------------------------ md -> html
 _CODE_REGION = re.compile(r"(<code\b.*?</code>|<pre\b.*?</pre>)", re.S | re.I)
+_CODE_TAG = re.compile(r"(<code\b[^>]*>)(.*?)(</code>)", re.S | re.I)
+
+# Single-pass tokenizer for plain code blocks: comments, strings, keywords,
+# numbers, function calls — classes match HILITE_CSS (tok-com/str/kw/num/fn).
+_HL_RE = re.compile(
+    r"(?P<com>//[^\n]*|/\*.*?\*/|^[ \t]*#[^\n]*)"
+    r"|(?P<str>\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')"
+    r"|(?P<kw>\b(?:def|return|if|else|elif|for|while|in|not|and|or|is|import|"
+    r"from|class|try|except|finally|with|as|lambda|yield|None|True|False|async|"
+    r"await|var|let|const|function|new|this|public|private|protected|static|void|"
+    r"int|float|double|char|bool|unsigned|struct|enum|typedef|template|typename|"
+    r"namespace|using|do|switch|case|default|break|continue|pass|print|range|"
+    r"len|self|super|throw|catch|interface|extends|implements)\b)"
+    r"|(?P<num>\b\d+(?:\.\d+)?\b)"
+    r"|(?P<fn>\b[A-Za-z_]\w*(?=\s*\())",
+    re.M)
+_HL_CLS = {"com": "tok-com", "str": "tok-str", "kw": "tok-kw",
+           "num": "tok-num", "fn": "tok-fn"}
+
+
+def _esc_code(s):
+    """Escape code text without double-escaping existing entities (&lt; etc.)."""
+    s = re.sub(r"&(?![a-zA-Z#][a-zA-Z0-9]*;)", "&amp;", s)
+    return s.replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _highlight(src):
+    """Wrap plain source in tok-* spans; each segment is escaped individually so
+    inserted markup survives while source text never does."""
+    out, pos = [], 0
+    for m in _HL_RE.finditer(src):
+        out.append(_esc_code(src[pos:m.start()]))
+        out.append('<span class="%s">%s</span>'
+                   % (_HL_CLS[m.lastgroup], _esc_code(m.group(0))))
+        pos = m.end()
+    out.append(_esc_code(src[pos:]))
+    return "".join(out)
+
+
+def _hl_region(region):
+    """Highlight a <code>...</code> region unless it already carries tok- spans
+    or raw markup inside (hand-highlighted / HTML-fragment sources)."""
+    def rep(m):
+        inner = m.group(2)
+        if "tok-" in inner or "<" in inner or not inner.strip():
+            return m.group(0)
+        return m.group(1) + _highlight(inner) + m.group(3)
+    return _CODE_TAG.sub(rep, region)
 
 
 def _inline(text):
@@ -30,13 +78,18 @@ def _inline(text):
     hand-maintained sources embed raw HTML code blocks whose content (e.g. the
     C++ lambda capture [&](sycl::handler & cgh)) must not be reinterpreted as
     markdown links/emphasis."""
+    # house pattern <code>…</code></pre> (stray </pre>): promote to a real
+    # <pre><code> pair so the block gets pre box styling and balanced tags
+    text = re.sub(r"(?<!<pre>)<code>(.*?)</code></pre>",
+                  r"<pre><code>\1</code></pre>", text, flags=re.S)
     parts = _CODE_REGION.split(text)
     out = []
     for i, part in enumerate(parts):
-        if i % 2 == 1:  # captured <code>/<pre> region — pass through verbatim
-            out.append(part)
+        if i % 2 == 1:  # captured <code>/<pre> region — verbatim + highlight
+            out.append(_hl_region(part))
             continue
-        part = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", part)
+        part = re.sub(r"`([^`]+)`",
+                      lambda m: "<code>" + _esc_code(m.group(1)) + "</code>", part)
         part = re.sub(r"\*\*(.+?)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", part)
         part = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", lambda m: "<em>" + m.group(1) + "</em>", part)
         part = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
@@ -47,7 +100,7 @@ def _inline(text):
 
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
            "table th{position:sticky;top:0;z-index:2}"
-           "code{overflow-wrap:anywhere;word-break:break-word}"
+           "code{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}"
            "main{overflow-x:clip}")
 
 HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
@@ -106,7 +159,9 @@ def md_to_html(text, heading_offset=0):
         if s.startswith("|"):
             rows = []
             while i < n and lines[i].strip().startswith("|"):
-                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                # split on unescaped pipes only; \| inside a cell is content
+                cells = [c.strip().replace("\\|", "|")
+                         for c in re.split(r"(?<!\\)\|", lines[i].strip().strip("|"))]
                 if not re.match(r"^[\s:|-]+$", "".join(cells)):
                     rows.append(cells)
                 i += 1
@@ -117,10 +172,26 @@ def md_to_html(text, heading_offset=0):
             buf = []
             i += 1
             while i < n and not lines[i].strip().startswith("```"):
-                buf.append(html.escape(lines[i]))
+                buf.append(lines[i])
                 i += 1
             i += 1
-            out.append("<pre><code>" + "\n".join(buf) + "</code></pre>")
+            out.append("<pre><code>" + _highlight("\n".join(buf)) + "</code></pre>")
+            continue
+        if re.match(r"^\d{1,3}\.\s", s):
+            buf = []
+            while i < n and re.match(r"^\d{1,3}\.\s", lines[i].strip()):
+                item = [re.sub(r"^\d{1,3}\.\s+", "", lines[i].strip())]
+                i += 1
+                # wrapped continuation lines belong to the same list item —
+                # same absorption rule as the bullet branch above
+                while i < n:
+                    nx = lines[i].strip()
+                    if (not nx or re.match(r"^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|```|<|\{%|---)", nx)):
+                        break
+                    item.append(nx)
+                    i += 1
+                buf.append("<li>" + _inline(" ".join(item)) + "</li>")
+            out.append("<ol>" + "".join(buf) + "</ol>")
             continue
         if s.startswith("- ") or s.startswith("* "):
             buf = []
@@ -164,7 +235,7 @@ def md_to_html(text, heading_offset=0):
             continue
         buf = [s]
         i += 1
-        while i < n and lines[i].strip() and not re.match(r"^(#|\||-|\*|```|<)", lines[i].strip()):
+        while i < n and lines[i].strip() and not re.match(r"^(#|\||-|\*|\d{1,3}\.\s|```|<)", lines[i].strip()):
             buf.append(lines[i].strip())
             i += 1
         out.append("<p>" + _inline(" ".join(buf)) + "</p>")
@@ -357,7 +428,12 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
 
     nav = "".join(f'<li><a href="#{t[0]}">{html.escape(_clean_label(t[1]))}</a></li>'
                   for t in sections_html)
-    secs = "".join(f'<section id="{sid}">{body}</section>' for sid, _l, body in sections_html)
+    secs = "".join(
+        # structural tags leaked by extraction must never escape <main> —
+        # a raw </main> mid-content strands later sections outside the
+        # margin'd container (hwaccel 161 defect, 2026-12-31)
+        f'<section id="{sid}">{re.sub(r"</?(?:main|footer)\\b[^>]*>", "", body, flags=re.I)}</section>'
+        for sid, _l, body in sections_html)
     page = f"""<!DOCTYPE html>
 <html lang="en" data-theme="light" data-layout="sidebar">
 <head>

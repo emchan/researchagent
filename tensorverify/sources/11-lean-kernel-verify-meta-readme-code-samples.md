@@ -20,7 +20,7 @@ KIR (JSON): roles, structured control flow, exact-width integer expressions, eve
   |  frontend/kir.py checks the contract; frontend/emit_lean.py writes Lean
   v
 lean/KV: every role of every CTA evaluated per input into event traces, then per spec
-  |  the theorem KV.Holds .<spec> kernel input or its negation
+  |  the theorem KV.Holds .&lt;spec&gt; kernel input or its negation
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
 ```

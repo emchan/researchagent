@@ -253,7 +253,7 @@ below hides table rows across this section as you type. Era bands are structural
 generations already documented in the compute / memory / interconnect chapters), not new measurements.</p>
 <label>Year: <strong id="evo-year">2024</strong>
 <input type="range" id="evo-range" min="2020" max="2028" value="2024" step="1"></label>
-<div class="chart-wrap" style="height:220px"><canvas id="evo-tl-canvas" role="img" aria-label="Co-evolution timeline of compute, memory and interconnect generations by year"></canvas></div>
+<div class="chart-wrap" style="height:220px"><canvas id="evo-tl-canvas" style="width:100%;height:100%;display:block" role="img" aria-label="Co-evolution timeline of compute, memory and interconnect generations by year"></canvas></div>
 </div>
 <script>
 (function(){
@@ -425,12 +425,25 @@ the linked primary sources.</p>
       var applyCharts=function(){
         try{
           if(!window.Chart)return;
-          var dark=d.getAttribute('data-theme')==='dark';
-          Chart.defaults.color=dark?'#e8ecf5':'#17203a';
-          Chart.defaults.borderColor=dark?'#2a3550':'#d6deef';
+          var t=d.getAttribute('data-theme')||'auto';
+          var dark=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var ink=dark?'#e8ecf5':'#17203a', grid=dark?'#2a3550':'#d6deef';
+          Chart.defaults.color=ink;
+          Chart.defaults.borderColor=grid;
           document.querySelectorAll('canvas').forEach(function(c){
             var ch=window.Chart.getChart?window.Chart.getChart(c):null;
-            if(ch)ch.update();
+            if(!ch)return;
+            var o=ch.options||{};
+            if(o.plugins&&o.plugins.legend&&o.plugins.legend.labels)o.plugins.legend.labels.color=ink;
+            if(o.legend&&o.legend.labels)o.legend.labels.color=ink;
+            if(o.scales)Object.keys(o.scales).forEach(function(k){
+              var sc=o.scales[k]||{};
+              if(sc.ticks)sc.ticks.color=ink;
+              if(sc.grid)sc.grid.color=grid;
+              if(sc.pointLabels)sc.pointLabels.color=ink;
+              if(sc.angleLines)sc.angleLines.color=grid;
+            });
+            ch.update();
           });
         }catch(e){}
       };

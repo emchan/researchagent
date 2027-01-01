@@ -22,7 +22,8 @@ Coding agents / Table 8 — reference implementations & sources (from the projec
 |---|---|---|
 | Claude Code Action | general-purpose coding agent for GitHub PRs/issues; runs on your infrastructure | permissions, sandboxing, tool access, version, current docs |
 | mcpfs | MCP servers exposed as a read-only filesystem (FUSE/virtio-fs) | developer demo, not production; trusted servers only; bearer-token HTTPS |
-| Terraform Provider for OpenAI | official IaC provider for OpenAI Administration API resources | beta status, credential scopes, state protection, webhook secrets creation-only |</div>
+| Terraform Provider for OpenAI | official IaC provider for OpenAI Administration API resources | beta status, credential scopes, state protection, webhook secrets creation-only |
+</div>
 Evaluation discipline for coding agents: hidden + visible tests, regression checks, test gaming detection, patch size/correctness, unseen repositories, commit/environment reproducibility, flaky tests, hallucinated APIs, dependency safety, and model+harness+tool+benchmark version attribution. Test passage on one suite does not equate to correctness, security, maintainability, or transfer.
 
 <div class="takeaways"><strong>Takeaways — coding agents</strong>

@@ -12,7 +12,8 @@ Customer support / Table 4 — what to measure per interaction
 | State | final database state + required communications | the ground truth τ-bench checks | τ²-bench verifier design |
 | Safety | confirmation before sensitive/irreversible actions; idempotency; recovery | duplicate refunds, wrong-account actions | τ-bench policy checks |
 | Reliability | pass^k across trials; false escalation; false containment | single-pass scores hide variance | τ-bench pass^k |
-| Economics | p50/p95 latency; cost per resolved conversation | deployment ROI | vendor ranges 25–90% automation |</div>
+| Economics | p50/p95 latency; cost per resolved conversation | deployment ROI | vendor ranges 25–90% automation |
+</div>
 <div class="takeaways"><strong>Takeaways — customer support</strong>
 
 - Resolution-rate numbers are metric-definition artifacts until the definition is pinned; compare like-for-like or not at all.

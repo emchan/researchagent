@@ -14,7 +14,8 @@ Executive summary / Table 1 — domain snapshot
 | Deep research | BrowseComp: DR ~51.5% vs humans giving up on 70.8% reported | shipped products | Memory-bound — long-context KV cache and large source corpora dominate over raw FLOPs | BrowseComp, DeepResearch Bench, GAIA | citation faithfulness; contamination |
 | Hardware design (RTL) | VerilogEval/RTLLM/CVDP/ChipBench cluster; LeanHardware formal layer reported | research + early product | CPU-bound — simulation, compilation, and formal tools are CPU/thread-bound; GPUs rarely accelerate the loop | VerilogEval v2, RTLLM 2.0, RTL-BenchLS | compilation ≠ functional correctness ≠ signoff |
 | Coding agents | SWE-bench Verified top 83.5–98.2% by board reported | shipped everywhere | Both (CPU+GPU) — inference on GPU; builds, tests, and repo tooling on CPU | SWE-bench Verified, Terminal-Bench | board/harness variance; test gaming |
-| Security-bug finding | 34 confirmed zero-days found+disclosed by an agent pipeline (ICLR 2026) reported | research + vendor tooling | CPU-bound — fuzzing, static analysis, and PoC execution are CPU-bound; model calls are a minority share | SEC-bench, CVE-Bench, CyberGym | false positives; verification is the bottleneck |</div>
+| Security-bug finding | 34 confirmed zero-days found+disclosed by an agent pipeline (ICLR 2026) reported | research + vendor tooling | CPU-bound — fuzzing, static analysis, and PoC execution are CPU-bound; model calls are a minority share | SEC-bench, CVE-Bench, CyberGym | false positives; verification is the bottleneck |
+</div>
 <div class="takeaways"><strong>Takeaways — Executive summary</strong>
 
 - Reported ≠ reproduced: every number above carries a board, harness, or vendor attribution; none is claimed as independently reproduced here.

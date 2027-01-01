@@ -187,7 +187,8 @@ container-first by design.
 | Gemini CLI | Opt-in | Opt-in container is session-scoped (lives while the CLI session lives) | -s / GEMINI_SANDBOX: Seatbelt, Docker, Podman, gVisor, LXC | Container available but not default |
 | OpenAI Agents SDK | Configurable | Configurable: Docker client per session/run or hosted sandbox; Unix-local adds nothing | SandboxRunConfig: Docker / hosted / Unix-local | Unix-local adds no confinement on Linux |
 | Kilo Code | No | n/a (no container by default) | OS sandbox exists, off by default | Approvals by default |
-| Cline / OpenCode / Goose / Aider / LangGraph | No | n/a (approvals/permissions only) | Approvals / permissions only | Commands run in your shell; no isolation by default |</div>
+| Cline / OpenCode / Goose / Aider / LangGraph | No | n/a (approvals/permissions only) | Approvals / permissions only | Commands run in your shell; no isolation by default |
+</div>
 **Sources:**
 [harnesslab.co sandbox-vs-permissions table (2026-11)](https://harnesslab.co/blog/agent-sandbox-permissions);
 [agentsandboxmcp.com census (2026-12-05)](https://agentsandboxmcp.com/coding-agents);

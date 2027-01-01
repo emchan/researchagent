@@ -15,5 +15,6 @@
 | OpenCL | None | No | No | TFLite CL delegate has no collectives |
 | DirectML | None | No | No | DirectML has device graphs, not NCCL-style collectives |
 | WebGPU | None | No | No | Listed as a coverage gap |
-| MUSA (Moore Threads) | None dedicated | No | No | Delegates to muDNN; no collective kernels |</div>
+| MUSA (Moore Threads) | None dedicated | No | No | Delegates to muDNN; no collective kernels |
+</div>
 The practical conclusion is that **CUDA and ROCm have mature, actively tuned collective stacks** (NCCL/RCCL plus MSCCL and DeepEP for custom/MoE paths). Intel has a real but narrower path (oneCCL/XCCL), Huawei and AWS ship vendor collectives behind their frameworks, and the GPU-API-only backends (Metal, Vulkan, OpenCL, DirectML, WebGPU) have no collective layer at all. For those, multi-device training falls back to CPU Gloo/MPI or is simply not supported; the survey treats that as a first-class portability gap, not an implementation detail.

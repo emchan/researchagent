@@ -33,4 +33,5 @@
 | msccl | 12 | Saeed Maleki (7), Yifan Xiong (2), Olli Saarikivi (1) | Microsoft×8, yandex.com×2, hotmail.com×1 | C++, CUDA, C, Python |
 | cuda-tile | 9 | Diego Caballero (8), Brunno Goldstein (1) | NVIDIA×9 | C++, Python, C |
 | megakernels | 4 | Jordan Juravsky (4) | Mindcharger/Nebius×4 | Python, CUDA |
-| linux | 1 | Linus Torvalds (1) | linux-foundation.org×1 | C, Rust, Python, C++ |</div>
+| linux | 1 | Linus Torvalds (1) | linux-foundation.org×1 | C, Rust, Python, C++ |
+</div>

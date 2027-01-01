@@ -12,5 +12,6 @@
 | Device scheduling | host engine / GSP fetches GPFIFO; GSP-RPC in src/nvidia/src/kernel/gpu/gsp/ — firmware closed | MEC firmware consumes AQL queues — firmware closed (kfd_device_queue_manager_v9.c programs MQD/HQD registers) | not checked | inferred/closed |
 | Completion | semaphore/timestamp writes by device; interrupt path src/nvidia/src/kernel/gpu/intr/intr.c | queue completion signal → dma_fence (drivers/dma-buf/dma-fence.c:353) | not checked | mixed |
 | Interrupt / wake-up | nvidia_ioctl (kernel-open/nvidia/nv.c:2649) → rm_ioctl (:3005); ISR/bottom half in RM intr.c | amdgpu_irq_handler (amdgpu_irq.c:235, shared IRQ :396) → KFD event ISR (kfd_int_process_v9.c:264) → eventfd wake-up | not checked | source-backed (kernel side) |
-| Sync back to app | cudaStreamSynchronize — binary only | hipStreamSynchronize → HSA signal wait → KFD event/poll | not checked | mixed |</div>
+| Sync back to app | cudaStreamSynchronize — binary only | hipStreamSynchronize → HSA signal wait → KFD event/poll | not checked | mixed |
+</div>
 Rows marked `not checked` were not traced in this environment (no clone, or no hardware to verify against); they are left open rather than filled in.

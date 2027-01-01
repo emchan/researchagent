@@ -109,7 +109,8 @@ FlashAttention’s loss kernel (<span class="mono">-inf - (-inf) = NaN</span> po
 | TxVerify | Compiled PTX, sm_100a; core+assumption split | safe (no UB/races), progress, termination, result-over-reals; theorem statements audited for axiom use | Core manual readings; per-kernel assumptions (e.g., TcLdDataflow: treating tcgen05.ld reads as complete without tcgen05.wait::ld — TensorLean shows this assumption is unsound for FA-4) |
 | SentryWard | Compiled PTX, Blackwell; fixed launch config | Well-synchronization (incl. deadlock-freedom), race freedom with swizzle-aware footprints, TMEM/barrier lifetimes, equivalence to a PyTorch reference over reals | Its reading of the PTX documentation; fences and full memory model unmodeled; data-dependent control limited; atomics only under an off-by-default assumption |
 | cuda-oxide | post-mem2reg MIR of Rust kernels | Memory/barrier safety: bounds, races, disjoint writes, uniform barriers, TMEM lifecycle (0 sorryAx); checks erased for speed (2.118 PFLOP/s on B200) | Rust→MIR lowering; MIR→Lean transcription; MIR→PTX lowering (LLVM, ptxas); host launch checks; CUDA runtime |
-| MojoProof | LLVM IR emitted by mojo build | Schedule independence (confluence), sound symbolic checker, elementwise/matmul kernel theorems, layout laws, FP error bounds for reductions/normalizations | IR semantics; LLVM optimizer; NVPTX backend; ptxas; driver; hardware (its T2–T7 chain) |</div>
+| MojoProof | LLVM IR emitted by mojo build | Schedule independence (confluence), sound symbolic checker, elementwise/matmul kernel theorems, layout laws, FP error bounds for reductions/normalizations | IR semantics; LLVM optimizer; NVPTX backend; ptxas; driver; hardware (its T2–T7 chain) |
+</div>
 
 <div class="note"><b>Observation.</b> No surveyed tool machine-checks the <em>lowering</em> from the stable ISA to
 native code, or the native code&rsquo;s execution on silicon. Every system therefore proves a theorem of the form

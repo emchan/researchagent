@@ -13,7 +13,8 @@ Other / Table 12 — benchmark family map (this report's coverage)
 | Security | SEC-bench, CVE-Bench, CyberGym, CyberExplorer, SecTest-Eval | this project |
 | Medical | PhysicianBench, TeleMedBench, MedScribe, MedConv/ACI-BENCH | this project |
 | RTL/hardware | VerilogEval v2, RTLLM 2.0, CVDP, ChipBench, RTL-BenchLS, LeanHardware | this project; hardware in aihw |
-| Deep research | BrowseComp, DeepResearch Bench, GAIA, WideSearch, DeepSearchQA, QUEST, AREX | this project; trends in disruptive |</div>
+| Deep research | BrowseComp, DeepResearch Bench, GAIA, WideSearch, DeepSearchQA, QUEST, AREX | this project; trends in disruptive |
+</div>
 <div class="takeaways"><strong>Takeaways — other</strong>
 
 - Boards disagree by design (harness, normalization, attempt budget); cite board + harness + date with every score.

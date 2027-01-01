@@ -18,7 +18,8 @@ Table 6.1 scores each target on these steps; the subsections discuss the interes
 | AWS Trainium | ● | ● | ✓ | ✓ | ● | Engine-stream concurrency maps cleanly onto happens-before (semaphores are explicit); but the semaphore/completion semantics live in the Neuron compiler, and PSUM accumulation exclusivity is a hardware rule that must be axiomatized |
 | Google TPU | ● | ● | ● | ✓ | ● | No thread semantics: XLA owns scheduling; verification attaches to the compiler’s instruction schedule. The tensor-spec layer transfers unchanged; the “kernel” becomes a compiler artifact |
 | Xeon AMX / Arm SME | ✓ | ● | ✗ | ✓ | ● | No SIMT races: the concurrency model collapses to the CPU weak memory model (already formalized for Arm/RISC-V); SME’s scalable VL forces parameterized statements; AMX/SME accumulation order is documented, simplifying FP proofs |
-| Other systolic arrays | ● | ● | ● | ✓ | ● | Where the mesh dataflow fixes accumulation order, GEMM semantics are easier than PTX; where vendor docs are thin, the interpretive burden (TxVerify-style assumptions) grows |</div>
+| Other systolic arrays | ● | ● | ● | ✓ | ● | Where the mesh dataflow fixes accumulation order, GEMM semantics are easier than PTX; where vendor docs are thin, the interpretive burden (TxVerify-style assumptions) grows |
+</div>
 
 <a id="6-1-amd-gpus-mi300x-mi455x"></a>
 ## 6.1 AMD GPUs (MI300X, MI455X)
@@ -71,7 +72,8 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
 | GEMM semantics | PTX (order unpinned), CDNA 5 block scaling, FP8/FP6/FP4 everywhere | Real-arithmetic equivalence + inductive round-off bounds; e-graph anti-unification folds unrolled reductions to closed form | Order-dependent drift across architectures; conservative worst-case bounds can fail valid kernels |
 | Coherence | PTX weak model; cross-CTA races (DeepGEMM TMA-store bug); multi-GPU (out of scope) | Formalized weak-memory model (TensorLean, extending Lustig et al.); Theorem 2 reduces weak to SC for race-free kernels | Fences/relaxed atomics unmodeled by SentryWard; multi-GPU and NCCL-class kernels unverified everywhere |
 | Data exclusivity | Warp specialization producer/consumer buffers; TMEM lifetimes; Trainium PSUM/Port contention | Race-freedom proofs (hb + SMT address disjointness); lifecycle proofs (TMEM/barrier use-after-free); hardware exclusivity rules as axioms (Trainium) | Unordered-cell patterns (same-value stores, commutative atomics) rely on TensorLean’s three-pattern classification; lock-free handshakes out of scope |
-| Termination / deadlock | Data-dependent tile schedulers; runtime barrier indices (8 DeepGEMM instances unsupported) | Ranking functions + Fed/NoCycle difference constraints; automatic tile-loop invariants over semirings | Dynamic scheduler invariants need developer assertions; fair-scheduler assumption |</div>
+| Termination / deadlock | Data-dependent tile schedulers; runtime barrier indices (8 DeepGEMM instances unsupported) | Ranking functions + Fed/NoCycle difference constraints; automatic tile-loop invariants over semirings | Dynamic scheduler invariants need developer assertions; fair-scheduler assumption |
+</div>
 <div class="infographic">
   <div class="ig-title">Infographic 6.1 — transfer scorecard (click a target)</div>
   <div class="ig-row">

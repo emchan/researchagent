@@ -15,7 +15,8 @@ Cross-project / Table 19a — what each sibling owns, and the exchange
 | [hwaccel](../hwaccel/index.html) | Kernel families per backend in real repositories; driver/device-node APIs | supplies AgentKernelArena task evidence and the hardware-design benchmark cluster (VerilogEval/RTLLM/CVDP/ChipBench); consumes kernel-shape knowledge for the hardware-design domain |
 | [tensorverify](../tensorverify/index.html) | Formal verification of tensor kernels (ISA-level reasoning) | supplies the verification-layer taxonomy (test-suite pass ≠ differential testing ≠ verifier-gated ≠ formal proof ≠ human review); consumes this report's benchmark scores as the empirical complement proofs never replace |
 | [agentic-ecosystem](../agentic-ecosystem/index.html) | Infrastructure, economics, vendor strategy, deployment (rack designs, TCO, vendor SWOT) | supplies the human-gate pattern (Ch 17/19) and support-metric aggregates; consumes deployment pain points (memory prices, grid queues) as domain context |
-| [evolution](../evolution/index.html) | Cross-layer coevolution timeline (compute/memory/interconnect ↔ applications) | supplies the application-layer constraints (latency budgets, memory residency, batch shapes) that Ch 5 tracks as evolutionary pressure |</div>
+| [evolution](../evolution/index.html) | Cross-layer coevolution timeline (compute/memory/interconnect ↔ applications) | supplies the application-layer constraints (latency budgets, memory residency, batch shapes) that Ch 5 tracks as evolutionary pressure |
+</div>
 
 ## Three evidence classes that never merge
 The discipline this report applies everywhere: **benchmark passage**, **formal proof**, and **production outcome** are different evidence classes, and each is routinely misread as the others:

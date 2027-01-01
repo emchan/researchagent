@@ -10,4 +10,5 @@
 | /dev/neuron* | tgi, transformers, diffusers | AWS Neuron driver, specific to Trainium/Inferentia |
 | /dev/musa* | sglang, llama-cpp | Moore Threads MUSA driver |
 | /dev/hpu* | tgi | Habana Gaudi driver |
-| /dev/openvino* | transformers | Intel OpenVINO plugin driver |</div>
+| /dev/openvino* | transformers | Intel OpenVINO plugin driver |
+</div>

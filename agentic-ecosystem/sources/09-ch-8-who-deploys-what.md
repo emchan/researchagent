@@ -108,7 +108,8 @@ flies Google TPUs in orbit, launched on SpaceX Transporter-18).
 | Mobile network partners | SoftBank, NTT Docomo, Spark NZ (Starlink Mobile / direct-to-device) | Carrier partnerships for satellite-to-cell service | SpaceX Q2 2026 results | medium |
 | Launch — dedicated | NASA (CCtCap Crew-15/16/17 mod, $946M; total $5.92B; Roman Space Telescope); NRO; USSF | Falcon 9 / Crew Dragon missions | NASA | high |
 | Launch — rideshare | 391 operators / 63 countries / 1,736 spacecraft across 24 rideshare missions; named: Planet Labs + Google (Suncatcher), Iceye, Satellogic, Tomorrow.io, Spire, Unseenlabs, Kepler, Loft Orbital; aggregators Exolaunch, SEOPS, D-Orbit, Maverick | Transporter / Bandwagon rideshare slots | Polaris Intelligence, Exolaunch, Via Satellite | high |
-| Consumer connectivity | 13.6M subscribers (Q3 2026), ARPU $69/mo | Residential / roaming Starlink service | SpaceX Q3 2026 results | high |</div>
+| Consumer connectivity | 13.6M subscribers (Q3 2026), ARPU $69/mo | Residential / roaming Starlink service | SpaceX Q3 2026 results | high |
+</div>
 **Takeaways — who rents from SpaceX**
 
 - Connectivity is now the largest revenue line (Q3 2026: $5.2B connectivity vs $1.1B launch), and its renters are fleets (aviation/maritime) and governments, not just consumers.

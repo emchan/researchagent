@@ -8,7 +8,8 @@
 | Project × backend coverage table | Infographics / Executive summary | Coverage counts per project and backend label | Show here |
 | Dependency infographic source (Mermaid) | Infographics | Source document for the lineage / coverage infographic | Show here |
 | Framework → library → driver → hardware chain | Executive summary | Layer chain from frameworks through libraries and the Linux compute driver to accelerator hardware | Open |
-| Dispatch swimlane | Dispatch path | One operator dispatch per layer, operation × backend toggles — including All-reduce × NCCL/RCCL cross-machine trace (§9) | Open |</div>
+| Dispatch swimlane | Dispatch path | One operator dispatch per layer, operation × backend toggles — including All-reduce × NCCL/RCCL cross-machine trace (§9) | Open |
+</div>
   <div class=controls>
     <button class=iv on data-view=png>Combined PNG</button>
     <button class=iv data-view=svg>Lineage (SVG)</button>
@@ -528,7 +529,9 @@
 | sageattention | 12 |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  | 15 |
 | msccl | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |
 | cuda-tile | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |
-| megakernels | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |</div></div>
+| megakernels | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |
+</div>
+</div>
   <div class=imgbox id=vsrc style="display:none"><div class=doc><h1 id="dependency-infographic--cloned-ai-projects-and-their-kernels">Dependency Infographic — Cloned AI Projects and Their Kernels <a class=perma href="#dependency-infographic--cloned-ai-projects-and-their-kernels" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
 Rendered image: **[`docs/infographic.png`](docs/infographic.png)** (vector twin: [`docs/infographic.svg`](docs/infographic.svg)). Edges come from [`docs/dependencies.html`](docs/dependencies.html)</a>; the kernel inventory is [`docs/kernels.html`](docs/kernels.html)</a>; the underlying commit evidence is [`docs/findings.html`](docs/findings.html)</a> / [`findings.db`](findings.db).
 

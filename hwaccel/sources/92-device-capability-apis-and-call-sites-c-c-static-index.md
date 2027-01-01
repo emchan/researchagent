@@ -48,4 +48,5 @@
 | rccl | cudaDeviceGetAttribute | src/init.cc:2145 | if (cudaDeviceGetAttribute(&ccMinor, cudaDevAttrComputeCapabilityMinor, cudaDev) | src/misc/utils.cc:22 |
 | msccl | cudaDeviceGetAttribute | src/init.cc:439 | if (cudaDeviceGetAttribute(&ccMajor, cudaDevAttrComputeCapabilityMajor, cudaDev) | src/misc/utils.cc:17 |
 | msccl | cudaDeviceGetAttribute | src/init.cc:439 | if (cudaDeviceGetAttribute(&ccMinor, cudaDevAttrComputeCapabilityMinor, cudaDev) | src/misc/utils.cc:18 |
-| msccl | cudaDeviceGetAttribute | src/init.cc:439 | CUDACHECK(cudaDeviceGetAttribute(&attr, cudaDevAttrGPUDirectRDMASupported, cudaD | src/net.cc:210 |</div>
+| msccl | cudaDeviceGetAttribute | src/init.cc:439 | CUDACHECK(cudaDeviceGetAttribute(&attr, cudaDevAttrGPUDirectRDMASupported, cudaD | src/net.cc:210 |
+</div>

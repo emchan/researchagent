@@ -22,7 +22,8 @@ Deep research / Table 6 — benchmark families
 | BrowseComp (OpenAI) | hard browsing/research questions | DR ~51.5%; o1-no-browse 9.9% | vendor board; question set public |
 | DeepResearch Bench | report generation + web retrieval, RACE 5-facet | ICLR 2026, cited 295; 100 tasks, 22 fields | judge-based scoring; contamination surface |
 | GAIA | assistant tool-use tasks | used across 2026 agent papers | saturation concerns at frontier |
-| WideSearch / DeepSearchQA | wide/deep search variants | cited in arXiv 2602.22675 | definitions differ per paper |</div>
+| WideSearch / DeepSearchQA | wide/deep search variants | cited in arXiv 2602.22675 | definitions differ per paper |
+</div>
 Source-quality discipline separates deep research from citation-shaped output: primary vs secondary, peer-reviewed vs preprint vs vendor claim, paywall status recorded, prompt injection in web pages treated as a threat, and citation-chain checks. The applications README's deep-research workflow (scope → decomposition → query formulation → source discovery → reading → extraction → claim extraction → cross-checking → contradiction detection → synthesis → citation → self-review) is the reference process; this report follows it.
 
 <div class="takeaways"><strong>Takeaways — deep research</strong>

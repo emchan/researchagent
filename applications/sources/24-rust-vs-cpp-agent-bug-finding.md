@@ -117,15 +117,19 @@ violation."
 <li>C/C++ hunt is evidence-hungry (crash dumps, sanitizers, fuzzing); Rust hunt is constraint-driven — the compiler finds most bugs, and the agent's job is not to mute it.</li>
 </ul></div>
 
-- **Sources (orientation):** GitHub blog "Migrating the GitHub Copilot runtime to Rust" (2026-09:
-  87.1% clean cargo check, 1.7% ownership errors, 158 unsafe all FFI); guswid.com "rust won, and the
-  borrow checker wasn't why" (736 sessions, 78 ownership errors); rustgrade scanner (dev.to: unwrap,
-  lock-across-await, clone-in-loop, unsafe-without-SAFETY); DevelopersIO/classmethod C/C++/Rust/Zig
-  comparison (Rust arena/index adaptation, 0 unsafe); rustpython.com agentic-coding (lifetime
-  laundering, E0502 four-fix example); Habr/CheapToken half-year LLM Rust (40 unsafe via miri, ~55%
-  UB); Ardan Labs "What the Compiler Can't Catch" (clones, panics); BestLLMfor 42-trap benchmark
-  (Qwen3-Coder 34/42); Rudra (PLDI 2021, 264 bugs/51.6% RustSec); CULPA (USENIX Sec 2026, 55
-  zero-days); Miri (POPL 2026, 70% of 100k libs); "Against the Void" unsafe survey (arXiv
-  2404.02230: Miri 61%); Chromium/Alex Gaynor/Microsoft memory-safety percentages; Firefox CSS
-  rewrite (73.9%). Cross-links: academy ch18 (crash dumps/record-replay — the C/C++ evidence hunt),
-  ch17 (agent harnesses), ch7 (compilers), hwaccel hw-dependent-bugs note.
+- **Sources (orientation):**
+- GitHub blog "Migrating the GitHub Copilot runtime to Rust" (2026-09: 87.1% clean cargo check, 1.7% ownership errors, 158 unsafe all FFI)
+- guswid.com "rust won, and the borrow checker wasn't why" (736 sessions, 78 ownership errors)
+- rustgrade scanner (dev.to: unwrap, lock-across-await, clone-in-loop, unsafe-without-SAFETY)
+- DevelopersIO/classmethod C/C++/Rust/Zig comparison (Rust arena/index adaptation, 0 unsafe)
+- rustpython.com agentic-coding (lifetime laundering, E0502 four-fix example)
+- Habr/CheapToken half-year LLM Rust (40 unsafe via miri, ~55% UB)
+- Ardan Labs "What the Compiler Can't Catch" (clones, panics)
+- BestLLMfor 42-trap benchmark (Qwen3-Coder 34/42)
+- Rudra (PLDI 2021, 264 bugs/51.6% RustSec)
+- CULPA (USENIX Sec 2026, 55 zero-days)
+- Miri (POPL 2026, 70% of 100k libs)
+- "Against the Void" unsafe survey (arXiv 2404.02230: Miri 61%)
+- Chromium/Alex Gaynor/Microsoft memory-safety percentages
+- Firefox CSS rewrite (73.9%).
+- **Cross-links:** academy ch18 (crash dumps/record-replay — the C/C++ evidence hunt), ch17 (agent harnesses), ch7 (compilers), hwaccel hw-dependent-bugs note.

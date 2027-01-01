@@ -12,7 +12,8 @@ Security bugs / Table 9 — evidence classes that must stay separate
 | "the bug is reachable" | reachability analysis, PoC in authorized sandbox | pattern matching alone |
 | "the bug reproduces safely" | sandboxed reproduction, sanitizers | static claims |
 | "the patch is correct" | regression tests + reattack + variant checks | a passing benchmark |
-| "no other bugs remain" | formal verification / exhaustive testing (rare) | any of the above |</div>
+| "no other bugs remain" | formal verification / exhaustive testing (rare) | any of the above |
+</div>
 Metrics that matter: true/false positive and negative rates, precision/recall, severity+exploitability accuracy, reachable-vulnerability recall, reproduction rate, duplicate rate, unique real bugs, patch correctness, human triage burden, and responsible-disclosure compliance. Never invent CVEs, exploits, patches, vulnerability counts, or affected versions.
 
 <div class="takeaways"><strong>Takeaways — security bugs</strong>

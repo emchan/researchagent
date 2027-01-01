@@ -13,7 +13,8 @@ Failure ledger / Table 15 — documented failure modes
 | 7 | Pilot→production stall (~5% production rate) | enterprise | prefactor.tech summary | high | unverified (secondary) |
 | 8 | Outside agents blocked at bank account boundary | financial | CNBC 2026-10-13 | medium | reported |
 | 9 | Evaluator disagreement (native vs LLM judge vs commit-boundary) | τ-bench domains | arXiv 2611.14581 | medium | reported |
-| 10 | Hallucinated APIs / false claims in agent output | all | README scope warnings; coding-agent eval literature | high | estimate (class-level) |</div>
+| 10 | Hallucinated APIs / false claims in agent output | all | README scope warnings; coding-agent eval literature | high | estimate (class-level) |
+</div>
 <div class="takeaways"><strong>Takeaways — failure ledger</strong>
 
 - The ledger records what is documented vs inferred; severity is judgment (<span class="tag tag-estimate">estimate</span>).

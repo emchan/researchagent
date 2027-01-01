@@ -50,7 +50,8 @@ RCCL is an NCCL-API fork for ROCm: same `ncclAllReduce` entry shape (`rccl/src/c
 | CPU → NIC doorbell | — | proxy thread posts RDMA WRs | ibv_post_send QP writes (net_ib/p2p.cc:251) | source-backed |
 | NIC ↔ NIC wire | — | IB/Ethernet fabric via switches | endpoints = QPs/CQs only; switch internals absent from source | vendor-doc-only / not checked |
 | Remote NIC → GPU | — | RDMA write lands in GPU/host memory | GDR (init.cc:713/717) or host-buffer flag | source-backed endpoints; fabric not checked |
-| Completion → host | stream event (§4.2) | proxy CQ poll + stream event | progressOps (proxy.cc:801); WorkNCCL end event | source-backed |</div>
+| Completion → host | stream event (§4.2) | proxy CQ poll + stream event | progressOps (proxy.cc:801); WorkNCCL end event | source-backed |
+</div>
 <a id="98-ordering-model-and-honest-gaps-collectives"></a>
 ## 9.8 Ordering model and honest gaps (collectives) [#](#98-ordering-model-and-honest-gaps-collectives)
 No latency/throughput numbers are presented (`not measured`): conceptually a ring all-reduce serializes chunk steps around the ring, so wall time is governed by the slowest edge in the ring — inter-node NET edges (boundary 4) included — but nothing here was measured on hardware. Not traced: inner device-kernel reduction loops line-by-line; InfiniBand/Ethernet switch firmware, routing, and congestion control (closed / vendor-doc-only); RCCL's HIP launch lines (by analogy to §3.2 only); PXN rail-aggregation beyond the `graph.h` path-type comment; the non-GDR staging buffer copy loop; MSCCL++ and DeepEP (see [`collectives.md`](docs/collectives.html)).
@@ -68,4 +69,5 @@ Only all-reduce is traced stage-by-stage above. The other public collectives ent
 | All-to-all / All-to-all-v | Same (ncclAlltoAll, nccl.h.in:648; RCCL same spelling, rccl/src/nccl.h.in:707) | Every rank exchanges a distinct chunk with every other (uneven counts in -v); MoE dispatch/combine are this pattern at framework level — DeepEP is the specialised transport, see collectives.md §4 | API source-backed; DeepEP path out of scope here |
 | Barrier | No library entry | No barrier entry point in the NCCL/RCCL public API; frameworks build it from all-reduce/broadcast, so its dispatch path *is* that collective's path | API list in nccl.h.in (absence) |
 | NVLS / CollNet / symmetric variants | Same API | Hardware path differs: reduction in the NVLink switch (NVLS) or IB fabric (CollNet/SHARP), symmetric kernels multicast via registered windows — boundary 4 (fabric) becomes a compute site; copy-engine submission already noted in §9.2 | collNetTransport in transport list (§9.3); switch compute vendor-doc-only / not checked |
-| Grouped (ncclGroupStart/End) | Already §9.1–9.2 | Batches several collectives into one plan/launch; no path change per collective | NcclApi.cpp:573 |</div>
+| Grouped (ncclGroupStart/End) | Already §9.1–9.2 | Batches several collectives into one plan/launch; no path change per collective | NcclApi.cpp:573 |
+</div>

@@ -12,7 +12,8 @@ Terminal-Bench / Table 10 — evaluation record fields
 | Harness + agent + model version | harness moves scores more than models sometimes | Codex CLI vs Claude Code vs mini-swe-agent |
 | Trials + confidence intervals | single trials hide variance (±2.4 reported) | snorkel board reports ±CI |
 | Reward-hacking resistance | verifiers are attacked by agents | 4.1 hardening pass |
-| Verifier revision | false positives/negatives change scores | — |</div>
+| Verifier revision | false positives/negatives change scores | — |
+</div>
 <div class="takeaways"><strong>Takeaways — Terminal-Bench</strong>
 
 - Report results only for a precise benchmark release + harness + model version; board scores are not comparable across sites.

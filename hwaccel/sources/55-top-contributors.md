@@ -41,4 +41,5 @@
 | 37 | Chaojun Zhang | Intel | vllm×3 | xpu, ipex | 3 | 2025-07-29 → 2026-11-30 |
 | 38 | Ma, Guokai | independent/unspecified | deepspeed×3 | xpu, ipex | 3 | 2026-03-02 → 2026-11-15 |
 | 39 | kaixuanliu | Intel | transformers×2, diffusers×1 | xpu | 3 | 2025-10-24 → 2026-11-27 |
-| 40 | Daniël de Kok | independent | tgi×3 | cuda | 3 | 2025-01-17 → 2025-09-08 |</div>
+| 40 | Daniël de Kok | independent | tgi×3 | cuda | 3 | 2025-01-17 → 2025-09-08 |
+</div>

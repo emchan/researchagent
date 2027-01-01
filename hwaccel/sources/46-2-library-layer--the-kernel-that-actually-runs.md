@@ -11,5 +11,6 @@
 | hipBLASLt | hipblasLtMatmul (hipBLASLt 3a609b0, library/src/amd_detail/hipblaslt.cpp:444) | rocBLASLt underneath | source-backed |
 | composable_kernel | template instances (CK f20c80c) | header-only kernel library; selected by MIOpen/hipBLASLt/Tensile callers | source-backed |
 | MIOpen | miopenConvolutionForward (pytorch native/miopen/Conv_miopen.cpp:914) → GetSolutions (MIOpen 0697717, src/convolution.cpp:426) | solver finders (src/conv/solver_finders.cpp) + kernel DB; invokers in src/conv/invokers/ | source-backed |
-| Triton (JIT) | generated launcher (pytorch triton_heuristics.py:3312) | autotune cache | source-backed (generator), JIT at runtime |</div>
+| Triton (JIT) | generated launcher (pytorch triton_heuristics.py:3312) | autotune cache | source-backed (generator), JIT at runtime |
+</div>
 The launch configuration (grid/block/shared/register counts) for a hand-written kernel is fixed at compile time by the library author; for Tensile/MIOpen it is chosen from pre-tuned logic tables per architecture. PyTorch does not set grid dims for library GEMMs — the library does. This is the boundary the task asks to record: **framework chooses the library call; library chooses the kernel and launch config.**

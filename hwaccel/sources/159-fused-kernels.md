@@ -313,5 +313,6 @@ Per README step 14, claimed-only fusion is recorded explicitly: where a "fused" 
 | Megakernels (FUSE-8) | persistent/megakernel | whole-layer chain | all intermediates + launches | register/occupancy, serialization | rms_matvec_rope_append.cu etc. | occupancy, serialization |
 | SGLang fused MoE (FUSE-9) | source (Triton) | MoE GEMM+act(+dequant) | intermediates, launches | register pressure | fused_moe_triton_kernels.py | spills |
 | XLA/Inductor/Triton compiler (FUSE-10) | compiler | op graphs | intermediates, launches | version-dependent | compiler passes (not source) | not-checked |
-| TRT-LLM/DML/CUDA-graphs (FUSE-11) | graph (runtime) | kernel sequences | launch overhead | capture complexity | runtime graph | not-checked |</div>
+| TRT-LLM/DML/CUDA-graphs (FUSE-11) | graph (runtime) | kernel sequences | launch overhead | capture complexity | runtime graph | not-checked |
+</div>
 **Numeric / correctness notes.** Fusion changes accumulation order and rounding: the vLLM Triton GELU kernel explicitly matches "input-dtype rounding at each native PyTorch op boundary" (source comment, FUSE-5) — evidence that fusion authors track rounding. The sycl-tla epilogue double-rounding fix (findings #5) is a source-tracked fusion-introduced correctness issue. Online softmax (attention) and RoPE inside fused kernels change the order of max/exp/normalize and rotation; correctness-vs-unfused is `not-checked` for all vendor/compiler/graph fusion (emitted kernels not in source). No nondeterminism claim is made; RNG/dropout fusion is `not-checked`.

@@ -21,7 +21,8 @@ This chapter summarizes ancestral LLM mechanisms, traces the evolution of model 
 | Alignment / safety concerns | Misaligned outputs, jailbreaking | DPO, Constitutional AI, red-teaming, RLHF variants | ~Standard practice |
 | Energy consumption & carbon footprint | Training 70B model ≈ millions of kWh | Mixed-precision training, efficient architectures (MoE, SSM), hardware co-design | ~Emerging focus |
 | Evaluation metric reliability | Benchmarks can be gamed or overfit to | Dynamic benchmarks, adversarial evaluation, real-world task testing | ~Active research |
-| Theoretical limits of single-vector embedding retrieval | The number of top-k subsets a query can return is bounded by the embedding dimension — state-of-the-art models fail the LIMIT stress test even on simple queries | Dimension-aware query design; multi-vector / set-valued representations; architectures beyond the single-vector paradigm (open problem) | ~Active research (ICLR'26) |</div>
+| Theoretical limits of single-vector embedding retrieval | The number of top-k subsets a query can return is bounded by the embedding dimension — state-of-the-art models fail the LIMIT stress test even on simple queries | Dimension-aware query design; multi-vector / set-valued representations; architectures beyond the single-vector paradigm (open problem) | ~Active research (ICLR'26) |
+</div>
 
 **Grounding for the limit rows above** (source + date per row; canonical homes own the full tables):
 

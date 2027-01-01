@@ -24,4 +24,5 @@ device, and the knobs that enable it. Flags are the ones used by the cloned tree
 | Khronos OpenCL | OpenCL C kernels | clBuildProgram compiles kernels; command queues dispatch them through the ICD | GGML_OPENCL=ON · OCL_ICD_VENDORS · clinfo |
 | Triton (portable GPU DSL) | Triton language/IR (MLIR) + tl primitives | JIT lowers Triton IR to PTX (NVIDIA) or HSACO/AMDGCN (AMD) | TRITON_CACHE_DIR · AMD: TRITON_HIP_* · Python package triton |
 | Cambricon MLU | BANG C + CNNL via torch_mlu | DeepSpeed op_builder/mlu and torch_mlu dispatch to CNNL kernels | pip install torch_mlu · MLU_VISIBLE_DEVICES · BANG toolkit |
-| IBM zDNN | IBM zDNN library on IBM Z | zDNN graph API executes NNPA instructions; CPU fallback for missing families | GGML_ZDNN=ON · zDNN runtime libraries on IBM Z |</div>
+| IBM zDNN | IBM zDNN library on IBM Z | zDNN graph API executes NNPA instructions; CPU fallback for missing families | GGML_ZDNN=ON · zDNN runtime libraries on IBM Z |
+</div>

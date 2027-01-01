@@ -60,7 +60,8 @@ The question "is AI-generated code more vulnerable?" has no single number. The e
 | Schreiber & Tippe, 2025 [12] | 7,703 files explicitly attributed to AI coding tools on public GitHub; CodeQL analysis | 12.1% of files contained at least one CWE-mapped finding; 87.9% had no identifiable CWE; Python had higher rates than JavaScript/TypeScript | Attribution is inferred from tool usage; static analysis only; 39% of collected files were documentation-generation outputs |
 | Cotroneo, Improta & Liguori, 2025 [13] | Over 500,000 Python and Java samples; AI-generated vs human-written | AI code was simpler and more repetitive, with more unused constructs and hardcoded debugging; human code had more maintainability issues; AI code contained more high-risk vulnerabilities | Three specific models; corpus construction affects generality |
 | Wang et al., 2025 [14] | Commits from 1,000 GitHub repositories (2022–2025) and 7,000+ CVE-linked changes | AI code concentrated in glue, tests, refactoring, and boilerplate; some CWE families over-represented; near-identical insecure templates recur across unrelated projects; shallow review lets AI-introduced defects persist and spread | Detection pipeline infers AI authorship; observational design |
-| Li & Gao, 2025 [15] | Prompted code from multiple LLMs across supply-chain threat categories | LLM code generation carries persistent supply-chain risks, including fabricated or outdated external components and CI configuration hazards | Prompt-based study; threat taxonomy may evolve |</div>
+| Li & Gao, 2025 [15] | Prompted code from multiple LLMs across supply-chain threat categories | LLM code generation carries persistent supply-chain risks, including fabricated or outdated external components and CI configuration hazards | Prompt-based study; threat taxonomy may evolve |
+</div>
 
 Several implications follow:
 
@@ -99,7 +100,8 @@ VeriPort's ablation is one of the clearest pieces of evidence in the literature 
 | BackportBench [2] | arXiv 2025; code and data public | 202 tasks: PyPI, Maven, npm; executable environments | Agentic methods beat traditional porting; language-dependent results | Benchmark, not an assurance system |
 | VeriPort [3] | arXiv 2026; paper and benchmark; no public end-to-end code found at time of writing | 128 non-Maven BackportBench tasks; 393 npm CVEPatchBench tasks; production deployment | 95.3% resolve across ten runs; +22.7 pp over best generic baseline; 5,000+ verified patches | Single-vendor production deployment; benchmark contamination caveat acknowledged |
 | Porting Benchmark [4] | ASE 2026; 1,234 cases; artifact restricted | Cross-version, cross-branch, cross-repository cases; 45-case dynamic subset | Aligned evaluation changes rankings; best commit-level success falls from 85.2% (Type-I) to 24.0% (Type-IV) | Dynamic subset is small |
-| CoEvoBench [5] | arXiv 2026; kernel driver adaptation | 316 tasks, 202 commits, 268 modules, kernel v6.19–v7.2 | Direct generation with an open model reached 41.0% exact agreement on build-breaking tasks, 3.3% on build-compatible tasks | Evaluates driver adaptation, not security patch correctness per se |</div>
+| CoEvoBench [5] | arXiv 2026; kernel driver adaptation | 316 tasks, 202 commits, 268 modules, kernel v6.19–v7.2 | Direct generation with an open model reached 41.0% exact agreement on build-breaking tasks, 3.3% on build-compatible tasks | Evaluates driver adaptation, not security patch correctness per se |
+</div>
 
 ### 3.2 Why high porting rates do not close the problem
 
@@ -135,7 +137,8 @@ Table 3 turns these dimensions into a test-matrix design.
 | Errata and stepping | Permanent silicon bugs and their workarounds | Errata as test stimulus; stepping-specific repro [37] | Model/stepping-tagged runs |
 | OS, kernel, and userspace | Syscall surface, C library, compiler runtime | Security patch applies but interacts with OS mitigation state | Release × kernel × userspace rows |
 | Timing and side channels | Mitigation timing, cache behaviour, frequency behaviour | Constant-time tests pass on one generation, fail on another | Per-generation timing/side-channel suites |
-| Virtualisation and snapshots | Snapshot compatibility, device model, register state | Restore across lacking ISA or CPUID mismatch faults [32, 33] | Snapshot restore tests on every target row |</div>
+| Virtualisation and snapshots | Snapshot compatibility, device model, register state | Restore across lacking ISA or CPUID mismatch faults [32, 33] | Snapshot restore tests on every target row |
+</div>
 
 ### 3.4 The matrix as the unit of verification
 
@@ -159,7 +162,8 @@ The word "verification" is used for at least six different activities in securit
 | 3. Lighter formal methods | Bounded properties hold under a model (model checking, symbolic execution, abstract interpretation) | Solver traces, invariants, coverage bounds | CPU cores and RAM, branch-heavy and memory-heavy | State-space or abstraction gaps |
 | 4. Independent LLM audit | A semantically independent reviewer finds no defect after red-teaming the diff | Separate model/harness, critique notes, suggested tests | Inference accelerator or in-socket matrix engine; independence depends on model and hardware separation | Correlated errors; non-determinism; prompt-injected or rewritten policy |
 | 5. Runtime attestation | The environment running the code is the one expected, with a verifiable identity | Hardware quote, measured boot, attestation report, signed policy | CPU root of trust and platform firmware; off-host verifier | Trust in firmware/microcode; side channels; attestation ≠ code correctness |
-| 6. Capability benchmarks | A system scores X on a benchmark under stated conditions | Benchmark harness, pinned substrate, attempt logs | Workload-dependent; inference throughput for LLM benchmarks; CPU/GPU mix | Contamination, harness overfitting, unpinned substrate, leaderboard gaming |</div>
+| 6. Capability benchmarks | A system scores X on a benchmark under stated conditions | Benchmark harness, pinned substrate, attempt logs | Workload-dependent; inference throughput for LLM benchmarks; CPU/GPU mix | Contamination, harness overfitting, unpinned substrate, leaderboard gaming |
+</div>
 
 Two further activities cut across the six: **supply-chain integrity** (provenance, SBOMs, signatures, reproducible builds) and **hardware/RTL verification** (formal and simulation-based checking of the hardware itself). Neither substitutes for the six above; both change the trust chain. The RTL/hardware-verification side is owned by [06 — hardware design](#hardware-design) and [aihw](../aihw/index.html).
 
@@ -200,7 +204,8 @@ Assurance workloads do not share one bottleneck. Table 5 maps each major job to 
 | Patch reverse-engineering and backport audit | Mixed LLM read pass plus deterministic diff/test passes | Alternates inference and CPU test throughput | Accelerator plus dense CPU farm | Output feeds the backtest matrix |
 | Containment / isolation overhead | Encrypted memory, per-sandbox memory, syscall interception, policy checks | Per-sandbox memory and CPU cycles | Dense CPUs absorb fixed cost; off-host IPU/DPU for policy | Measure overhead per workload class |
 | Memory capacity and snapshot pool | Proof libraries, corpora, KV cache; retained VM/microVM snapshots | DRAM capacity and bandwidth; restore latency | High-capacity memory per socket; pooled expansion | CXL pooling is a roadmap tier, not a deployed assumption |
-| Training / fine-tuning | Frontier FLOPS and scale-out networking | Accelerator compute and interconnect | High-power training GPUs | Not required for a verification farm; deliberately out of scope |</div>
+| Training / fine-tuning | Frontier FLOPS and scale-out networking | Accelerator compute and interconnect | High-power training GPUs | Not required for a verification farm; deliberately out of scope |
+</div>
 
 *Table 5. Workload affinities for software assurance. "Dense CPU" means a throughput-oriented many-core design; "high-clock CPU" means a latency-oriented core design; "accelerator" covers PCIe inference cards, GPUs, or in-socket matrix engines.*
 
@@ -274,7 +279,8 @@ The verification architecture in this chapter is intentionally expressible in ar
 | Hardware memory tagging | Limited in mainstream server parts | Available in some designs; not universal | Emerging |
 | Confidential computing and attestation | Mature confidential-VM offerings across several generations | Maturing server confidential-compute offerings | Emerging; active research and early designs |
 | Open ISA and verifiable trust core | Microcode-heavy; ISA proprietary | Licensed architecture; implementation detail varies | Open ISA; small verifiable cores and open root-of-trust designs are practical [39] |
-| Server software and tooling ecosystem | Deepest for legacy enterprise stacks | Strong and growing for cloud-native workloads | Smaller; toolchain and distro support improving |</div>
+| Server software and tooling ecosystem | Deepest for legacy enterprise stacks | Strong and growing for cloud-native workloads | Smaller; toolchain and distro support improving |
+</div>
 
 Three conclusions are defensible. First, **no architecture is theoretically privileged for verification**; all three can run dense core farms, memory-rich nodes, and accelerators. Second, **the installed estate anchors the choice**: the backtest matrix must include the hardware generations actually deployed, which today overwhelmingly means x86-64 in critical enterprise and OT estates, with growing Arm presence and emerging RISC-V. Third, **RISC-V has a distinctive long-run option value** for a verifiable trust core: an open ISA lowers the barrier to small, formally analysable cores that could serve as hardware roots of trust, even if the main compute farm remains x86-64 or Arm. A rational programme uses x86-64 and Arm for the matrix now and treats RISC-V trust cores as a research and roadmap track.
 
@@ -394,7 +400,8 @@ The most durable conclusion is also the simplest: in a world where writing code 
 | OSS-Fuzz-Gen | LLM-powered fuzzing via OSS-Fuzz | GitHub: `google/oss-fuzz-gen` | Apache-2.0 |
 | SHERPA | Security harness engineering framework | GitHub: `AIxCyberChallenge/sherpa` | MIT |
 | HarnessAgent artifacts | Harness-generation empirical study artifacts | Zenodo record 19337585 | Public record |
-| Lean 4 hardware-proof trust audit | Audit tool, data, registry | GitHub: `yasirmahmud/lean-hw-trust` | Public repository |</div>
+| Lean 4 hardware-proof trust audit | Audit tool, data, registry | GitHub: `yasirmahmud/lean-hw-trust` | Public repository |
+</div>
 
 *Note:* the availability table is provided for reproducibility. It does not imply endorsement of any project, and repository states change over time. Model weights used in the cited studies are not listed individually because they are benchmark-specific and drift quickly.
 
@@ -442,7 +449,8 @@ The most durable conclusion is also the simplest: in a world where writing code 
 | 37 | F. Solt, P. Jattke, and K. Razavi, "RemembERR: Leveraging Microprocessor Errata for Design Testing and Validation," MICRO 2022, pp. 1126–1143. |
 | 38 | Compute Express Link Consortium, CXL Specification, Revision 3.x, 2024–2026. |
 | 39 | Open-source silicon root-of-trust projects: OpenTitan and Caliptra documentation, accessed December 2026. |
-| 40 | HeroDevs Research, "2026 State of the Open Source CVE Remediation Gap" — vendor annual report (DRIFT Index™ 2026 reading; 47 pp., 7 chapters, methodology appendix; January–October 2026 window; full PDF form-gated on the report page), accessed 2026-12-30. https://www.herodevs.com/annual-report/2026-cve-remediation-gap |</div>
+| 40 | HeroDevs Research, "2026 State of the Open Source CVE Remediation Gap" — vendor annual report (DRIFT Index™ 2026 reading; 47 pp., 7 chapters, methodology appendix; January–October 2026 window; full PDF form-gated on the report page), accessed 2026-12-30. https://www.herodevs.com/annual-report/2026-cve-remediation-gap |
+</div>
 
 <div class="takeaways"><strong>Takeaways — the verification gap</strong>
 

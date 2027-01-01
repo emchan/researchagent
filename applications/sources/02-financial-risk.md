@@ -13,7 +13,8 @@ Financial risk / Table 3 — correctness checks (beyond plausible prose)
 | Model risk / drift | silent model degradation; backtest overfit | champion/challenger; walk-forward backtests | reported SSRN review |
 | Hallucinated sources | cited regulation that does not exist | citation verification against primary texts | unverified (no public audit found) |
 | Authority / mandates | agent exceeds mandate; prompt-injected instructions | signed mandates; enforceable policy layer; audit logs | reported JPMorgan Kinexys PoC |
-| Regulatory obligations | jurisdiction-specific rules (EU AI Act GPAI from 2026-08-02) | compliance mapping per region | reported EC enforcement page |</div>
+| Regulatory obligations | jurisdiction-specific rules (EU AI Act GPAI from 2026-08-02) | compliance mapping per region | reported EC enforcement page |
+</div>
 Correctness here is not prose quality: it is numerical accuracy, formula/model selection, data lineage, temporal validity, reconciliation, scenario coverage, false-positive/false-negative tradeoffs in fraud and AML, explainability, reproducibility, and auditability. The failure ledger (below) records what is documented versus inferred.
 
 <div class="takeaways"><strong>Takeaways — financial risk</strong>

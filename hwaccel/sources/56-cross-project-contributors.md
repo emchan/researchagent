@@ -9,4 +9,5 @@
 | kaixuanliu | 3 | transformers (2), diffusers (1) | xpu | intel.com |
 | Levon Ter-Grigoryan | 2 | tensorflow (1), jax (1) | triton, cuda | google.com |
 | drbh | 2 | transformers (1), diffusers (1) | rocm, cuda | gmail.com |
-| Alvaro Moran | 2 | transformers (1), tgi (1) | tpu, neuron | users.noreply.github.com |</div>
+| Alvaro Moran | 2 | transformers (1), tgi (1) | tpu, neuron | users.noreply.github.com |
+</div>

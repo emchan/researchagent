@@ -19,7 +19,8 @@ Cost / Table 18a — cost & latency anchors in the sourced record
 | Governance maturity | 21% report mature governance | secondary aggregators | [Executive summary](#executive-summary) |
 | Isolation overhead (deployment cost) | gVisor 5–12× on syscall-dense service paths (nginx p99 34 vs 2.7 ms); Firecracker boot &lt;125 ms, full-cycle p50 0.716 s vs host 0.041 s | public benchmarks, 2026-11/12 | [Isolation substrate](#isolation-substrate-choice) |
 | Memory price inflation (infrastructure cost) | 16Gb DDR5 chip $8.70 (Oct 2025) → $48 (Sep 2026), +451%; blended HBM ASP forecast +121–122% YoY into 2027 | agentic-ecosystem Ch 23 vendor SWOT | [agentic-ecosystem](../agentic-ecosystem/index.html) (canonical) |
-| Low-latency decode anchor | Trainium3SR: 2,200 tok/s/user on a 1.1T model (vendor preview claim) | AWS re:Invent 2026 (Dec 2) | [agentic-ecosystem](../agentic-ecosystem/index.html) · [aihw references](../aihw/index.html#references) |</div>
+| Low-latency decode anchor | Trainium3SR: 2,200 tok/s/user on a 1.1T model (vendor preview claim) | AWS re:Invent 2026 (Dec 2) | [agentic-ecosystem](../agentic-ecosystem/index.html) · [aihw references](../aihw/index.html#references) |
+</div>
 
 ## What every evaluation record should carry
 The [attribution record](#agent-harness-tool-requirements) chapter defines the minimum attribution set; the cost/latency layer adds the operational fields that make deployment comparisons possible at all:

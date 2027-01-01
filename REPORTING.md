@@ -436,3 +436,19 @@ remain unrun or failing. Rendering checks do not replace factual verification.
 - Chart.js theme colors resolve at chart creation; the shared reader_controls
   BEHAVIOR watcher refreshes charts on theme toggle (2026-12-31). Keep chart
   scripts guarded with `if(!window.Chart)`.
+
+## Directive 2026-12-31: structural tags in sources (rendering integrity)
+
+- Sources are raw-HTML fragments: never emit structural document tags
+  (`<main>`, `</main>`, `<footer>`, `</footer>`) from source content — they
+  break out of the page shell (hwaccel 161 shipped a leaked `</main>` that
+  stranded 94 sections outside the margin'd container, hiding them behind the
+  fixed outline). `pagegen.build()` now strips them defensively, but keep
+  sources clean.
+- Table wrappers close on their own line: `| … |</div>` glues the closer into
+  the last row as a ghost cell (column misalignment). Put `</div>` on the
+  following line (101 rows fixed 2026-12-31).
+- Code blocks use paired `<pre><code> … </code></pre>`; the legacy
+  `<code> … </code></pre>` form is promoted at render time. Raw `<tag>` text
+  inside code (e.g. `<iface>`, `<spec>`, `<M, N, K>`) must be escaped as
+  `&lt;…&gt;` or the browser eats it as an element.

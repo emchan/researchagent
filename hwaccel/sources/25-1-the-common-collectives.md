@@ -9,7 +9,8 @@
 | All-to-all-v | All-to-all with per-destination counts | uneven, token-dependent | same order plus metadata | MoE with hot experts and variable tokens per expert |
 | Broadcast | One rank sends the same buffer to all | KB–GB | S bytes, ~log N or N-1 steps | Weight/metadata initialization, config propagation |
 | Send / recv | Point-to-point transfer between two ranks | activations, KV blocks | S bytes, one hop | Pipeline-parallel stage handoff, disaggregated prefill/decode KV transfer |
-| Barrier | Wait until all ranks arrive | tiny | ~log N latency | Phase boundaries, debugging, graph capture setup |</div>
+| Barrier | Wait until all ranks arrive | tiny | ~log N latency | Phase boundaries, debugging, graph capture setup |
+</div>
 Two cost regimes matter. **Latency-bound** messages (decode-time tensor parallelism, small gradients) are dominated by the `α` term and by the number of dependent steps, so tree or low-latency protocols win. **Bandwidth-bound** messages (large prefill batches, gradient buckets) are dominated by `S/β`, so ring, hierarchical and NVLink/NVLS paths win. `N` is the number of participating devices, `S` the buffer size, `α` the per-message latency and `β` the link bandwidth.
 
 Protocol families in NVIDIA-style libraries follow the same split:

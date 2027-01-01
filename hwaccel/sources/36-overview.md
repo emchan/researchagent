@@ -25,4 +25,5 @@
 | triton | rocm, cuda, cpu | /dev/dri/card*, /dev/nvidia*, /dev/rocm* | Triton GPU DSL, kernel launch, JIT compilation | nvidia-smi, rocm-smi, rocminfo |
 | tvm | rocm, metal, vulkan, opencl, amx, cpu, webgpu | /dev/dri/card*, /dev/rocm*, /dev/vulkan*, /dev/cl*, /dev/amx*, /dev/webgpu* | TIRx codegen, codegen backends, ROCm/Metal/Vulkan/OpenCL codegen | vulkaninfo, rocm-smi, rocminfo, clinfo, sycl-info |
 | megakernels | cuda | /dev/nvidia* | MegaKernel demos, tile primitives | nvidia-smi |
-| cuda-tile | cuda | /dev/nvidia* | CUDA Tile IR, CAPI/Python bindings | nvidia-smi |</div>
+| cuda-tile | cuda | /dev/nvidia* | CUDA Tile IR, CAPI/Python bindings | nvidia-smi |
+</div>

@@ -23,7 +23,8 @@ This chapter presents the timeline of LLM development, parameter count growth ov
 | 2024 | DeepSeek V2 / Qwen2.5 | 70–236B | 21B (V2) | ~ | vendor reports |
 | 2025 | DeepSeek V3 / R1 | 671B | 37B | 128K | open weights / tech report |
 | 2025 | Qwen3-235B-A22B / Mixtral-8x22B | ~176–235B | 22B / ~7B | ~ | vendor reports |
-| 2026 | Frontier proprietary | ~ undisclosed | ~ | ~ | counts no longer published |</div>
+| 2026 | Frontier proprietary | ~ undisclosed | ~ | ~ | counts no longer published |
+</div>
 
 **Key observations:**
 
@@ -50,7 +51,8 @@ This chapter presents the timeline of LLM development, parameter count growth ov
 | 2023 | ~84 | ~62 | ~45 | GPT-4 / Claude 3 / LLaMA 2 | frontier closed+open |
 | 2024 | ~89 | ~68 | ~52 | GPT-4o / Claude 3.5 / LLaMA 3.1 | multimodal + long context |
 | 2025 | ~93 | ~74 | ~58 | DeepSeek V3 / Qwen3 / Claude 4 | MoE tiering |
-| 2026 | ~95 | ~80 | ~65 | frontier (parameters undisclosed) | estimate; growth shifts to reasoning/inference-time compute |</div>
+| 2026 | ~95 | ~80 | ~65 | frontier (parameters undisclosed) | estimate; growth shifts to reasoning/inference-time compute |
+</div>
 
 **Notes on benchmark scores:** Scores are approximate and sourced from published technical reports; the 2026 column is an extrapolation, not a reported figure. Many top models (GPT-4, Claude 3 Opus) have undisclosed performance data; values shown are estimates based on third-party evaluations.
 

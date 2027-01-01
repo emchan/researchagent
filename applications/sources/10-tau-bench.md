@@ -11,7 +11,8 @@ The signature metric is **pass^k**: the fraction of tasks solved in *all k* cons
 | controlled reliability (pass^k) under known policy + simulated users | real-customer satisfaction |
 | policy adherence on modeled domains | legal compliance in unmodeled jurisdictions |
 | tool-call + database-write correctness on released tasks | production readiness or unmodeled-domain correctness |
-| run-to-run variation measurement (with enough trials) | that reward checks alone guarantee policy compliance (necessary, not sufficient) |</div>
+| run-to-run variation measurement (with enough trials) | that reward checks alone guarantee policy compliance (necessary, not sufficient) |
+</div>
 <div class="takeaways"><strong>Takeaways — τ-bench</strong>
 
 - pass^k is the reliability metric that matters for support deployment; pass@k flatters agents.

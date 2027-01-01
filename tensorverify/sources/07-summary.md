@@ -15,7 +15,8 @@
 | 10 | TensorLean paper | CUDA/C++ | CUDA append_kv kernel (half-precision KV cache append) |
 | 11 | TensorLean paper | CUDA/C++ | Producer/consumer warp pipeline (CUDA) |
 | 12 | TensorLean paper | Triton/Python-ish | Triton-style tiled loop |
-| 13 | TensorLean paper | Triton/Python-ish | FlashAttention forward kernel skeleton (sm_90) |</div>
+| 13 | TensorLean paper | Triton/Python-ish | FlashAttention forward kernel skeleton (sm_90) |
+</div>
 <a id="1-tensorlean-kernel-specification-operator-library-import-spec"></a>
 ## 1. TensorLean kernel specification (operator library import + spec)
 Source: TensorLean paper, Listing (arXiv:2612.05654v1) — [arXiv:2612.05654v1](https://arxiv.org/html/2612.05654v1) (annotation macros stripped)

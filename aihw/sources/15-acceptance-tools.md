@@ -24,7 +24,7 @@
       Table AT.1: Hardware-failure and acceptance tool categories. Tool names/syntax should be re-verified against installed versions; fault/failure injection is "safe only" in staging, never production.
 
       ## NUMA / Chiplet / NIC Diagnostics Quick Reference
-      <code># NUMA topology and policy
+      <pre><code># NUMA topology and policy
 numactl -H                 # show nodes, CPUs, sizes
 numastat                   # per-node allocation / hit/miss counters
 hwloc-ls ; lstopo          # full hierarchy incl. bridges, NICs, GPUs
@@ -35,7 +35,7 @@ nvidia-smi topo -m         # CPU-GPU-GPU-NIC affinity matrix
 nvidia-smi -q -d ECC,TEMP,POWER ; amd-smi ; rocm-smi
 
 # NIC / RDMA fabric
-ibv_devinfo ; ibstat ; rdma link ; ethtool -S <iface> ; ethtool -t <iface>
+ibv_devinfo ; ibstat ; rdma link ; ethtool -S &lt;iface&gt; ; ethtool -t &lt;iface&gt;
 ib_write_bw -d mlx5_0 -x 3        # server side ; client adds server IP
 ibqueryerrors ; ibdiagnet ; mlnx_perf ; mlxlink
 

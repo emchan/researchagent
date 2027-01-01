@@ -18,5 +18,6 @@
 | MUSA (Moore Threads) | llama-cpp, sglang | llama-cpp/ggml/src/ggml-musa/mudnn.cu |
 | WebGPU | llama-cpp | llama-cpp/ggml/src/ggml-webgpu/ (53 .wgsl + .tmpl) |
 | Hexagon / Ethos-U / zDNN | llama-cpp | llama-cpp/ggml/src/ggml-hexagon/htp/, ggml-et/et-kernels/src/, ggml-zdnn/ |
-| Collectives | nccl, rccl, msccl, deep-ep, deepspeed | nccl/src/device/, rccl/src/device/, msccl/src/collectives/device/, deep-ep/csrc/, deepspeed/csrc/comm/ |</div>
+| Collectives | nccl, rccl, msccl, deep-ep, deepspeed | nccl/src/device/, rccl/src/device/, msccl/src/collectives/device/, deep-ep/csrc/, deepspeed/csrc/comm/ |
+</div>
 <hr>
