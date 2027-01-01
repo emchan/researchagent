@@ -1,6 +1,5 @@
 # Ch 22 — Next steps for performance and throughput workloads
 
-[← Back to main report](#main)
 
 Performance planning for agentic workloads in late 2026 is dominated by four physical constraints: HBM4 supply (3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP forecast +121–122% YoY into 2027), interconnect bandwidth (NVLink6 260 TB/s vs CX9 28.8 TB/s vs 1.6 Tbps Nitro v7), host memory capacity (DDR5 16Gb chip contract price $8.70 in Oct 2025 → $48 in Sep 2026, +451%), and cooling (120–227 kW per rack for Rubin NVL72, 600 kW class for Kyber). The tables below map workload families to bottleneck and next-step actions.
 

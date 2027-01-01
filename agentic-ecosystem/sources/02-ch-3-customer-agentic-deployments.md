@@ -1,6 +1,5 @@
 # Ch 3 — Customer agentic deployments
 
-[← Back to main report](#main)
 
 ## Named deployments
 This chapter catalogs what is publicly documented about real agentic deployments as of the 2026-12-08 snapshot. The evidence hierarchy matters: a signed capacity agreement (OpenAI–AMD 6GW) is a different species of evidence than a press mention of "AI use cases." The table below keeps those separations visible in a confidence column, and every row's underlying figures were verified against the sources listed in the research partial (research/analysis-qwen4-35b-a3b-part1-2.html).

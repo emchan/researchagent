@@ -235,8 +235,16 @@ def main():
             insights.extend(mine_insights(text, layer))
             layer_hid[layer] = hid
 
+    def _nav_title(t):
+        # uniform sidebar chapter numbering (directive 2026-12-31): "N. Title"
+        t = re.sub(r"[*_`]", "", t)
+        m = re.match(r"^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$", t)
+        if m:
+            return f"{m.group(1)}. {m.group(2)}"
+        return t
+
     nav_items = "".join(
-        f'<li><a href="#{hid}">{html.escape(re.sub(r"[*_`]", "", t))}</a></li>'
+        f'<li><a href="#{hid}">{html.escape(_nav_title(t))}</a></li>'
         for t, hid, _ in chapters)
 
     sections = "\n".join(f'<section id="{hid}">{body}</section>'

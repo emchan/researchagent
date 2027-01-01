@@ -90,10 +90,19 @@ html[data-theme="dark"]{--yes:#7ee0a3;--no:#ff8f8f;--partial:#ffcf6b}
 PAGE_JS = r"""
 (function(){
 function buildOutline(){
-    var nav=document.getElementById('outline'); if(!nav) return; nav.innerHTML='';
+    var nav=document.getElementById('outline'); if(!nav) return;
+    // keep server-rendered labels (they carry the decimal sub-numbering from
+    // the generator); fall back to normalized heading text
+    var staticLabels={};
+    [].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){
+      staticLabels[a.getAttribute('href')]=a.textContent;});
+    nav.innerHTML='';
     document.querySelectorAll('main h2[id], main section[id]>h2, main h3[id]').forEach(function(h){
       var sec=h.closest('section'); var id=(h.id)|| (sec&&sec.id); if(!id) return;
-      var a=document.createElement('a'); a.href='#'+id; a.textContent=h.textContent.replace(/\s+/g,' ').trim(); if(h.tagName==='H3'){a.style.paddingLeft='1.2em';a.style.fontSize='.8rem';}
+      var t=h.textContent.replace(/\s+/g,' ').trim();
+      var mm=t.match(/^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$/);
+      if(mm){ t=mm[1]+'. '+mm[2]; }
+      var a=document.createElement('a'); a.href='#'+id; a.textContent=staticLabels['#'+id]||t; if(h.tagName==='H3'){a.style.paddingLeft='1.2em';a.style.fontSize='.8rem';}
       nav.appendChild(a);
     });
   }
@@ -262,11 +271,26 @@ def main():
     if not files:
         raise SystemExit(f"no sources in {SOURCES}")
     secs = []
+    # sidebar numbering (2026-12-31): chapter numbers must run without visual
+    # gaps — supporting material between numbered chapters gets the parent's
+    # decimal sub-numbers (3.1, 3.2, …); self-numbered table captions and
+    # front/back matter stay unnumbered
+    labels = []
     for fn in files:
         slug = fn.split("-", 1)[1][:-3]
         text = repair_code_blocks(open(os.path.join(SOURCES, fn), encoding="utf-8").read())
         m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
-        label = m.group(1) if m else slug
+        labels.append((slug, text, m.group(1) if m else slug))
+    last_num = max((i for i, (_s, _t, lb) in enumerate(labels)
+                    if re.match(r"^\d+\.\s", lb)), default=-1)
+    parent, sub = None, 0
+    for i, (slug, text, label) in enumerate(labels):
+        mn = re.match(r"^(\d+)\.\s+(.*)$", label)
+        if mn:
+            parent, sub = mn.group(1), 0
+        elif parent is not None and i < last_num and not re.match(r"^Table\s+\d", label):
+            sub += 1
+            label = f"{parent}.{sub} {label}"
         secs.append((slug, label, pg.md_to_html(text)))
     pg.build(BASE, TITLE, NAV, SUB, secs, family="book",
              css=PAGE_CSS, scripts=PAGE_JS, extra_body=CHROME, srcs=SRCS)

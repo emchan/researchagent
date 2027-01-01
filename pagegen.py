@@ -101,7 +101,8 @@ def _inline(text):
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
            "table th{position:sticky;top:0;z-index:2}"
            "code{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}"
-           "main{overflow-x:clip}")
+           "main{overflow-x:clip}"
+           "#outline ol,#outline ul{list-style:none;padding-left:0;margin:0}")
 
 HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
               ".tok-kw{color:#7c3aed;font-weight:600}.tok-num{color:#b45309}"
@@ -396,12 +397,22 @@ function fix(){
   if(t){ t.className='nav-title'; nav.appendChild(t); }
   else if(tText){ var d=document.createElement('div'); d.className='nav-title';
     d.textContent=tText; nav.appendChild(d); }
+  // items go inside an <ol>: <li> directly under <nav> renders UA list
+  // markers (disc bullets) — hwaccel/agentic sidebar-bullets defect
+  var ol=document.createElement('ol'); nav.appendChild(ol);
   [].slice.call(document.querySelectorAll('main section')).forEach(function(sec){
     var h=sec.querySelector('h2')||sec.querySelector('h1');
     var txt=h?h.textContent.replace(/\\s+/g,' ').trim():sec.id.replace(/[-_]+/g,' ')
       .replace(/(^|\\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase();});
+    // uniform sidebar chapter numbering (directive 2026-12-31): mirror the
+    // static-nav "N. Title" normalization so rebuilt navs match
+    var mm=txt.match(/^(?:Chapter|Ch)\\s+(\\d+[a-z]?)\\s*[—–-]\\s+(.*)$/);
+    if(mm){ txt=mm[1]+'. '+mm[2]; }
+    else{ mm=txt.match(/^Part\\s+([IVX]+)\\s*[—–-]\\s+(.*)$/);
+      if(mm){ var rn={I:1,II:2,III:3,IV:4,V:5};
+        txt=(rn[mm[1]]||mm[1])+'. '+mm[2]; } }
     var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=txt;
-    var li=document.createElement('li'); li.appendChild(a); nav.appendChild(li);});
+    var li=document.createElement('li'); li.appendChild(a); ol.appendChild(li);});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);
 else fix();
@@ -424,6 +435,16 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
         lbl = re.sub(r"\[\s*#\s*\]\(#[^)]*\)", "", lbl)   # permalink "#" -> drop entirely
         lbl = re.sub(r"\[([^\]]*)\]\(#[^)]*\)", r"\1", lbl)  # other in-page links -> text
         lbl = re.sub(r"\s+", " ", lbl).strip()
+        # uniform sidebar chapter numbering (directive 2026-12-31): sidebar
+        # entries read "N. Title" — normalize "Ch N —"/"Chapter N —"/"Part X —"
+        # prefixes; body titles keep their own style
+        m = re.match(r"^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$", lbl)
+        if m:
+            return f"{m.group(1)}. {m.group(2)}"
+        m = re.match(r"^Part\s+([IVX]+)\s*[—–-]\s+(.*)$", lbl)
+        if m:
+            roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
+            return f"{roman.get(m.group(1), m.group(1))}. {m.group(2)}"
         return lbl
 
     nav = "".join(f'<li><a href="#{t[0]}">{html.escape(_clean_label(t[1]))}</a></li>'

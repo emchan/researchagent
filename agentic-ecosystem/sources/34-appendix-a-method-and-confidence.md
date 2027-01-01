@@ -1,6 +1,5 @@
 # Appendix A — Method and confidence
 
-[← Back to main report](#main)
 
 This appendix documents how every factual claim in this book was classified and what each classification does and does not guarantee. The three-level evidence vocabulary (<span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, <span class="tag tag-unverified">unverified</span>) is applied inline at the claim level, not at the chapter level: a single paragraph can legitimately mix all three. The confidence model below is the contract between the research process and the reader.
 

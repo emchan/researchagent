@@ -1,6 +1,5 @@
 # Ch 7c — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty
 
-[← Back to main report](#main)
 
 <a id="ch7c"></a>
 ## What sovereignty commits you to, in infrastructure terms

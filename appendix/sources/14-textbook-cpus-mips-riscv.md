@@ -1,4 +1,4 @@
-# 4. Textbook CPUs: MIPS and RISC-V
+# 5. Textbook CPUs: MIPS and RISC-V
 
 > **Why this chapter exists.** Every other chapter talks about CPUs the way a driver
 > talks about a car. This one opens the hood and names the parts. **MIPS** and

@@ -1,6 +1,5 @@
 # Ch 23 — Vendor SWOT analysis
 
-[← Back to main report](#main)
 
 Vendor SWOT analysis is not a ranking; it is a map of exposure. Each player—NVIDIA, AMD, Intel, Arm/AWS, and Meta (cross-cutting)—has strengths that are real, weaknesses that are structural, opportunities that are conditional, and threats that are systemic. The 6-card interactive SWOT summary below reveals full reasoning on hover/click/focus, with confidence chips indicating whether each claim is <span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, or <span class="tag tag-unverified">unverified</span>.
 

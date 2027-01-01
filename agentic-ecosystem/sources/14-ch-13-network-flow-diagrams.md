@@ -1,6 +1,5 @@
 # Ch 13 — Network flow diagrams
 
-[← Back to main report](#main)
 
 <a id="ch13-intrarack"></a>
 ## Intra-rack and pod flows

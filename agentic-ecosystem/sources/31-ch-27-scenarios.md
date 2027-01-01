@@ -1,6 +1,5 @@
 # Ch 27 — Scenarios
 
-[← Back to main report](#main)
 
 Scenarios are not forecasts. They are structured "what if" frames that let buyers and financiers test whether their procurement and financing decisions survive being wrong about the future. The six scenarios below — AI boom, AI bust, custom silicon, efficiency shock, supply shock, and financing shock — are drawn from the forces documented in Ch 2 (market forces) and the physical constraints in Ch 10–14. Each scenario is internally consistent; none requires predicting the future, only specifying what observations would confirm it.
 

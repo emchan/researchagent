@@ -1,6 +1,5 @@
 # Ch 4 — Detailed customer needs by segment
 
-[← Back to main report](#main)
 
 ## Customers at a glance
 This chapter converts the deployment patterns of Ch 3 into procurement requirements. Five segments behave differently enough that a single "best configuration" would be misleading: frontier labs buy capacity and interconnect at GW scale; hyperscalers buy memory and power at fleet scale; neoclouds buy financing structure and queue position; BYO operators buy rack designs and serviceability; self-hosted enterprises buy compliance and auditability. The table below is the chapter's map; the detailed pick tables that follow assume the reader has located their segment.

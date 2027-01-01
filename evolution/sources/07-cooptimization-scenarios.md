@@ -59,4 +59,4 @@ above is re-scored here — scoring stays in `disruptive`.
 
 - Paths and timeframes: [disruptive](../../disruptive/index.html)
 - Verified correctness bar: [tensorverify](../../tensorverify/index.html)
-- Collectives/fabric primer: [appendix Ch. 9](../../appendix/index.html#9-networking-and-collectives-how-many-gpus-act-like-one)
+- Collectives/fabric primer: [appendix 2](../../appendix/index.html#2-networking-and-collectives-how-many-gpus-act-like-one)

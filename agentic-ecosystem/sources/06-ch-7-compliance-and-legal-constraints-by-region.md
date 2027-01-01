@@ -1,6 +1,5 @@
 # Ch 7 — Compliance and legal constraints by region
 
-[← Back to main report](#main)
 
 ## Regional AI, data, and sector rules
 The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office enforcement powers apply from **2026-08-02** <span class="tag tag-reported">reported</span> (digital-strategy.ec.europa.eu; taylorwessing.com; EC presscorner IP_26_1714, 2026-07-31). Fines for GPAI breaches run to €15M or 3% of worldwide turnover, with a higher tier for prohibited practices <span class="tag tag-reported">reported</span>. Article 50 transparency obligations — marking synthetic content — also apply from 2026-08-02 <span class="tag tag-reported">reported</span>, which lands directly on agent-generated content pipelines (Ch 19's workflow diagrams assume marking hooks exist).

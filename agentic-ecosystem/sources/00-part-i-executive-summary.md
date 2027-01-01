@@ -1,6 +1,6 @@
 # Part I — Executive summary
 
-<style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style>[← Back to main report](#main)
+<style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style>
 
 ## Executive thesis
 Agentic AI is a **systems problem**, not a model problem. The control plane, the sandbox in which agent code runs, the memory and KV-cache path that keeps sessions cheap, the network that moves tensors and tool traffic, the power that feeds the rack, and the compliance regime that decides where data may live *jointly* determine cost and latency. Every one of those layers is contested in late 2026: hyperscaler 2026 capital-expenditure guidance sums to roughly **$700–828B combined** <span class="tag tag-reported">reported</span> (Fortune, 2026-10-31; GPU Smith and datacentres.com report ~$700–750B / $720–745B <span class="tag tag-reported">reported</span>), yet the binding constraint for most buyers is no longer chips — it is power, memory supply, and enforceable agent controls.

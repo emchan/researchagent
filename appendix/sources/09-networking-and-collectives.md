@@ -1,4 +1,4 @@
-# 9. Networking and collectives: how many GPUs act like one
+# 2. Networking and collectives: how many GPUs act like one
 
 ## The one-sentence idea
 

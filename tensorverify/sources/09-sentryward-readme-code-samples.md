@@ -1,3 +1,5 @@
+# SentryWard — README code samples
+
 Source: [https://github.com/gpu-verifier/sentryward](https://github.com/gpu-verifier/sentryward) README (fetched 2026-12-06)
 
 ### Shell
@@ -11,13 +13,13 @@ pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</
 <code># Run the synchronization check, including race freedom
 sentryward kernel.ptx --input input.json > output.json
 
-# Override one analysis assumption for this invocation
+## Override one analysis assumption for this invocation
 sentryward kernel.ptx --input input.json --assume order_independent_atomics
 
-# Accepted keys and repository defaults
+## Accepted keys and repository defaults
 sentryward --list-assumptions
 
-# Also check equivalence to a PyTorch reference
+## Also check equivalence to a PyTorch reference
 sentryward kernel.ptx \
   --input input.json \
   --reference reference.py \

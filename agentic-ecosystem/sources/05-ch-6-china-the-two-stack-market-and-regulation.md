@@ -1,6 +1,5 @@
 # Ch 6 — China: the two-stack market and regulation
 
-[← Back to main report](#main)
 
 ## The two-stack market
 China in late 2026 runs two compute stacks, and the split is now institutionalized. Stack one — the domestic stack — is being curated by the state: the first-ever inclusion of AI chips in a "secure and reliable" procurement list added nine domestic options including Hygon, Iluvatar CoreX, MetaX, and Moore Threads <span class="tag tag-reported">reported</span> (tomshardware.com; scmp.com, accessed 2026-12-08). Stack two — the foreign-accessible stack — is what remains purchasable under export controls, and it shrinks with every regulatory revision. The two stacks use different silicon, different software ecosystems, and increasingly different buyers; treating China as one market is the most common sizing error Western analyses make.

@@ -452,3 +452,22 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   `<code> … </code></pre>` form is promoted at render time. Raw `<tag>` text
   inside code (e.g. `<iface>`, `<spec>`, `<M, N, K>`) must be escaped as
   `&lt;…&gt;` or the browser eats it as an element.
+
+## Directive 2026-12-31 (doubleagent): uniform sidebar chapter numbering
+
+- Sidebar (outline) chapter entries use the format **`N. Title`** — integer
+  chapter number, period, space, then the title. `Ch N —`, `Chapter N —` and
+  `Part X —` prefixes are normalized to `N. Title` at nav-build time in
+  `pagegen.build()` (and mirrored in the `OUTLINE_FIX_SCRIPT` rebuild path);
+  body headings keep their own style.
+- Sidebar numbering runs **without visual gaps**: supporting material placed
+  between numbered chapters (code samples, ledgers, sub-sections) carries the
+  parent's decimal sub-numbers (`3.1`, `3.2`, …). Self-numbered captions
+  (e.g. `Table 4.1. …`) are exempt and stay unnumbered. Front matter
+  (abstract, executive summary) and back matter (references, tools) stay
+  unnumbered.
+- Inserted chapters keep their canonical letter suffix until a full renumber
+  (`7b. Title`), never `Ch 7b —`.
+- Sidebar `<li>` elements must live inside an `<ol>`/`<ul>` with
+  `list-style:none` (UA markers render as stray bullets when `<li>` is
+  appended directly to `<nav>` — hwaccel/agentic defect 2026-12-31).

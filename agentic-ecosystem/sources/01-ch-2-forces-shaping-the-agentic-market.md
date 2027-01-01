@@ -1,6 +1,5 @@
 # Ch 2 — Forces shaping the agentic market
 
-[← Back to main report](#main)
 
 ## Demand signals
 The clearest enterprise demand signal of 2026 comes from banking, the most regulated industry with the deepest budgets. JPMorgan reports an ~$18B annual technology budget and 400+ production AI use cases by early 2026 <span class="tag tag-reported">reported</span> (councils.forbes.com, "Agentic Banking Is Creating A New Category Of Financial Risk"); a second source counts 450+ use cases and ~$1.5B of annual value <span class="tag tag-reported">reported</span> (neuralfactory.ai). The two counts conflict; this book presents both rather than picking one, because the disagreement itself is informative: even sophisticated buyers cannot agree on how to count agent use cases, which is a governance finding as much as a statistics one.

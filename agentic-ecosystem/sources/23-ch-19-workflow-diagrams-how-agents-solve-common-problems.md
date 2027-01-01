@@ -1,6 +1,5 @@
 # Ch 19 — Workflow diagrams: how agents solve common problems
 
-[← Back to main report](#main)
 
 Most "agents" in production are not novel architectures — they are a handful of recurring workflow shapes with different plumbing. This chapter decomposes six of those shapes: the coding agent, the deep-research swarm, customer service, financial compliance, computer-use, and the data analyst. For each we show the same three artifacts: a comparison card grid (reported fields separated from unverified ones), a stage-time pie chart of *active agent time*, and a flow diagram with per-stage time/bottleneck estimates. Every time figure without a source is an <span class="tag tag-estimate">estimate</span>; human-approval wait time is excluded from the active-time pies and called out in each caption.
 

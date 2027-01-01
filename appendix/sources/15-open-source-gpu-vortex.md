@@ -1,4 +1,4 @@
-# 5. A textbook open-source GPU: Vortex
+# 6. A textbook open-source GPU: Vortex
 
 > **Why this chapter exists.** Chapters 2 and 5 described GPUs as black boxes you call
 > through CUDA. **Vortex** is a *full-stack, open-source* GPU you can read end to end:

@@ -1,6 +1,5 @@
 # Ch 11 — Rack architecture design
 
-[← Back to main report](#main)
 
 <a id="ch11-compute"></a>
 ## Compute: what goes in the rack

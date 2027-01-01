@@ -78,6 +78,7 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 #sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
 
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
+@media(min-width:1240px){footer{margin-left:300px}}
 """
 PAGE_JS = r"""
 </script>

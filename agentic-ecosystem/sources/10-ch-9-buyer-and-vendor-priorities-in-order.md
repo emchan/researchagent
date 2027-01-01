@@ -1,6 +1,5 @@
 # Ch 9 — Buyer and vendor priorities in order
 
-[← Back to main report](#main)
 
 ## Buyer priorities, in order
 Priority order matters because buyer constraints bind in sequence: you cannot benchmark what you cannot power, you cannot scale what you cannot admit agents to, and you cannot optimize TCO for a workload whose residency architecture is wrong. The table below orders eight priorities for the typical 2026 buyer (enterprise or neocloud-adjacent), each with a "why now" grounded in a verified fact and a falsifiable test. Frontier labs reorder the top rows (interconnect first); regulated enterprises reorder toward controls first — the order below is the median case.

@@ -1,6 +1,5 @@
 # Ch 26 — Job-posting intelligence
 
-[← Back to main report](#main)
 
 Job postings are the cheapest public signal of strategy: a company posts what it intends to fund next quarter, before earnings calls describe it. This chapter reads 2026 posting and layoff data for the major players. Unlike most speculative sections of this book, the core figures here are dated and tracker-sourced — the layoff totals come from three independent trackers (Challenger, Gray & Christmas; TrueUp; layoffs.fyi), and open-role counts were compiled from company careers sites and Greenhouse/Ashby job boards in late November / early December 2026 (article sources read 2026-12-04; this chapter accessed 2026-12-08).
 

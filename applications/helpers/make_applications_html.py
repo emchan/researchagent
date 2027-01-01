@@ -77,6 +77,7 @@ footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 .svg-chart text{font-family:system-ui,sans-serif}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
+@media(min-width:1240px){footer{margin-left:310px}}
 """
 PAGE_JS = r"""
 (function(){

@@ -1,6 +1,5 @@
 # Ch 5 — Market sizing
 
-[← Back to main report](#main)
 
 ## Forecast vintages and scope
 Every market-size number in this chapter carries a vintage and a scope. The 2026 figures below were compiled 2026-12-08 from operator guidance and press compilations; they are guidance figures (what operators *said* they would spend), not realized spend, except where noted (io-fund.com's H1 2026 actuals of $301B across the big four <span class="tag tag-reported">reported</span>). Guidance figures move during the year — Microsoft's ~$170B was already cut from a prior outlook because of third-party data-center delays <span class="tag tag-reported">reported</span> — so a single "the market size" number would be dishonest.

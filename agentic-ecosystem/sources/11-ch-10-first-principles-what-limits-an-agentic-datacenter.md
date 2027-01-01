@@ -1,6 +1,6 @@
 # Ch 10 — First principles: what limits an agentic datacenter
 
-<style id="ra-stickhead">.ra-twrap>table>thead th{position:sticky;top:0;z-index:2}.tablewrap.scrollmax>table>thead th{position:sticky;top:0;z-index:2}.ra-twrap.scrollmax{overflow-x:auto}.ra-twrap>table{min-width:max-content}</style><style id="ra-twrap-css">.tablewrap.scrollmax{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tablewrap.scrollmax>table{margin:0}</style>[← Back to main report](#main)
+<style id="ra-stickhead">.ra-twrap>table>thead th{position:sticky;top:0;z-index:2}.tablewrap.scrollmax>table>thead th{position:sticky;top:0;z-index:2}.ra-twrap.scrollmax{overflow-x:auto}.ra-twrap>table{min-width:max-content}</style><style id="ra-twrap-css">.tablewrap.scrollmax{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tablewrap.scrollmax>table{margin:0}</style>
 
 <a id="ch10-power"></a>
 ## Power delivery: the 10× in four years

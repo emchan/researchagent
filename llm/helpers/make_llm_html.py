@@ -72,6 +72,7 @@ nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--acc
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
 footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}
+@media(min-width:1240px){footer{margin-left:310px}}
 """
 PAGE_JS = r"""(function(){var panel=document.getElementById('evo-illus-detail');if(!panel)return;var INFO={'moe-in':['Token into the FFN slot','In a MoE layer each token enters the feed-forward slot that a dense transformer would fill; the difference is what sits behind it.'],'moe-router':['Router / gating','Scores every expert for the token and keeps the top-k; gate weights scale each expert output.'],'moe-experts':['Expert FFNs','Each expert is an independent feed-forward block; only the selected top-k run for a given token, so compute per token stays bounded while capacity grows.'],'moe-combine':['Weighted sum','Selected expert outputs are combined with the gate weights to produce the layer output.'],'ssm-tokens':['Input sequence','Tokens enter the recurrent chain one step at a time.'],'ssm-state':['Selective state h_t','A recurrent, input-dependent state carries information forward; update cost per step is constant rather than quadratic in context.'],'ssm-out':['Output y_t','The readout from the state at each step; because state is recurrent, cost grows linearly with sequence length.'],'spec-draft':['Draft model','A small, cheap model proposes k candidate tokens autoregressively.'],'spec-draft-toks':['Proposed tokens','The candidate continuation the target model will check in parallel.'],'spec-verify':['Target verify pass','The large model scores all proposed tokens in one parallel forward pass, accepting a prefix and rejecting the first mismatch.'],'spec-accept':['Accepted prefix','Accepted tokens are emitted without further draft steps; latency win comes from verifying k tokens per pass.'],'spec-reject':['Rejected tail','On mismatch the tail is discarded/resampled from the target distribution, keeping output distribution equal to the target model.']};function show(k){var d=INFO[k];if(!d)return;panel.innerHTML='<strong>'+d[0]+'</strong><ul><li>'+d[1]+'</li></ul>';}document.addEventListener('mouseover',function(e){var g=e.target&&e.target.closest?e.target.closest('[data-illus]'):null;if(g)show(g.getAttribute('data-illus'));});document.addEventListener('focusin',function(e){var g=e.target&&e.target.closest?e.target.closest('[data-illus]'):null;if(g)show(g.getAttribute('data-illus'));});})();
 
@@ -214,10 +215,18 @@ console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded s
 (function(){
 function buildOutline(){
     var nav=document.getElementById('outline'); if(!nav) return;
+    // keep the server-rendered labels (they carry the uniform "N. Title"
+    // numbering); fall back to a normalized heading text
+    var staticLabels={};
+    [].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){
+      staticLabels[a.getAttribute('href')]=a.textContent;});
     var links=[];
     document.querySelectorAll('section[id] > h2, section[id] > h1, section[id] > .chapter-title, main h2[id], main h1[id], main h3[id]').forEach(function(h){
       var sec=h.closest('section')||h.parentElement; var id=sec && sec.id ? sec.id : h.id; if(!id) return;
-      var a=document.createElement('a'); a.href='#'+id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
+      var t=h.textContent.replace(/\s+/g,' ').trim();
+      var mm=t.match(/^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$/);
+      if(mm){ t=mm[1]+'. '+mm[2]; }
+      var a=document.createElement('a'); a.href='#'+id; a.textContent=staticLabels['#'+id]||t;
       nav.appendChild(a); links.push(a);
     });
   }

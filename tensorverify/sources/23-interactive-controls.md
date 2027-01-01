@@ -1,3 +1,5 @@
+# Interactive controls
+
 ## Interactive: filter + verification pipeline
 
 Use the filter to narrow this section's tables as you type; the pipeline diagram below shows the

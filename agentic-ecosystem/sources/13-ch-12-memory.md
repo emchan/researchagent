@@ -1,6 +1,5 @@
 # Ch 12 — Memory
 
-[← Back to main report](#main)
 
 <a id="ch12-tiers"></a>
 ## Memory tiers: the agentic memory hierarchy

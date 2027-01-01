@@ -1,6 +1,5 @@
 # Appendix C — Generation record / reproduction notes
 
-[← Back to main report](#main)
 
 This appendix is the artifact ledger for the chapter set it documents: which sections were generated, what artifacts each contains, and how the set can be reproduced. Per the project README, no changelog narrative is required — the ledger below is the record. Generation metadata: model qwen4-35b-a3b (this research/writer pass), generation date 2026-12-08, research-partial snapshot 2026-12-06.
 

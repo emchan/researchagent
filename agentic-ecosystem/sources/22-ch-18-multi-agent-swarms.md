@@ -1,6 +1,5 @@
 # Ch 18 — Multi-agent swarms
 
-[← Back to main report](#main)
 
 <a id="ch18-what-is-a-swarm"></a>
 ## 18.1 What a "swarm" is — and the naming trap

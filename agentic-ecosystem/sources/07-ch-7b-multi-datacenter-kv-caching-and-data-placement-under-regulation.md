@@ -1,6 +1,5 @@
 # Ch 7b — Multi-datacenter KV caching and data placement under regulation
 
-[← Back to main report](#main)
 
 ## What the KV cache holds, and why regulation cares
 Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit skips prefill for a shared prompt prefix. But a cache block is not neutral storage. It is prompt text — and depending on the workload, PII, PHI, or trade secrets — persisted outside the request path, replicated to whichever datacenters the cache pool spans, and evicted on a schedule the serving system chooses, not the data subject. Regulation treats that persistence as processing: cross-jurisdiction replication is a transfer, retention is storage limitation, and erasure rights reach cache blocks like any other copy. Data placement inherits the same logic one level down: where vectors, audit logs, and long-term stores live is a compliance decision first and a performance decision second; the KV cache obeys whichever placement rule its store obeys.

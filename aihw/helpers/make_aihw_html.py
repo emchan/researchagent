@@ -47,6 +47,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 .tok-kw{color:#7c3aed;font-weight:600}.tok-str{color:#0e7a41}.tok-num{color:#b45309}.tok-fn{color:#0b63d6}.tok-com{color:#6b7280;font-style:italic}.tok-bi{color:#6b7280}
 html[data-theme="dark"] .tok-kw{color:#c4b5fd}html[data-theme="dark"] .tok-str{color:#7ee0a3}html[data-theme="dark"] .tok-num{color:#f0c36b}html[data-theme="dark"] .tok-fn{color:#7ab5ff}html[data-theme="dark"] .tok-com{color:#9fb0cc}
 @media (prefers-color-scheme:dark){html[data-theme="auto"] .tok-kw{color:#c4b5fd}html[data-theme="auto"] .tok-str{color:#7ee0a3}html[data-theme="auto"] .tok-num{color:#f0c36b}html[data-theme="auto"] .tok-fn{color:#7ab5ff}html[data-theme="auto"] .tok-com{color:#9fb0cc}}
+@media(min-width:1240px){footer{margin-left:310px}}
 """
 PAGE_JS = r"""
     // ---------- Live document-wide search ----------

@@ -1,6 +1,5 @@
 # Ch 8 — Who deploys what
 
-[← Back to main report](#main)
 
 ## Operator patterns
 Agentic capacity is being deployed by four operator patterns, and the patterns are not interchangeable: **frontier labs** buy at GW scale and dual-source silicon; **hyperscalers** sell managed capacity and own-silicon inference; **neoclouds** resell substrate under financing pressure; **enterprises** gate agent admission harder than they buy capacity. The deployments table below maps each pattern to its hardware posture with a confidence column, because the evidence classes differ: capacity announcements (OpenAI–AMD), audited registration disclosures (Cerebras), and press-reported use-case counts (JPMorgan) prove different things.

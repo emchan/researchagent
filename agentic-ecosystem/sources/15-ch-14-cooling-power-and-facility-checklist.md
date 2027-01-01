@@ -1,6 +1,5 @@
 # Ch 14 — Cooling, power, and facility checklist
 
-[← Back to main report](#main)
 
 <a id="ch14-checklist"></a>
 ## Facility checklist

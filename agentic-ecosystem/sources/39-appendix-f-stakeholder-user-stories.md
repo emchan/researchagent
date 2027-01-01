@@ -1,6 +1,5 @@
 # Appendix F — Stakeholder user stories
 
-[← Back to main report](#main)
 
 ## Who this book is for, and what each reader should do with it
 
