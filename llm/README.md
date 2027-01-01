@@ -10,7 +10,7 @@ then produce a single self-contained, interactive HTML report.
 
 ## Sources
 
-- Research note: [`sources/numerics-rounding-agent-dumber.md`](sources/numerics-rounding-agent-dumber.md)
+- Research note: [`sources/04-numerics-rounding-divergence.md`](sources/04-numerics-rounding-divergence.md)
   — why agents behave worse ("dumber") when numerics/rounding differ: FP non-associativity,
   batch/TP/GPU reduction-order flips, mantissa-bit perturbation scaling, cascade into reasoning
   chains and tool calls, mitigations (batch-invariant kernels, shape-deterministic reduction,

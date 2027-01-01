@@ -1,13 +1,13 @@
-# Ch 22 — Next steps for performance and throughput workloads
+# Ch 24 — Next steps for performance and throughput workloads
 
 
 Performance planning for agentic workloads in late 2026 is dominated by four physical constraints: HBM4 supply (3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP forecast +121–122% YoY into 2027), interconnect bandwidth (NVLink6 260 TB/s vs CX9 28.8 TB/s vs 1.6 Tbps Nitro v7), host memory capacity (DDR5 16Gb chip contract price $8.70 in Oct 2025 → $48 in Sep 2026, +451%), and cooling (120–227 kW per rack for Rubin NVL72, 600 kW class for Kyber). The tables below map workload families to bottleneck and next-step actions.
 
-This chapter is written for buyers and builders who must choose between NVIDIA Rubin, AMD Helios, Intel Xeon 6+, AWS Graviton5/Trainium3, and custom silicon (Google TPU, Microsoft Maia, AWS Trainium). The "bottleneck" column is not a vendor claim; it is a physical limit that every stack must respect. The "memory/interconnect/host/storage/cooling" columns map to the rack design decisions in Ch 11–15.
+This chapter is written for buyers and builders who must choose between NVIDIA Rubin, AMD Helios, Intel Xeon 6+, AWS Graviton5/Trainium3, and custom silicon (Google TPU, Microsoft Maia, AWS Trainium). The "bottleneck" column is not a vendor claim; it is a physical limit that every stack must respect. The "memory/interconnect/host/storage/cooling" columns map to the rack design decisions in Ch 13–15.
 
 ## Performance/throughput next steps: workload fit and co-design
 
-Ch 22 / Performance/throughput next steps table
+Ch 24 / Performance/throughput next steps table
 
 | Workload | Bottleneck | Memory | Interconnect | Host | Storage | Cooling |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Ch 22 / Performance/throughput next steps table
 
 ## Benchmarks for purchase: what to measure, what to trust
 
-Ch 22 / Benchmarks for purchase table
+Ch 24 / Benchmarks for purchase table
 
 | Benchmark | What it measures | Scoring | Caveats | Use |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Ch 22 / Benchmarks for purchase table
 
 ## Purchase use: workload-to-benchmark mapping
 
-Ch 22 / Purchase use table
+Ch 24 / Purchase use table
 
 | Workload | Benchmarks to run | Rack metrics to report |
 |---|---|---|
@@ -58,7 +58,7 @@ Ch 22 / Purchase use table
 
 Vendor co-design is the dominant strategy in 2026: NVIDIA pairs Rubin GPU with Vera CPU and CX9 NIC; AMD pairs MI455X with EPYC Venice; Intel pairs Clearwater Forest with Crescent Island and SambaNova RDU; AWS pairs Graviton5 with Trainium3 and Nitro v7. Buyers should test portability before committing: ROCm vs CUDA, oneAPI vs CUDA, and custom silicon (TPU, Trainium, Maia) all carry vendor lock-in risk. The "portability" chip above is not a guarantee; it is a checklist of what to qualify.
 
-<div class="takeaways"><strong>Takeaways — Ch 22</strong>
+<div class="takeaways"><strong>Takeaways — Ch 24</strong>
 
 - Performance planning is dominated by physical limits in memory supply, interconnect bandwidth, and host behaviour that every stack must respect regardless of marketing.
 - Benchmarks are only useful for purchase decisions when they measure the buyer's own workload fit, with trust placed in matched and reproducible evidence.

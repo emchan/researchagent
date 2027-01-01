@@ -1,4 +1,4 @@
-# Ch 31 — Does Rust change how agents search for bugs vs C/C++?
+# Ch 33 — Does Rust change how agents search for bugs vs C/C++?
 
 ## The one-sentence idea
 
@@ -107,7 +107,7 @@ violation."
 - The C/C++ hunt is *evidence-hungry* (ch18: crash dumps, record-replay); the Rust hunt is
   *constraint-driven* — the compiler does most of the finding, and the agent's job is to not mute it.
 
-<div class="takeaways"><strong>Takeaways — Ch 19</strong>
+<div class="takeaways"><strong>Takeaways — Ch 21</strong>
 <ul>
 <li>Yes: Rust eliminates the dominant bug class (memory unsafety, ~65–70% of C/C++ serious bugs) from safe code, so the agent's hunt shifts to logic, panics, deadlocks, unsafe, and deps.</li>
 <li>The borrow checker is not the bottleneck for agents — it is 1.7% of Copilot-runtime diagnostics; 682/736 sessions had zero ownership errors. The compiler's energy goes to mechanical mistakes.</li>

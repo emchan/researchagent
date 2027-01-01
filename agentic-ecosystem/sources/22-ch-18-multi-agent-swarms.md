@@ -1,4 +1,4 @@
-# Ch 18 — Multi-agent swarms
+# Ch 20 — Multi-agent swarms
 
 
 <a id="ch18-what-is-a-swarm"></a>
@@ -9,13 +9,13 @@ Underneath the branding, every surveyed framework implements a small family of t
 
 The practical consequence for capacity planning: a swarm is not one workload, it is six workload shapes with different memory, network, and scheduling signatures. The patterns table below is the map; the rest of the chapter works the failure modes, the snapshot/fork mechanics, and the scaling rules that follow from the shape you pick. <span class="tag tag-estimate">estimate</span> (framing; pattern costs are planning arithmetic)
 
-<span class="figure-label">Ch 18 / Swarm patterns table</span>
+<span class="figure-label">Ch 20 / Swarm patterns table</span>
 | Pattern | Shape | Compute footprint | Good for | Characteristic failure mode |
 |---|---|---|---|---|
 | Orchestrator-worker (fan-out/fan-in) | One lead agent dispatches subagents as tools, collects results | Lead holds N parallel contexts; HBM footprint ≈ N× single agent at peak; network light (in-process or local RPC) | Bounded subtasks with one owner of the final answer; shared guardrails in one place (OpenAI Agents SDK "agents as tools", LangGraph supervisor) | Lead context bloat if full histories are returned; lead becomes the serialization bottleneck |
 | Map-reduce (concurrent fan-out) | Same task applied to many inputs, then a merge step | Peak = fan-out width × worker context; merge step is serial and dominates wall-clock at high width | Deep research over many sources, bulk classification, code review across many files | Merge conflicts, duplicate work, sub-linear speedup (Amdahl on the reduce step) |
-| Debate / ensemble | Two or more agents argue or vote; judge selects | K× token cost for K debaters; latency ≈ rounds × per-round time | High-stakes single answers, fact-checking, red-team review (see Ch 19 compliance flow) | Cost blowup with rounds; correlated errors if debaters share a base model |
-| Pipeline (sequential) | Fixed order; each agent's output feeds the next | Lowest peak concurrency; each stage scales independently | Coding bug→PR, analyst query→report (Ch 19 flows); deterministic, auditable | Stage latency stacks; one bad output poisons all downstream stages; no parallelism unless staged |
+| Debate / ensemble | Two or more agents argue or vote; judge selects | K× token cost for K debaters; latency ≈ rounds × per-round time | High-stakes single answers, fact-checking, red-team review (see Ch 21 compliance flow) | Cost blowup with rounds; correlated errors if debaters share a base model |
+| Pipeline (sequential) | Fixed order; each agent's output feeds the next | Lowest peak concurrency; each stage scales independently | Coding bug→PR, analyst query→report (Ch 21 flows); deterministic, auditable | Stage latency stacks; one bad output poisons all downstream stages; no parallelism unless staged |
 | Blackboard / shared topic (group chat) | All agents read/write one shared thread or state store | Every participant pays to read everything; state store becomes hot spot | Open-ended exploration where the sequence is unknown (classic AutoGen GroupChat; AG2 typed channels) | Context loss for private reasoning; group grows past a handful and cost/latency degrade |
 | Hierarchical (manager tree) | Manager decomposes and assigns down a tree; subordinates report up | Footprint grows with tree depth×width; middle managers are coordination overhead | Large decomposable goals (CrewAI hierarchical, Google ADK coordinator, Magentic) | Telephone-game context loss across hops; manager becomes single point of failure |
 
@@ -27,7 +27,7 @@ What actually travels at a handoff decides which failure mode dominates. Full-hi
 
 One instrumented run quantifies the overhead: a two-subagent supervisor built with `create_agent` produced 6 calls, 4.5 KB of transferred payload, a 270-byte writer request, and 93 MB peak memory; the archived `langgraph-supervisor` library sent 7.2 KB and passed full history to the writer. Single-digit-KB handoffs mean the coordination plane itself is cheap — the expensive plane is the model context each agent carries, which is why context loss and cost blowup, not network bytes, are the real swarm taxes. <span class="tag tag-reported">reported</span> (agentopsguide.com measurement, 2026-11-05; treat as one vendor's test) <span class="tag tag-estimate">estimate</span> (generalizing to "coordination plane is cheap" is judgment)
 
-<span class="figure-label">Ch 18 / Swarm failure-mode table</span>
+<span class="figure-label">Ch 20 / Swarm failure-mode table</span>
 | Failure mode | Mechanism | Early signal | Mitigation |
 |---|---|---|---|
 | Double-work | Decomposition boundaries leak; two workers claim the same subtask | Worker output similarity spikes; duplicate tool calls against the same resource | Explicit write-locks per subtask; dedupe at fan-in; deterministic task assignment via code, not LLM judgment |
@@ -41,11 +41,11 @@ One instrumented run quantifies the overhead: a two-subagent supervisor built wi
 ## 18.3 Snapshot/fork: agent state and the KV cache
 Forking a worker cheaply means forking three things: the **context window state** (the text history, typically 50–500 KB for a long session), the **tool/sandbox state** (filesystem, browser session, database cursor), and the **KV cache** — the per-token attention key/value tensors that make resuming a conversation fast. The KV cache is the expensive one: for a 70B-class GQA model (80 layers, 8 KV heads, 128-dim heads, FP16), each cached token costs roughly 0.3 MB, so an 8K-token context is ~2.6 GB and a 128K-token context is ~40 GB per session. <span class="tag tag-estimate">estimate</span> (planning arithmetic: 2 × layers × kv-heads × head-dim × 2 bytes/token; verify against your actual model config)
 
-Copy-on-write prefix sharing is the standard trick: forked workers share the immutable prompt prefix and only diverge on new tokens, so a fan-out of N workers over the same task costs roughly one prefix plus N suffixes, not N prefixes. This is the same mechanism inference engines use for parallel sampling, and it is why KV-aware routing (Ch 20) and swarm fan-out are the same capacity problem viewed from two sides. TrendForce's 2026 report line "HBM Downgrade Drives KV Cache Offload Demand" confirms the supply side is already pushing KV state out of HBM into cheaper tiers. <span class="tag tag-reported">reported</span> (TrendForce report title, 2026-09-21, via research notes) <span class="tag tag-estimate">estimate</span> (copy-on-write cost model)
+Copy-on-write prefix sharing is the standard trick: forked workers share the immutable prompt prefix and only diverge on new tokens, so a fan-out of N workers over the same task costs roughly one prefix plus N suffixes, not N prefixes. This is the same mechanism inference engines use for parallel sampling, and it is why KV-aware routing (Ch 22) and swarm fan-out are the same capacity problem viewed from two sides. TrendForce's 2026 report line "HBM Downgrade Drives KV Cache Offload Demand" confirms the supply side is already pushing KV state out of HBM into cheaper tiers. <span class="tag tag-reported">reported</span> (TrendForce report title, 2026-09-21, via research notes) <span class="tag tag-estimate">estimate</span> (copy-on-write cost model)
 
 Cross-node KV transfer is where the >10 MB arrows appear. A fork that must move a full 128K-context cache (~40 GB) between GPUs is a datacenter-scale transfer, not an RPC; engines and runtimes like NVIDIA Dynamo's NIXL library exist specifically to accelerate exactly this class of transfer across heterogeneous memory and storage tiers. <span class="tag tag-reported">reported</span> (docs.nvidia.com/dynamo, accessed 2026-12-08) The sequence diagram below annotates each hop with payload and latency estimates; bold red arrows mark transfers plausibly exceeding 10 MB.
 
-<span class="figure-label">Ch 18 / Swarm snapshot-fork sequence mermaid</span>
+<span class="figure-label">Ch 20 / Swarm snapshot-fork sequence mermaid</span>
 <pre class="mermaid">
 flowchart TD
   O["1. Orchestrator: fork decision (control plane)"] -->|"control msg ~1 KB, under 1 ms (est)"| P["2. Parent snapshot: context window + tool state"]
@@ -66,7 +66,7 @@ Two different scaling questions get conflated. **Concurrency** is parallelism *w
 
 The chart below shows an illustrative sub-linear concurrency curve: speedup rises steeply to ~8 workers, then flattens as the serial merge step and merge-conflict resolution dominate. It is planning arithmetic, not a measurement — but the shape (steep, then flattening) is what the failure-mode table predicts, and buyers should demand this curve from any vendor claiming swarm speedups. <span class="tag tag-estimate">estimate</span>
 
-<span class="figure-label">Ch 18 / Concurrency scaling chart</span>
+<span class="figure-label">Ch 20 / Concurrency scaling chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch18ScalingChart" aria-label="Illustrative wall-clock speedup versus concurrent workers, sub-linear (estimate)"></canvas></div>
 Figure is illustrative planning arithmetic (estimate): speedup ≈ W/(1+(W−1)·s) shape with a serial merge fraction; hover points for values. Real curves depend on task decomposability and merge cost — measure yours at widths 1, 4, 16 before committing rack capacity.
 
@@ -77,7 +77,7 @@ Figure is illustrative planning arithmetic (estimate): speedup ≈ W/(1+(W−1)�
 - **The KV cache is the swarm's real unit of capacity.** Fork cost scales with context length (≈0.3 MB/token for a 70B-class GQA model); cross-node forks are >10 MB transfers that belong on the interconnect, not the RPC bus. <span class="tag tag-estimate">estimate</span>
 - **Scale concurrency and total agents as separate budgets.** Concurrency saturates at the serial merge step; total agents saturates memory, sandboxes, and failure modes. Buy for the curve you measured, not the headline width. <span class="tag tag-estimate">estimate</span>
 
-<div class="takeaways"><strong>Takeaways — Ch 18</strong>
+<div class="takeaways"><strong>Takeaways — Ch 20</strong>
 
 - The word swarm hides a naming trap: buyers should pick a topology and handoff contract rather than a framework brand.
 - Supervisor, pipeline, hierarchical, peer handoff, fan-out and fan-in, and shared-topic shapes impose different memory, network, and scheduling signatures.

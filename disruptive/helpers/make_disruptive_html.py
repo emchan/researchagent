@@ -43,10 +43,11 @@ from venue_trends import (DEEP_VENUES, TREND_VENUES, FUNDING, TOPIC_CLUSTERS,
 
 sys.path.insert(0, os.path.dirname(BASE))
 import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
+import pagegen as pg  # noqa: E402  (shared MODELNAME/DATE for the dated copy)
 
 TEMPLATE = os.path.join(HELPERS, "report-template.html")
 OUT_INDEX = os.path.join(BASE, "index.html")
-OUT_DATED = os.path.join(BASE, "disruptive-research-qwen4-35b-a3b-2026-12-08.html")
+OUT_DATED = os.path.join(BASE, f"disruptive-research-{pg.MODELNAME}-{pg.DATE}.html")
 
 h = open(TEMPLATE).read()
 

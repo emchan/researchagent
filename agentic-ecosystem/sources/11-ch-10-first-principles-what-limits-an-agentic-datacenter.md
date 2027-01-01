@@ -1,4 +1,4 @@
-# Ch 10 — First principles: what limits an agentic datacenter
+# Ch 12 — First principles: what limits an agentic datacenter
 
 <style id="ra-stickhead">.ra-twrap>table>thead th{position:sticky;top:0;z-index:2}.tablewrap.scrollmax>table>thead th{position:sticky;top:0;z-index:2}.ra-twrap.scrollmax{overflow-x:auto}.ra-twrap>table{min-width:max-content}</style><style id="ra-twrap-css">.tablewrap.scrollmax{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tablewrap.scrollmax>table{margin:0}</style>
 
@@ -10,7 +10,7 @@ Every generation invalidated the previous electrical design, which is why buyers
 
 For planning, the practical range a buyer must underwrite in 2027 is 120–230 kW per AI rack for current-generation deployments, with 600 kW-class Kyber racks a 2027–2028 facility decision. Any figure outside these bands should be treated as <span class="tag tag-unverified">unverified</span> until a vendor datasheet confirms it.
 
-<span class="figure-label">Ch 10 / Power delivery table</span>
+<span class="figure-label">Ch 12 / Power delivery table</span>
 | Rack generation | Approx IT power | Cooling | Status (as of 2026-12-08) |
 |---|---|---|---|
 | Hopper HGX H100-era (8 GPU) | ~30–40 kW reported | Air or air-assisted; some liquid retrofits | Installed base; still the reference for air-cooled rooms |
@@ -19,7 +19,7 @@ For planning, the practical range a buyer must underwrite in 2027 is 120–230 k
 | Vera Rubin NVL72 | 156 / 187 / 227 kW (MaxLPS / Max-Q / Max-P profiles) reported | Described as 100% liquid-cooled, 45 °C warm-water inlet reported | Volume production H2 2026 per NVIDIA roadmap; draw profiles vendor-stated |
 | Rubin Ultra "Kyber" | ~600 kW quoted (2025 figure, possibly revised) reported | 800 VDC facility-to-rack distribution planned; liquid | unverified — specs "in flux"; slip reports to 2028 contested by NVIDIA ("roadmap intact") |
 | Feynman-era | ~1 MW class discussed reported | Not finalized | Roadmap horizon; treat as unverified |
-<span class="figure-label">Ch 10 / Rack power chart</span>
+<span class="figure-label">Ch 12 / Rack power chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch10-rack-power" role="img" aria-label="Bar chart of rack IT power by generation, showing approximate ranges from 30-40 kW Hopper era to ~600 kW Kyber and ~1 MW Feynman class"></canvas></div>
 Bars show approximate ranges (floating bars: low→high) compiled from the reported figures above; midpoint placement within a range is <span class="tag tag-estimate">estimate</span>. Kyber and Feynman are point/roadmap figures, not measured.
 
@@ -45,27 +45,27 @@ Memory is a hard physical constraint on rack build-out. HBM consumes 3–4× the
 
 Commodity memory is not a safe harbor: the 16Gb DDR5 chip contract price went from $8.70 (Oct 2025) to $48 (Sep 2026), +451%; the DDR4 8Gb part hit a record $27.50 (Oct 2026), meaning DDR4 per-Gb now costs more than DDR5. Q3 2026 DRAM industry revenue was ~$192.6B (+24.5% QoQ; +369% YoY per Counterpoint) while bit shipments grew only ~4%. Samsung's reported HBM4 asking price for 2027 annual contracts is $4.5–4.9/Gb versus an HBM3E long-term-agreement reference near $1.50/Gb. TrendForce expects 2027 price gains to narrow quarter by quarter and go flat in 2H27. <span class="tag tag-reported">reported</span>
 
-Buyers are responding by trimming specs — 8-Hi HBM instead of 12-Hi, capacity downgrades such as MI450X at 288 GB versus MI455X at 432 GB, and KV-cache offload to cheaper tiers. This is supply-driven, not demand-driven, and it directly shapes the memory-tier architecture in Ch 12. <span class="tag tag-reported">reported</span>
+Buyers are responding by trimming specs — 8-Hi HBM instead of 12-Hi, capacity downgrades such as MI450X at 288 GB versus MI455X at 432 GB, and KV-cache offload to cheaper tiers. This is supply-driven, not demand-driven, and it directly shapes the memory-tier architecture in Ch 14. <span class="tag tag-reported">reported</span>
 
 <a id="ch10-capital"></a>
 ## Interconnect and capital limits
 Capital is abundant but concentrated: AI capex is forecast at $1.52T in 2027 (+60% YoY per TrendForce), NVIDIA claims ~$1T in orders through 2027 (Huang, GTC 2026), expects supply bottlenecks at least through fiscal 2028, and describes memory as being in "extreme pricing conditions." Meanwhile TrendForce reports server CPUs — especially from agentic AI and inference demand — in short supply through 2026, with Intel's next-gen server launch slipping to 2027 and Arm-based server CPUs taking a "much larger share." <span class="tag tag-reported">reported</span>
 
-The interconnect limit is therefore two-sided: optical/co-packaged optics are arriving (Ch 11) to keep scale-out fabrics from eating the rack, and capital concentration means a small number of buyers set the marginal price for HBM, CoWoS, and MW. For first-principles purposes: power sets the rack count, grid queues set the timeline, memory sets the spec you can actually buy, and capital sets who gets allocation first. <span class="tag tag-estimate">estimate</span> (synthesis of the reported figures above)
+The interconnect limit is therefore two-sided: optical/co-packaged optics are arriving (Ch 13) to keep scale-out fabrics from eating the rack, and capital concentration means a small number of buyers set the marginal price for HBM, CoWoS, and MW. For first-principles purposes: power sets the rack count, grid queues set the timeline, memory sets the spec you can actually buy, and capital sets who gets allocation first. <span class="tag tag-estimate">estimate</span> (synthesis of the reported figures above)
 
-<span class="figure-label">Ch 10 / Takeaways</span>
+<span class="figure-label">Ch 12 / Takeaways</span>
 <div style="border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:1em 0">
-<strong>Ch 10 takeaways</strong>
+<strong>Ch 12 takeaways</strong>
 
 - Rack IT power grew ~10× in four years (30–40 kW → 120–142+ kW → 156–227 kW → ~600 kW Kyber quoted); every generation forced a new electrical design (50 V busbar → 4×110 kW shelves → 800 VDC planned). <span class="tag tag-reported">reported</span>
 - The grid is the pacing item: ERCOT ~420.5 GW requested vs ~8.9 GW energized; ~74% of US queued AI load is modeled as phantom; time-to-power ~26 months (ERCOT) vs ~32.5 months (PJM). Underwrite realization ratios per market, not queue headlines. <span class="tag tag-reported">reported</span>
-- Memory supply drives spec downgrades (8-Hi HBM, 288 GB vs 432 GB SKUs) and pushes KV-cache offload to cheaper tiers — a supply-side fact that shapes Ch 12's memory-tier design. <span class="tag tag-reported">reported</span>
+- Memory supply drives spec downgrades (8-Hi HBM, 288 GB vs 432 GB SKUs) and pushes KV-cache offload to cheaper tiers — a supply-side fact that shapes Ch 14's memory-tier design. <span class="tag tag-reported">reported</span>
 
 </div>
 
 Sources for this chapter (accessed 2026-12-08 unless noted): research notes file analysis-qwen4-35b-a3b-part3-4.html (snapshot 2026-12-06) citing Supermicro GB300 datasheet (2025-09), HPE QuickSpecs a50009244enw, NVIDIA nvl72-ai-factory docs (2026-03), Lightyard Vera Rubin note (2026-10-22), Tom's Hardware Vera Rubin deep dive (2025-11-17), Lenovo LP2357 (2026-08-30), AIxEnergy weekly benchmarks (2026-12-02/03), dchub.cloud interconnection queue (Dec 2026), Kardashev Labs queue tracker (2026-11-04), Modo Energy (2026-11-03), TrendForce HBM bulletin (2026-11-19) and press (2026-09-29, 2026-12-01), TechRadar (2026-11-11), vlsi.kr (2026-11-14), Counterpoint via vlsi.kr.
 
-<div class="takeaways"><strong>Takeaways — Ch 10</strong>
+<div class="takeaways"><strong>Takeaways — Ch 12</strong>
 
 - An agentic data centre starts as an electrical problem, and each hardware generation can invalidate the previous electrical design.
 - Liquid cooling has become the default expectation at high rack density, while grid interconnection queues now pace how quickly capacity can be energised.

@@ -1,4 +1,4 @@
-# 20. The market for finding, backporting, and verifying security bugs — and the silicon it demands
+#The market for finding, backporting, and verifying security bugs — and the silicon it demands
 
 Horizon note, 2026-12-23. Three questions: (a) how big is the market for testing/finding security
 bugs, backporting the fixes, and testing the backports; (b) does that work require purchasing new

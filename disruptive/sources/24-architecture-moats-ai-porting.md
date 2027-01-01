@@ -1,4 +1,4 @@
-# 24. Do CPU/GPU architecture moats survive AI-assisted porting?
+#Do CPU/GPU architecture moats survive AI-assisted porting?
 
 Horizon note, 2026-12-23. Question: when AI makes porting code across architectures
 cheap — agents translating CUDA→HIP at scale, Triton abstracting the ISA, models writing

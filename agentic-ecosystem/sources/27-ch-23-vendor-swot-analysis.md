@@ -1,4 +1,4 @@
-# Ch 23 — Vendor SWOT analysis
+# Ch 25 — Vendor SWOT analysis
 
 
 Vendor SWOT analysis is not a ranking; it is a map of exposure. Each player—NVIDIA, AMD, Intel, Arm/AWS, and Meta (cross-cutting)—has strengths that are real, weaknesses that are structural, opportunities that are conditional, and threats that are systemic. The 6-card interactive SWOT summary below reveals full reasoning on hover/click/focus, with confidence chips indicating whether each claim is <span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, or <span class="tag tag-unverified">unverified</span>.
@@ -7,7 +7,7 @@ The "bust exposure" table is the risk map: debt, commitments, debt/revenue ratio
 
 ## SWOT summary: 6-card interactive infographic
 
-Ch 23 / SWOT summary infographic
+Ch 25 / SWOT summary infographic
 
 <div class="cards" role="list" aria-label="Vendor SWOT summary">
 <div class="card" role="listitem" tabindex="0" data-detail="NVIDIA Strengths: CUDA ecosystem maturity; HBM4 supply lock (SK Hynix, Samsung, Micron); NVLink6 260 TB/s interconnect; Vera Rubin NVL144 volume production H2 2026 (3.6 EF FP4/rack, 13 TB HBM4, 260 TB/s NVLink6, 120–130 kW air/liquid per rack); Groq 3 LPU + LPX inference rack (GTC March 2026) for low-latency decode; NVLink Fusion opening NVLink to third parties; NVIDIA claims ~$1T in orders through 2027 (Huang, GTC 2026). Weaknesses: naming/slip risk (NVL144 renamed NVL72; Kyber NVL144 slip to 2028 reported by SemiAnalysis/Tom's Hardware July 6, 2026); HBM4 supply constraint (3–4x commodity DRAM wafer area per bit-equivalent); CoWoS packaging bottleneck; DOJ antitrust probe reported Sept 10, 2026. Opportunities: Rubin Ultra NVL576 (2H 2027, Kyber, ~600 kW class); Groq-style China market play (Reuters, Mar 2026); NVLink Fusion ecosystem expansion. Threats: AMD MI400/Helios momentum (OpenAI 6 GW, Meta 6 GW, Anthropic up to 2 GW); custom silicon (TPU, Trainium, Maia); memory price inflation (+121–122% YoY HBM ASP forecast into 2027); grid interconnection delays (ERCOT ~420–474 GW requested vs ~37 GW approved, ~9 GW energized, June 2026).">### NVIDIA <span class="tag tag-reported">reported</span>**Strengths:** CUDA, HBM4 supply, NVLink6, Groq 3 LPU. **Weaknesses:** slip risk, HBM4 constraint, DOJ probe. **Opportunities:** Rubin Ultra, China market, NVLink Fusion. **Threats:** AMD momentum, custom silicon, memory prices, grid delays.
@@ -39,7 +39,7 @@ Ch 23 / SWOT summary infographic
 
 ## Bust exposure: debt, commitments, exposure rating
 
-Ch 23 / Bust exposure table
+Ch 25 / Bust exposure table
 
 | Company | Debt | Commitments | Debt/Revenue | Exposure rating |
 |---|---|---|---|---|
@@ -54,16 +54,16 @@ Highlighted rows (CoreWeave, Nebius) are High exposure: debt/revenue ratios ~13�
 
 ## Fleet mix: CPU and accelerator vendor mix estimates
 
-Ch 23 / Fleet mix tables
+Ch 25 / Fleet mix tables
 
 | Segment | CPU vendor mix (estimate) | Accelerator vendor mix (estimate) | Confidence/basis |
 |---|---|---|---|
 | Frontier labs (OpenAI, Anthropic, Meta, Google) | estimate ARM: 40–60% (Graviton5, Grace CPU, custom); x86: 40–60% (EPYC, Xeon) | estimate NVIDIA: 50–70% (H100, H200, B200, Rubin); AMD: 20–40% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia) | unverified Based on public deployments (Ch 3 / Named deployments table) and vendor announcements; not independently verified |
 | Hyperscalers (AWS, Azure, GCP) | estimate ARM: 30–50% (Graviton5, Ampere, custom); x86: 50–70% (EPYC, Xeon) | estimate NVIDIA: 60–80% (A100, H100, H200, B200); AMD: 10–30% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia) | unverified Based on public deployments (Ch 3 / Provider footprints table) and vendor announcements; not independently verified |
-| Neoclouds (CoreWeave, Nebius, Lambda, Nscale) | estimate x86: 70–90% (EPYC, Xeon); ARM: 10–30% (Graviton5, Grace CPU) | estimate NVIDIA: 80–95% (H100, H200, B200, Rubin); AMD: 5–20% (MI300X, MI455X) | unverified Based on public deployments (Ch 8 / Deployments table) and vendor announcements; not independently verified |
+| Neoclouds (CoreWeave, Nebius, Lambda, Nscale) | estimate x86: 70–90% (EPYC, Xeon); ARM: 10–30% (Graviton5, Grace CPU) | estimate NVIDIA: 80–95% (H100, H200, B200, Rubin); AMD: 5–20% (MI300X, MI455X) | unverified Based on public deployments (Ch 10 / Deployments table) and vendor announcements; not independently verified |
 | Self-hosted enterprises | estimate x86: 80–95% (EPYC, Xeon); ARM: 5–20% (Graviton5, Grace CPU) | estimate NVIDIA: 70–90% (A100, H100, H200); AMD: 5–15% (MI300X); Intel: 5–10% (Gaudi 3) | unverified Based on Ch 4 / Customers at a glance table and vendor announcements; not independently verified |
 
-Ch 23 / Fleet mix chart
+Ch 25 / Fleet mix chart
 
 <div class="chart-wrap" style="height:320px"><canvas id="ch23-fleet-mix" aria-label="Fleet mix chart: CPU and accelerator vendor mix by segment"></canvas></div>
 
@@ -72,22 +72,22 @@ The fleet mix chart is an estimate, not a measured market share. It is based on 
 ## Vendor watch-list: what to watch, trigger, what would change the assessment
 The cards below are the standing monitoring list for this chapter's vendor assessments: per player, one card stating *what to watch*, the *trigger* that should re-open the assessment, and *what would change the assessment*. Hover/click a card for the full reasoning (the shared detail bar shows it). The list complements the 2027-tests cards above: those are dated milestone tests; this is the per-vendor watch discipline that survives between milestones. All triggers are drawn from primary sources or tagged <span class="tag tag-estimate">estimate</span>/<span class="tag tag-unverified">unverified</span> where they are not.
 
-<span class="figure-label">Ch 23 / Vendor watch-list infographic (cards; hover/click for detail)</span>
+<span class="figure-label">Ch 25 / Vendor watch-list infographic (cards; hover/click for detail)</span>
 <div class="cards" role="list" aria-label="Vendor watch-list">
-<div class="card" role="listitem" tabindex="0" data-detail="NVIDIA: watch Rubin Ultra NVL576 volume delivery (2H 2027, Kyber), HBM4 supply lock (three suppliers), DOJ antitrust probe, and whether the ~3.6 EF FP4 rack headline survives a matched-precision bake-off (Ch 25). Trigger: official spec-sheet release or a delivery slip past 2027. Would change the assessment: a Rubin Ultra slip to 2028 flips Kyber-class rack planning to 'negotiate delivery penalties'; a matched bake-off showing usable throughput far below the sparse-peak headline re-bases every rack comparison in this book.">### NVIDIA <span class="tag tag-reported">reported</span>Watch: Rubin Ultra delivery, HBM4 supply, antitrust probe, headline-vs-bake-off gap. Assessment flips on delivery slip or bake-off failure.
+<div class="card" role="listitem" tabindex="0" data-detail="NVIDIA: watch Rubin Ultra NVL576 volume delivery (2H 2027, Kyber), HBM4 supply lock (three suppliers), DOJ antitrust probe, and whether the ~3.6 EF FP4 rack headline survives a matched-precision bake-off (Ch 27). Trigger: official spec-sheet release or a delivery slip past 2027. Would change the assessment: a Rubin Ultra slip to 2028 flips Kyber-class rack planning to 'negotiate delivery penalties'; a matched bake-off showing usable throughput far below the sparse-peak headline re-bases every rack comparison in this book.">### NVIDIA <span class="tag tag-reported">reported</span>Watch: Rubin Ultra delivery, HBM4 supply, antitrust probe, headline-vs-bake-off gap. Assessment flips on delivery slip or bake-off failure.
 </div>
 <div class="card" role="listitem" tabindex="0" data-detail="AMD: watch MI455X/Helios volume (OpenAI 6 GW, Meta 6 GW, Anthropic <=2 GW commitments), MI500 roadmap, ROCm maturity via MLPerf submissions and vLLM/SGLang support. Trigger: first independent shipment verification or an order-book-depth disclosure. Would change the assessment: verified volume shipments upgrade AMD from 'value challenger' to dual-source default for inference; persistent ROCm gaps &gt;12 months behind CUDA keep it secondary for agentic serving. The 432 GB MI455X memory figure is this book's arithmetic (estimate), not a vendor spec — verify before purchase.">### AMD <span class="tag tag-reported">reported</span> <span class="tag tag-unverified">unverified</span>Watch: Helios volume, MI500, ROCm maturity. Assessment upgrades on verified shipments; stays secondary while ROCm lags.
 </div>
-<div class="card" role="listitem" tabindex="0" data-detail="Intel: watch Diamond Rapids (P-core, 2H 2026+), Jaguar Shores rack-scale, Crescent Island customer sampling, SambaNova partnership execution, and the 18A yield question. Trigger: Diamond Rapids spec-sheet or 18A yield disclosure. Would change the assessment: Clearwater Forest's no-SMT dense E-core design is the sandbox-density anchor (Ch 15/16); if 18A yield is poor, the primary Intel play remains Clearwater Forest through 2027 and Design E economics improve for buyers.">### Intel <span class="tag tag-estimate">estimate</span>Watch: Diamond Rapids, 18A yield, Crescent Island memory spec. Design E economics improve if x86 density keeps winning per-watt.
+<div class="card" role="listitem" tabindex="0" data-detail="Intel: watch Diamond Rapids (P-core, 2H 2026+), Jaguar Shores rack-scale, Crescent Island customer sampling, SambaNova partnership execution, and the 18A yield question. Trigger: Diamond Rapids spec-sheet or 18A yield disclosure. Would change the assessment: Clearwater Forest's no-SMT dense E-core design is the sandbox-density anchor (Ch 17/16); if 18A yield is poor, the primary Intel play remains Clearwater Forest through 2027 and Design E economics improve for buyers.">### Intel <span class="tag tag-estimate">estimate</span>Watch: Diamond Rapids, 18A yield, Crescent Island memory spec. Design E economics improve if x86 density keeps winning per-watt.
 </div>
 <div class="card" role="listitem" tabindex="0" data-detail="Arm + AWS: watch Graviton5 ecosystem maturity (M9g/C9g/R9g families, 192-core SKUs reported), Trainium4 (targeted H2 2027, 10x FP4 vs T3), and external Trainium3 chip sales. Trigger: Trainium4 official specs or external-sales announcements. Would change the assessment: external Trainium sales would signal Arm silicon competing outside AWS; TrendForce's server-CPU share shift for Arm is reported, but the sandbox-density per-watt claim needs buyer-side benchmarks before it enters a purchase model.">### Arm / AWS <span class="tag tag-reported">reported</span>Watch: Graviton5 maturity, Trainium4, external Trainium sales. Assessment moves on cross-cloud silicon availability.
 </div>
-<div class="card" role="listitem" tabindex="0" data-detail="Hyperscalers (Microsoft, Google, Meta): watch committed-use price ladders (Google's published TPU ladder $12/$8.40/$5.40 is the transparency benchmark), custom-silicon share (Maia, MTIA, TPU), and data-center commitments. Trigger: a new published price ladder or a custom-silicon deployment disclosure. Would change the assessment: pricing transparency moves markets faster than announcements (Ch 16 economic asymmetry); if a second hyperscaler publishes a ladder, GPU quote negotiation leverage shifts to buyers.">### Hyperscalers <span class="tag tag-estimate">estimate</span>Watch: price ladders, custom silicon, DC commitments. Ladder transparency is the metric that moves markets.
+<div class="card" role="listitem" tabindex="0" data-detail="Hyperscalers (Microsoft, Google, Meta): watch committed-use price ladders (Google's published TPU ladder $12/$8.40/$5.40 is the transparency benchmark), custom-silicon share (Maia, MTIA, TPU), and data-center commitments. Trigger: a new published price ladder or a custom-silicon deployment disclosure. Would change the assessment: pricing transparency moves markets faster than announcements (Ch 18 economic asymmetry); if a second hyperscaler publishes a ladder, GPU quote negotiation leverage shifts to buyers.">### Hyperscalers <span class="tag tag-estimate">estimate</span>Watch: price ladders, custom silicon, DC commitments. Ladder transparency is the metric that moves markets.
 </div>
-<div class="card" role="listitem" tabindex="0" data-detail="Neoclouds / financing: watch liquidity structure (debt-funded commitments), counterparty concentration (who owes whom), and whether GW headlines convert to metered power. Trigger: credit-rating action, covenant disclosure, or an ERCOT/PJM queue-position sale. Would change the assessment: this book's bust-exposure table (Ch 23) is the monitoring artifact; a neocloud failure that forces re-trade of committed capacity would re-price every capacity contract in the ecosystem. The order-book-depth skepticism around the AMD commitments (ainvest analysis, unverified) is the pattern to watch for.">### Neoclouds / financing <span class="tag tag-unverified">unverified</span>Watch: liquidity, covenant disclosure, queue-position sales. A neocloud failure re-prices the whole capacity market.
+<div class="card" role="listitem" tabindex="0" data-detail="Neoclouds / financing: watch liquidity structure (debt-funded commitments), counterparty concentration (who owes whom), and whether GW headlines convert to metered power. Trigger: credit-rating action, covenant disclosure, or an ERCOT/PJM queue-position sale. Would change the assessment: this book's bust-exposure table (Ch 25) is the monitoring artifact; a neocloud failure that forces re-trade of committed capacity would re-price every capacity contract in the ecosystem. The order-book-depth skepticism around the AMD commitments (ainvest analysis, unverified) is the pattern to watch for.">### Neoclouds / financing <span class="tag tag-unverified">unverified</span>Watch: liquidity, covenant disclosure, queue-position sales. A neocloud failure re-prices the whole capacity market.
 </div>
 </div>
-<div class="takeaways"><strong>Takeaways — Ch 23</strong>
+<div class="takeaways"><strong>Takeaways — Ch 25</strong>
 
 - Vendor SWOT here is a map of exposure rather than a ranking, separating real strengths from structural weaknesses and conditional opportunities.
 - Bust exposure concentrates where debt and commitments are heavy relative to the revenue supporting them, marking where systemic risk is most likely to sit.

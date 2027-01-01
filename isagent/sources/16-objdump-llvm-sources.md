@@ -1,4 +1,4 @@
-# 16 · Disassembler & assembly-generation sources + opcode encoding bitfields
+#Disassembler & assembly-generation sources + opcode encoding bitfields
 
 > **Directive:** isagent — objdump/LLVM disassembler & assembly-generation sources + opcode encoding bitfields. Every ISA family inventoried in isagent gets both link sets (GNU Binutils + LLVM) or an honest recorded gap. Encoding bitfields are documented per family in the injected `## Encoding & bitfields` sections of chapters 03/04/05/06/07/08/09/10/11/13; this chapter carries the full link matrix, pinned refs, and the gap ledger.
 

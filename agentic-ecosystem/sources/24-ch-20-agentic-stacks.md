@@ -1,16 +1,16 @@
-# Ch 20 — Agentic stacks
+# Ch 22 — Agentic stacks
 
 
 ## Five deployment modes, one stack decomposition
 
 Every agentic deployment, however it is bought, decomposes into the same five rows: <strong>control
 plane</strong> (who owns orchestration, retry, and audit), **sandbox** (isolation tier for
-tool execution — see Ch 17 / Isolation tiers table), **software** (the serving engines and
+tool execution — see Ch 19 / Isolation tiers table), **software** (the serving engines and
 runtimes that are buyer-selectable: vLLM, SGLang, TensorRT-LLM, NVIDIA Dynamo, OpenVINO), <strong>KV
-path</strong> (where cache affinity lives — HBM, host DDR5, CXL, or a dedicated KV tier; see Ch 12 /
+path</strong> (where cache affinity lives — HBM, host DDR5, CXL, or a dedicated KV tier; see Ch 14 /
 Memory tier table), and **portability** (how much of the stack can move between providers
 without a rewrite). The five-card grid below is the book's authoritative stack comparison; Part I and
-Ch 16 summarize it, and this chapter owns it.
+Ch 18 summarize it, and this chapter owns it.
 
 The honest boundary in every row is the same: what you can configure is not what you can see.
 Managed endpoints expose an API and hide an engine; rented substrate exposes an engine and hides a
@@ -20,7 +20,7 @@ orchestration); placements and offload benefits are <span class="tag tag-estimat
 planning judgments; managed-endpoint internals are <span class="tag tag-unverified">unverified</span>
 by definition and are tagged as such wherever they appear.
 
-Ch 20 / Software stacks by deployment mode infographic
+Ch 22 / Software stacks by deployment mode infographic
 
 <div class="cards" id="ch20-stack-cards">
 
@@ -34,7 +34,7 @@ Ch 20 / Software stacks by deployment mode infographic
 
   </div>
 
-  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Rented GPU substrate: control plane = yours (Ray/K8s orchestration on rented instances); sandbox = your choice (Ch 17 tiers); software = buyer-selectable (vLLM, SGLang, TensorRT-LLM, Dynamo router); KV path = yours within the rented fleet (HBM → host DDR5 spill); portability = moderate (container images move, instance shapes and network topology do not). Best when engine choice or compliance geography binds.">
+  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Rented GPU substrate: control plane = yours (Ray/K8s orchestration on rented instances); sandbox = your choice (Ch 19 tiers); software = buyer-selectable (vLLM, SGLang, TensorRT-LLM, Dynamo router); KV path = yours within the rented fleet (HBM → host DDR5 spill); portability = moderate (container images move, instance shapes and network topology do not). Best when engine choice or compliance geography binds.">
     ### 2. Rented GPU substrate
     **Control plane:** yours (Ray/K8s on rented instances) 
     **Sandbox:** your isolation choice 
@@ -44,17 +44,17 @@ Ch 20 / Software stacks by deployment mode infographic
 
   </div>
 
-  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Self-hosted: control plane = fully yours; sandbox = fully yours (bare metal → microVM); software = fully yours including OpenVINO on CPU sandboxes and quantized engines at the edge; KV path = fully yours across HBM/DDR5/CXL/NVMe tiers (Ch 12); portability = highest per-rack, lowest per-fleet (you own refresh, power, and cooling — Ch 10/Ch 14). Best when data residency, air-gapping, or sustained utilization beats rental.">
+  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Self-hosted: control plane = fully yours; sandbox = fully yours (bare metal → microVM); software = fully yours including OpenVINO on CPU sandboxes and quantized engines at the edge; KV path = fully yours across HBM/DDR5/CXL/NVMe tiers (Ch 14); portability = highest per-rack, lowest per-fleet (you own refresh, power, and cooling — Ch 12/Ch 16). Best when data residency, air-gapping, or sustained utilization beats rental.">
     ### 3. Self-hosted
     **Control plane:** fully yours 
-    **Sandbox:** fully yours (Ch 17 tiers) 
+    **Sandbox:** fully yours (Ch 19 tiers) 
     **Software:** fully yours (incl. OpenVINO CPU/edge) 
     **KV path:** all tiers yours (HBM/DDR5/CXL/NVMe) 
     **Portability:** high per rack, low per fleet
 
   </div>
 
-  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Hybrid split: control plane = yours, spanning providers (the common 2026 pattern: burst to cloud, steady-state on-prem or reserved); sandbox = split by sensitivity (regulated tools on-prem, generic tools in cloud); software = two engines kept compatible (same KV schema, same tool contract); KV path = the hard row — cross-boundary KV transfer or replication becomes a product category (Ch 12/Ch 13); portability = the design goal (dual-stack abstraction). Best when residency rules and cost curves pull in opposite directions.">
+  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Hybrid split: control plane = yours, spanning providers (the common 2026 pattern: burst to cloud, steady-state on-prem or reserved); sandbox = split by sensitivity (regulated tools on-prem, generic tools in cloud); software = two engines kept compatible (same KV schema, same tool contract); KV path = the hard row — cross-boundary KV transfer or replication becomes a product category (Ch 14/Ch 15); portability = the design goal (dual-stack abstraction). Best when residency rules and cost curves pull in opposite directions.">
     ### 4. Hybrid split
     **Control plane:** yours, spans providers 
     **Sandbox:** split by data sensitivity 
@@ -64,7 +64,7 @@ Ch 20 / Software stacks by deployment mode infographic
 
   </div>
 
-  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Training / RL substrate: control plane = scheduler + checkpoint store (bandwidth-dominated, not latency-dominated); sandbox = rollout environments (often the largest ephemeral fleet in the stack); software = training frameworks + inference engines for rollouts (vLLM/SGLang classes for generation, native trainers for updates); KV path = optimizer state + checkpoint tiers, not serving cache; portability = checkpoint format is the contract. Best analyzed separately: the bottleneck shifts from TTFT to checkpoint bandwidth (Ch 16 / Training vs inference table).">
+  <div class="card" tabindex="0" role="button" aria-expanded="false" data-detail="Training / RL substrate: control plane = scheduler + checkpoint store (bandwidth-dominated, not latency-dominated); sandbox = rollout environments (often the largest ephemeral fleet in the stack); software = training frameworks + inference engines for rollouts (vLLM/SGLang classes for generation, native trainers for updates); KV path = optimizer state + checkpoint tiers, not serving cache; portability = checkpoint format is the contract. Best analyzed separately: the bottleneck shifts from TTFT to checkpoint bandwidth (Ch 18 / Training vs inference table).">
     ### 5. Training / RL substrate
     **Control plane:** scheduler + checkpoint store 
     **Sandbox:** rollout environments (ephemeral fleet) 
@@ -75,7 +75,7 @@ Ch 20 / Software stacks by deployment mode infographic
   </div>
 </div>
 
-Ch 20 / Stack comparison table
+Ch 22 / Stack comparison table
 
 | Row | Managed cloud | Rented substrate | Self-hosted | Hybrid split | Training / RL |
 |---|---|---|---|---|---|
@@ -84,7 +84,7 @@ Ch 20 / Stack comparison table
 | Software | Not buyer-selectable | vLLM / SGLang / TensorRT-LLM / Dynamo | All incl. OpenVINO | Two engines, one contract | Trainers + rollout engines |
 | KV path | Provider-managed | Fleet-internal (HBM→DDR5) | All tiers (HBM/DDR5/CXL/NVMe) | Cross-boundary transfer | Optimizer state / checkpoints |
 | Portability | Lowest | Moderate | High per rack | Design goal | Checkpoint format |
-| Dominant bottleneck | API rate limits + egress | Instance supply + network | Power + cooling (Ch 10/Ch 14) | Boundary policy + transfer | Checkpoint bandwidth |
+| Dominant bottleneck | API rate limits + egress | Instance supply + network | Power + cooling (Ch 12/Ch 16) | Boundary policy + transfer | Checkpoint bandwidth |
 
 ## Managed cloud
 
@@ -101,9 +101,9 @@ quarter's behavior.
 
 Rented substrate moves the software row back to you: vLLM, SGLang, and TensorRT-LLM are all
 runnable on rented instances, and NVIDIA Dynamo's router is the shipped reference for KV-aware
-instance selection (<span class="tag tag-reported">reported</span> — docs.nvidia.com/dynamo; see Ch 11 /
+instance selection (<span class="tag tag-reported">reported</span> — docs.nvidia.com/dynamo; see Ch 13 /
 Rack topology). The control plane is typically Ray or Kubernetes on top of the rental; the sandbox tier
-is your Ch 17 choice. Portability is moderate and asymmetric: container images move between providers,
+is your Ch 19 choice. Portability is moderate and asymmetric: container images move between providers,
 but instance shapes, network topology, and sustained-supply contracts do not — the rental market's
 price and availability volatility is the real lock-in vector, not the software.
 
@@ -111,9 +111,9 @@ price and availability volatility is the real lock-in vector, not the software.
 
 Self-hosting is the only mode where every row is yours, including the CPU-side software row:
 OpenVINO-class runtimes on Xeon AMX servers for sandbox hosts and edge inference, quantized engines at
-the far edge, and the full KV tier stack (HBM → host DDR5 → CXL-attached → NVMe spill) per Ch 12. The
+the far edge, and the full KV tier stack (HBM → host DDR5 → CXL-attached → NVMe spill) per Ch 14. The
 cost of that control is paid in the physical rows: power delivery, cooling, and facility readiness
-(Ch 10, Ch 14) become your control plane's problem. Self-hosting wins when data residency, air-gapping,
+(Ch 12, Ch 16) become your control plane's problem. Self-hosting wins when data residency, air-gapping,
 or sustained utilization makes the marginal rental premium exceed the operational burden — the
 break-even arithmetic lives in Appendix E / TCO calculator.
 
@@ -122,7 +122,7 @@ break-even arithmetic lives in Appendix E / TCO calculator.
 The hybrid split is the pattern most 2026 enterprise deployments actually run: regulated tools and
 sensitive-data sandboxes on-prem, burst capacity and public-model endpoints in cloud, one control plane
 spanning both. Its hard row is the KV path — cross-boundary cache transfer or replication turns the
-memory hierarchy of Ch 12 into a network problem (Ch 13 / Residency flow). The software row demands
+memory hierarchy of Ch 14 into a network problem (Ch 15 / Residency flow). The software row demands
 two engine families kept compatible through a single tool contract; the portability row stops being a
 property and becomes a design goal, with dual-stack abstraction as the deliverable.
 
@@ -130,7 +130,7 @@ property and becomes a design goal, with dual-stack abstraction as the deliverab
 
 Training and RL are analyzed separately because the bottleneck migrates: from time-to-first-token
 to checkpoint bandwidth, from cache affinity to optimizer-state placement, from sandbox latency to
-rollout-fleet throughput. The Ch 16 / Training vs inference table carries the obstacle comparison; the
+rollout-fleet throughput. The Ch 18 / Training vs inference table carries the obstacle comparison; the
 stack row that matters here is portability — the checkpoint format *is* the contract between
 training substrate and serving substrate, and RL loops couple the two tightly enough that a format
 change is a migration project.
@@ -144,19 +144,19 @@ planning judgments, not measured results. **DPU/IPU offload** (network, storage,
 sandbox-isolation work pushed to infrastructure processors) is similarly placement-dependent: the
 direction is shipped, the savings figures are <span class="tag tag-estimate">estimate</span>.
 **KV-transfer connectors** are the newest product category of 2026 — cache affinity that
-survives instance churn, cross-provider replication, and CXL-attached pooling (Ch 12) — and the
+survives instance churn, cross-provider replication, and CXL-attached pooling (Ch 14) — and the
 engine-vs-connector boundary between them is the line buyers should price first: connectors move bytes,
 engines decide what the bytes mean.
 
 <div style="border:2px solid var(--line,#2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
-<strong>Takeaways — Ch 20</strong>
+<strong>Takeaways — Ch 22</strong>
 
 - Five modes, five rows: decompose any stack into control plane, sandbox, software, KV path, portability — the rows where you have no choice (managed cloud software) are the rows that decide your portability bill later.
 - The engine-vs-connector boundary is the first thing to price: connectors move bytes, engines decide meaning; KV-transfer connectors are 2026's newest product category and the least standardized row.
 - Training/RL is a separate bottleneck regime (checkpoint bandwidth, not TTFT) — its portability contract is the checkpoint format, and RL loops couple training and serving substrate tightly enough that format changes become migration projects.
 
 </div>
-<div class="takeaways"><strong>Takeaways — Ch 20</strong>
+<div class="takeaways"><strong>Takeaways — Ch 22</strong>
 
 - Whatever the deployment mode, the stack decomposes into control plane, sandbox, software, KV path, and portability, and the rows without buyer choice shape the later exit bill.
 - Managed, rented, self-hosted, hybrid, and training-oriented modes differ mainly in what the buyer can configure versus what the buyer can actually see.

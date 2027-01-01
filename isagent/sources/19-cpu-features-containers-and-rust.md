@@ -1,4 +1,4 @@
-# 12. CPU features for better containers, and CPU features for Rust
+#CPU features for better containers, and CPU features for Rust
 
 ## The one-sentence idea
 

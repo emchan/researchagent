@@ -28,7 +28,7 @@ For Chinese buyers, procurement is now a curation game: list membership determin
 
 For non-Chinese buyers with China exposure, the CRS finding is the operative fact: any Ascend use may violate US export controls <span class="tag tag-reported">reported</span>. That means fleet separation is not a preference but a legal requirement — separate procurement, separate management planes, separate compliance documentation. The two-stack comparison cards below make the constraints side by side.
 
-For vendors, the two-stack market is a product-splitting opportunity and a risk: domestic-listed silicon gets demand certainty; foreign-accessible silicon gets performance certainty but regulatory fragility. Ch 23's SWOT and Ch 27's scenarios both treat stack divergence as a structural (not cyclical) feature.
+For vendors, the two-stack market is a product-splitting opportunity and a risk: domestic-listed silicon gets demand certainty; foreign-accessible silicon gets performance certainty but regulatory fragility. Ch 25's SWOT and Ch 29's scenarios both treat stack divergence as a structural (not cyclical) feature.
 
 <span class="figure-label">Ch 6 / Two-stack infographic (interactive comparison: domestic vs foreign-accessible stack)</span>
 <div class="cards">

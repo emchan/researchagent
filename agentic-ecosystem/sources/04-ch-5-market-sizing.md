@@ -28,10 +28,10 @@ The basis column is the important column. "Computed from Fortune guidance" means
 <span class="figure-label">Ch 5 / Serviceable market table</span>
 | Segment | 2026 estimate | 2028 estimate | Basis |
 |---|---|---|---|
-| US hyperscaler AI capex (big four) | ~$600–675B guidance (Amazon+Alphabet+Microsoft+Meta, Fortune figures); H1 actuals $301B | unverified — declines to forecast | reported guidance; 2028 cell intentionally blank pending Ch 27 scenarios |
+| US hyperscaler AI capex (big four) | ~$600–675B guidance (Amazon+Alphabet+Microsoft+Meta, Fortune figures); H1 actuals $301B | unverified — declines to forecast | reported guidance; 2028 cell intentionally blank pending Ch 29 scenarios |
 | Frontier-lab capacity commitments (AMD-anchored) | OpenAI 6GW + Meta 6GW + Anthropic ≤2GW announced | unverified | reported announcements; GW→USD conversion omitted because power/venue costs are not public |
 | Custom-silicon inference (TPU/Trainium/Ascend/specialists) | Ironwood $12/chip-hr on-demand list price; Trainium3 shipping | unverified | reported price points; no verified volume figures |
-| Neocloud buildout | unverified this pass | unverified | Debt-funded; see Ch 23 bust-exposure table for the financing view |
+| Neocloud buildout | unverified this pass | unverified | Debt-funded; see Ch 25 bust-exposure table for the financing view |
 | China domestic stack | 9 domestic AI chips on "secure and reliable" list; Huawei ~75% of domestic production unverified (secondary) | unverified | reported list membership (tomshardware/scmp); share figure secondary-sourced |
 | Enterprise self-hosted / sovereign | unverified this pass | unverified | JPMorgan's ~$18B tech budget is the anchor data point but is not AI-only capex |
 
@@ -58,7 +58,7 @@ Shares computed against the $828B Fortune headline (<span class="tag tag-estimat
 
 - **The honest 2026 number is a band, not a point:** $700–828B of guidance <span class="tag tag-reported">reported</span>, with $301B of H1 actuals <span class="tag tag-reported">reported</span> as the realized-spend anchor. Guidance-minus-actuals is the financing variable to watch.
 - **Scope discipline beats magnitude.** The spread between sources is definitional (SpaceX in/out, guidance vs actuals), not evidential; this chapter shows each source's scope instead of averaging them into mush.
-- **Unquantified segments stay unquantified.** Neoclouds, China domestic, and enterprise self-hosted have no verified aggregates in this pass — the tables say so, and Ch 23/Ch 27 carry the financing and scenario views instead.
+- **Unquantified segments stay unquantified.** Neoclouds, China domestic, and enterprise self-hosted have no verified aggregates in this pass — the tables say so, and Ch 25/Ch 29 carry the financing and scenario views instead.
 
 </div>
 

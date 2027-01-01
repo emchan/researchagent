@@ -1,4 +1,4 @@
-# Ch 30 — Crash dumps, record-and-replay, and state recovery for AI coding agents
+# Ch 32 — Crash dumps, record-and-replay, and state recovery for AI coding agents
 
 ## The one-sentence idea
 
@@ -92,7 +92,7 @@ reproducible; text description alone is not.
   capture *text* evidence (stack traces, logs, failing tests); full state save/restore is emerging
   tooling around them, not a default feature yet.
 
-<div class="takeaways"><strong>Takeaways — Ch 18</strong>
+<div class="takeaways"><strong>Takeaways — Ch 20</strong>
 <ul>
 <li>Training saves text transcripts, not memory crash dumps; the model's view of a failure is stderr/tracebacks/failing tests.</li>
 <li>"Crash dump" splits in two at use time: the crashed program's dump (analyzed via tools) and the agent's own execution state (record-and-replay / checkpoint).</li>

@@ -1,4 +1,4 @@
-# 19. Trustworthy AI hardware: packaging as the trust boundary, and why the foundry must be trusted
+#Trustworthy AI hardware: packaging as the trust boundary, and why the foundry must be trusted
 
 Horizon note, 2026-12-23. Two coupled questions: (a) why designing secure hardware
 (crypto modules, TPMs, secure enclaves) for trustworthy AI pushes packaging innovations that

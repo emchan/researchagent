@@ -1,13 +1,13 @@
-# Ch 14 — Cooling, power, and facility checklist
+# Ch 16 — Cooling, power, and facility checklist
 
 
 <a id="ch14-checklist"></a>
 ## Facility checklist
-The facility checklist below converts the physics of Ch 10–11 into pass/fail tests a buyer can run before signing a colocation or build lease. Every "target/evidence" cell cites the reported figures from this book's research base; every test is written so a non-expert can run it and get a yes/no. The single most common failure mode in 2026 is not chips — it is a facility that can cool 40 kW per rack meeting a sales team that promised 227 kW. <span class="tag tag-estimate">estimate</span> (framing), with the underlying numbers <span class="tag tag-reported">reported</span>.
+The facility checklist below converts the physics of Ch 12–11 into pass/fail tests a buyer can run before signing a colocation or build lease. Every "target/evidence" cell cites the reported figures from this book's research base; every test is written so a non-expert can run it and get a yes/no. The single most common failure mode in 2026 is not chips — it is a facility that can cool 40 kW per rack meeting a sales team that promised 227 kW. <span class="tag tag-estimate">estimate</span> (framing), with the underlying numbers <span class="tag tag-reported">reported</span>.
 
 Use the checklist in order: power envelope first (everything else follows), then heat rejection, then grid/timeline, then redundancy and operations. A facility that fails the rack-power test cannot be fixed with software; a facility that fails the queue-position test can sometimes be fixed by re-siting. <span class="tag tag-estimate">estimate</span> (process judgment).
 
-<span class="figure-label">Ch 14 / Facility checklist table</span>
+<span class="figure-label">Ch 16 / Facility checklist table</span>
 | Item | Why it matters | Target / evidence | Pass/fail test |
 |---|---|---|---|
 | Rack power envelope | Determines busway, UPS, and CDU sizing; every generation raised it ~2× | GB300: 132–140 kW nominal, EDP up to 142–155 kW; HPE suggests provisioning 192 kW busway per rack; Rubin NVL72: 156/187/227 kW profiles reported | Facility doc states per-rack IT kW ≥ your target generation's EDP, with written headroom (≥192 kW/rack for GB300-class) |
@@ -18,16 +18,16 @@ Use the checklist in order: power envelope first (everything else follows), then
 | Grid interconnection position | Queue position, not desire, sets go-live date | ERCOT ~420.5 GW requested vs 8.9 GW energized (Jun 2026); time-to-power ~26 mo ERCOT / ~32.5 mo PJM; ~74% of queued AI load modeled phantom reported | Facility has an energized or contractually advanced interconnection, not a queued request |
 | Capacity pricing exposure | Constrained markets price kW at scarcity | PJM capacity prices hit $325–333/MW-day caps in 2026 ≈ $118–121/kW-month reported prices; conversion estimate | TCO model includes capacity/marginal-kW cost at the cap, not at history |
 | Redundancy & containment | Liquid racks fail as rows, not islands | Standard N+1/2N practice; containment required for 90%+ liquid capture estimate | Loss of one CDU/tray degrades but does not outage the row; written failover test |
-| Network import bandwidth | Agent egress to tools/APIs is north-bound by design | Sandbox racks are message-rate bound (Ch 11); Nitro v7-class 1.6 Tbps/card shows the direction reported | Facility provides diverse carrier access sized to your egress model, with latency to model regions measured |
+| Network import bandwidth | Agent egress to tools/APIs is north-bound by design | Sandbox racks are message-rate bound (Ch 13); Nitro v7-class 1.6 Tbps/card shows the direction reported | Facility provides diverse carrier access sized to your egress model, with latency to model regions measured |
 | Memory supply contract | HBM/DDR5 scarcity drives spec downgrades and lead times | 16Gb DDR5 $8.70→$48 (+451%) Oct 2025→Sep 2026; HBM ASP +121–122% forecast into 2027 reported | Server BOM locked with memory pricing clause; 8-Hi vs 12-Hi HBM decision documented |
-| Compliance topology | Residency rules constrain where data may be processed | GDPR/AI Act, HIPAA/GLBA/FedRAMP, PIPL/APPI/PDPA (Ch 7, Ch 13) | Region map matches the residency flow diagram; audit log is region-scoped |
+| Compliance topology | Residency rules constrain where data may be processed | GDPR/AI Act, HIPAA/GLBA/FedRAMP, PIPL/APPI/PDPA (Ch 7, Ch 15) | Region map matches the residency flow diagram; audit log is region-scoped |
 | Operations staffing | Liquid + 800 VDC + microVM fleets are three skill sets | Vendor/OEM reference designs (Dell/HPE/Lenovo/Supermicro for Helios; Intel rack reference 128 CPU/100 kW) reported | OEM or integrator underwrites ops runbook; escalation paths tested |
 
 <a id="ch14-liquid"></a>
 ## Liquid cooling: from option to default
 Liquid cooling crossed the mainstream threshold in the GB300/Rubin generation: ~90% liquid capture on GB300 and a described 100% liquid Rubin NVL72 with 45 °C warm-water inlet. The vendor CDU menu — in-rack up to 250 kW, in-row up to 1.8 MW for 8 racks, liquid-to-air sidecars up to 200 kW with no facility water — gives buyers three deployment shapes: per-rack loops, row-level plant, and sidecar retrofits for existing air rooms. <span class="tag tag-reported">reported</span>
 
-The sidecar option is the underrated one: it lets an enterprise run Rubin-class compute in an air-cooled room by rejecting heat to air locally, at the cost of floor space and fan power. It is also the bridge for Design D (Ch 15) — regulated, air-cooled enterprise deployments that cannot have facility water. <span class="tag tag-estimate">estimate</span> (read-across).
+The sidecar option is the underrated one: it lets an enterprise run Rubin-class compute in an air-cooled room by rejecting heat to air locally, at the cost of floor space and fan power. It is also the bridge for Design D (Ch 17) — regulated, air-cooled enterprise deployments that cannot have facility water. <span class="tag tag-estimate">estimate</span> (read-across).
 
 What liquid does not remove: the ~10% air fraction on GB300 (memory, NICs, PSUs, and some trays still need air handling), and the fact that a failed CDU row takes compute with it. Containment, leak detection, and water quality are now facility-critical, not mechanical-critical. <span class="tag tag-reported">reported</span> split; the operational emphasis is judgment.
 
@@ -41,13 +41,13 @@ Power quality also affects the memory supply chain indirectly: when electricity 
 
 <a id="ch14-readiness"></a>
 ## Deployment readiness
-Readiness is a sequence, not a checkbox: (1) secure interconnection or contracted capacity; (2) lock the rack power envelope and heat rejection shape; (3) lock memory supply (HBM tier, DDR5 population) before specs drift; (4) stand up the control plane and audit path (Ch 11/13) before the first tenant workload; (5) rehearse the failover (CDU row loss, queue position loss, memory price shock). Buyers who do (1)–(3) in that order avoid the 2026 pattern of signed leases for rooms that cannot energize. <span class="tag tag-estimate">estimate</span> (process).
+Readiness is a sequence, not a checkbox: (1) secure interconnection or contracted capacity; (2) lock the rack power envelope and heat rejection shape; (3) lock memory supply (HBM tier, DDR5 population) before specs drift; (4) stand up the control plane and audit path (Ch 13/13) before the first tenant workload; (5) rehearse the failover (CDU row loss, queue position loss, memory price shock). Buyers who do (1)–(3) in that order avoid the 2026 pattern of signed leases for rooms that cannot energize. <span class="tag tag-estimate">estimate</span> (process).
 
 The checklist table above is the artifact to hand to a facility team; the pass/fail tests are deliberately binary so that ambiguity gets resolved in negotiation, not in production. <span class="tag tag-estimate">estimate</span> (process).
 
-<span class="figure-label">Ch 14 / Takeaways</span>
+<span class="figure-label">Ch 16 / Takeaways</span>
 <div style="border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:1em 0">
-<strong>Ch 14 takeaways</strong>
+<strong>Ch 16 takeaways</strong>
 
 - Run the facility checklist in order — power envelope, heat rejection, grid position — because a rack-power failure is unfixable in software and a queue failure is sometimes fixable by re-siting. <span class="tag tag-estimate">estimate</span> process.
 - Liquid is the default at GB300/Rubin density (~90% / 100% liquid capture); sidecar liquid-to-air (up to 200 kW, no facility water) is the bridge for air-cooled enterprise rooms. <span class="tag tag-reported">reported</span> capacities.
@@ -56,7 +56,7 @@ The checklist table above is the artifact to hand to a facility team; the pass/f
 </div>
 Sources for this chapter: research notes analysis-qwen4-35b-a3b-part3-4.html (snapshot 2026-12-06) citing Supermicro/HPE/Lenovo datasheets, AIxEnergy benchmarks (2026-12-02/03), dchub.cloud (Dec 2026), Modo Energy (2026-11-03), TrendForce (2026-11-19/12-01), TechRadar (2026-11-11), vlsi.kr (2026-11-14); accessed 2026-12-08.
 
-<div class="takeaways"><strong>Takeaways — Ch 14</strong>
+<div class="takeaways"><strong>Takeaways — Ch 16</strong>
 
 - Facility readiness should be tested in sequence, starting with the power envelope and only then moving through heat rejection, grid position, and operational redundancy.
 - Liquid cooling is now the default at the highest densities, with liquid-to-air sidecars bridging facilities that cannot yet accept direct liquid infrastructure.

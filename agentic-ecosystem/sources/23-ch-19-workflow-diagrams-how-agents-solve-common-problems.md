@@ -1,4 +1,4 @@
-# Ch 19 — Workflow diagrams: how agents solve common problems
+# Ch 21 — Workflow diagrams: how agents solve common problems
 
 
 Most "agents" in production are not novel architectures — they are a handful of recurring workflow shapes with different plumbing. This chapter decomposes six of those shapes: the coding agent, the deep-research swarm, customer service, financial compliance, computer-use, and the data analyst. For each we show the same three artifacts: a comparison card grid (reported fields separated from unverified ones), a stage-time pie chart of *active agent time*, and a flow diagram with per-stage time/bottleneck estimates. Every time figure without a source is an <span class="tag tag-estimate">estimate</span>; human-approval wait time is excluded from the active-time pies and called out in each caption.
@@ -11,7 +11,7 @@ Read the flow diagrams as templates: if a vendor's diagram does not match one of
 ## Coding agent: bug → patch → test → PR
 The coding workflow is the most benchmarked agent workflow in existence, which is exactly why its numbers are the most misleading. SWE-bench Verified results for the same underlying model family span 83.5% to 98.2% across leaderboards. The spread is explained by harness, board, and attempt budget — not by the model alone. The canonical flow is five stages: reproduce the failing state, generate a patch, run the test suite, prepare the PR, and wait on a human reviewer. Test execution is usually the dominant *active* bottleneck; human review wait is usually the dominant *wall-clock* bottleneck but is excluded from the pie below.
 
-<span class="figure-label">Ch 19 / Coding harness comparison infographic</span>
+<span class="figure-label">Ch 21 / Coding harness comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="OpenAI Codex / Codex CLI — harness for OpenAI coding models. Reported: SWE-bench Verified board placement varies by harness and attempt budget; treat single-board scores as non-comparable across vendors. Internal context-management and retry budgets: unverified.">
     ### OpenAI Codex / Codex CLI
@@ -42,11 +42,11 @@ The coding workflow is the most benchmarked agent workflow in existence, which i
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Coding stage-time chart</span>
+<span class="figure-label">Ch 21 / Coding stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-coding-pie"></canvas></div>
 All slices are <span class="tag tag-estimate">estimate</span> stage-time shares of *active agent time* per bug-fix task; human PR-review wait is excluded (it is typically the largest wall-clock component but not agent compute). Bottleneck: test execution — parallelize it and the loop tightens.
 
-<span class="figure-label">Ch 19 / Coding flow mermaid</span>
+<span class="figure-label">Ch 21 / Coding flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   A["Bug report / issue intake"] --> B["Reproduce failing state est. 5–30 min · bottleneck: env setup"]
@@ -65,7 +65,7 @@ flowchart TD
 ## Deep research swarm: fan-out, merge, missing-source loop
 Deep-research products (Anthropic's deep research, Dust, Nash.ai, and Cognition-style equivalents — named-vs-analogue distinction matters because vendor internals are rarely published) all share one topology: decompose a question, fan out parallel browse/search subagents, merge findings, and loop when sources are missing. The benchmark evidence is unusually clean here: on BrowseComp, OpenAI Deep Research scores ~51.5% vs 9.9% for o1 without browsing, and human trainers gave up on 70.8% of 1,255 attempted questions (openai.com/index/browsecomp, accessed 2026-12-08). DeepResearch Bench (ICLR 2026) evaluates 100 tasks across 22 fields with 5-facet RACE scoring (deepresearch-bench.github.io). QUEST-style synthetic-task training pushes a 35B model to 64.6% BrowseComp / 48.2% DeepResearch Bench (arXiv:2605.24218) — evidence that the workflow shape, not just model scale, is trainable.
 
-<span class="figure-label">Ch 19 / Research swarm comparison infographic</span>
+<span class="figure-label">Ch 21 / Research swarm comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="Anthropic deep research — named product. Fan-out/fan-in topology; per-task source counts not published in detail. Internals unverified.">
     ### Anthropic deep research
@@ -96,11 +96,11 @@ Deep-research products (Anthropic's deep research, Dust, Nash.ai, and Cognition-
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Research swarm stage-time chart</span>
+<span class="figure-label">Ch 21 / Research swarm stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-research-pie"></canvas></div>
 <span class="tag tag-estimate">estimate</span> shares of active agent time. The fan-out slice (search+read) runs as a *parallel stage* across subagents: it dominates aggregate compute but compresses in wall-clock time. The missing-source retry loop is the tail-latency driver — one stubborn sub-question can multiply total time. Human review of the final report is excluded.
 
-<span class="figure-label">Ch 19 / Research swarm flow mermaid</span>
+<span class="figure-label">Ch 21 / Research swarm flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   Q["Research question"] --> S["Subquery decomposition est. 1–5% of time"]
@@ -123,7 +123,7 @@ flowchart TD
 ## Customer service: metric instability is the story
 Customer-service AI is where published numbers diverge most, because "resolution" is not a standardized metric. Across 195 deployments the median AI resolution rate is 70%, with a published range of 15–98.3% (lorikeetcx.ai, accessed 2026-12-08). Metric naming alone moves the rate up to 17 points: containment median 58.2% vs one-touch resolution 75% vs "resolution" 72.5% (myaskai.com). And 74% of organizations have rolled back or shut down at least one agent (mavenagi.com). The one named, vendor-reported case worth citing: Sierra's Airtable deployment at 80% resolution (sierra.ai/customers/airtable — <span class="tag tag-reported">reported</span>, vendor case study). For controlled reliability measurement, τ²-bench-style domains (retail, airline, telecom, banking, knowledge retrieval) are useful — but synthetic users are not real customers, so treat absolute rates as directional.
 
-<span class="figure-label">Ch 19 / Customer service comparison infographic</span>
+<span class="figure-label">Ch 21 / Customer service comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="Sierra / Airtable — vendor case study: 80% resolution (sierra.ai/customers/airtable, accessed 2026-12-08). Vendor-reported; metric definition (what counts as resolved) not independently audited.">
     ### Sierra → Airtable
@@ -154,11 +154,11 @@ Customer-service AI is where published numbers diverge most, because "resolution
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Customer service stage-time chart</span>
+<span class="figure-label">Ch 21 / Customer service stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-service-pie"></canvas></div>
 <span class="tag tag-estimate">estimate</span> shares of active agent time per resolved conversation. Human escalation wait (queue time before a human takes over) is excluded; for escalated tickets it typically dominates wall-clock. Bottleneck: verification/confirmation steps — skipping them is how 15%-resolution deployments happen.
 
-<span class="figure-label">Ch 19 / Customer service flow mermaid</span>
+<span class="figure-label">Ch 21 / Customer service flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   I["Customer message"] --> wR["Residency / policy check est. <1–5% of time · bottleneck: policy latency"]
@@ -178,7 +178,7 @@ flowchart TD
 ## Financial compliance: enforceable controls, not prompts
 JPMorgan is the reference analogue for governed agentic compliance, and even here the public numbers conflict: ~$18B annual tech budget with 400+ production AI use cases (councils.forbes.com) vs 450+ use cases and ~$1.5B annual value (neuralfactory.ai). Both are presented below; neither is averaged with the other. Two structural facts matter more than the counts: JPMorgan blocks outside agents (e.g., Meta Muse, Instinct) from direct account access (cnbc.com, 2026-10-13), and its stated posture is "enforceable controls, not prompts" (jpmorgan.com/payments/newsroom/ai-agent-controls-payments). The Hyundai Card + Kinexys agentic-payments PoC uses a digitally signed AI-agent mandate as the authorization artifact (jpmorgan.com/payments/newsroom/hyundai-card-kinexys-agentic-payments) — the closest thing to a production pattern for machine-readable delegation. Stripe-side flows are labeled reported/analogue throughout; no Stripe-internal agent architecture is claimed.
 
-<span class="figure-label">Ch 19 / Compliance review comparison infographic</span>
+<span class="figure-label">Ch 21 / Compliance review comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="JPMorgan scale, source A: ~$18B annual tech budget, 400+ production AI use cases (councils.forbes.com, accessed 2026-12-08). Conflicting with source B — both retained, never averaged.">
     ### JPMorgan (source A)
@@ -209,11 +209,11 @@ JPMorgan is the reference analogue for governed agentic compliance, and even her
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Compliance stage-time chart</span>
+<span class="figure-label">Ch 21 / Compliance stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-compliance-pie"></canvas></div>
 <span class="tag tag-estimate">estimate</span> shares of active agent time per alert case. The human gate (approval/attestation) is excluded from active slices and is usually the wall-clock dominator in regulated flows. Bottleneck: evidence gathering — it is where agentic speed actually helps, and where adversarial review catches hallucinated justification.
 
-<span class="figure-label">Ch 19 / Compliance flow mermaid</span>
+<span class="figure-label">Ch 21 / Compliance flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   AL["Alert / transaction anomaly"] --> T["Alert triage est. 15–20% of time · bottleneck: queueing"]
@@ -232,7 +232,7 @@ flowchart TD
 ## Computer-use: capture → model → execute → continue
 Computer-use agents drive real UIs (browsers, desktops) through a capture-model-execute loop. The most documented vendor pattern here is Browserbase: its Stagehand SDK exposes AI primitives (`act`, `extract`, `observe`) that self-heal when pages change, and Stagehand v4 moved target management/state/CDP dispatch into a browser extension running next to the page; LangChain's Deep Agents now ships a browser built on Stagehand tools (docs.browserbase.com, browserbase.com/blog — all accessed 2026-12-08). Asana-style workflow integrations exist as a pattern analogue, but their agent internals are not published, so every internal below is tagged unverified unless a vendor documents it. Because the loop is per-step, stage-time shares here are <span class="tag tag-estimate">estimate</span> with no sourced absolutes — treat the pie as a shape, not a measurement.
 
-<span class="figure-label">Ch 19 / Computer-use comparison infographic</span>
+<span class="figure-label">Ch 21 / Computer-use comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="Browserbase / Stagehand — documented pattern: act/extract/observe primitives, self-healing on page change; v4 runs CDP dispatch in a browser extension; LangChain Deep Agents uses Stagehand browser tools. (docs.browserbase.com; accessed 2026-12-08)">
     ### Browserbase / Stagehand
@@ -263,11 +263,11 @@ Computer-use agents drive real UIs (browsers, desktops) through a capture-model-
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Computer-use stage-time chart</span>
+<span class="figure-label">Ch 21 / Computer-use stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-computeruse-pie"></canvas></div>
 <span class="tag tag-estimate">estimate</span> shape only — no sourced absolutes exist for this workflow. Human oversight/approval pauses excluded. Bottleneck: model decision latency per step; page-load waits are environmental, not agent time.
 
-<span class="figure-label">Ch 19 / Computer-use flow mermaid</span>
+<span class="figure-label">Ch 21 / Computer-use flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   CAP["Capture: screenshot / DOM / a11y tree est. 15–20% of active time"] --> MOD["Model: decide next action est. 40–50% · BOTTLENECK: inference latency"]
@@ -284,7 +284,7 @@ flowchart TD
 ## Data analyst: query → code/sandbox → validate → report
 The data-analyst workflow is the least benchmarked and most vendor-case-study-driven of the six, so this block separates the two hard categories. Reported vendor cases: Novo Nordisk (Dataiku) reports ~50% overall analytical-efficiency gain, with 50–70% reductions for exploratory analysis and routine reviews (dataiku.com/blog/novo-nordisk — vendor case study, accessed 2026-12-08); PwC's Bedrock AgentCore deployment claims 8+ hour engineering-queue requests now complete in minutes (pwc.com — vendor case study); a conversational-analytics case reports SQL queries dropping 763→270 for the same question set, a 65% token reduction (quantumspring.ai case study — vendor). Everything else — stage-time shares, typical validation pass rates — is <span class="tag tag-estimate">estimate</span>.
 
-<span class="figure-label">Ch 19 / Data analyst comparison infographic</span>
+<span class="figure-label">Ch 21 / Data analyst comparison infographic</span>
 <div class="cards">
   <div class="card" tabindex="0" data-detail="Novo Nordisk / Dataiku — vendor case study: ~50% overall analytical efficiency gain; 50–70% reduction for exploratory analysis and routine reviews (dataiku.com/blog/novo-nordisk, accessed 2026-12-08).">
     ### Novo Nordisk (Dataiku)
@@ -315,11 +315,11 @@ The data-analyst workflow is the least benchmarked and most vendor-case-study-dr
 
   </div>
 </div>
-<span class="figure-label">Ch 19 / Data analyst stage-time chart</span>
+<span class="figure-label">Ch 21 / Data analyst stage-time chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch19-analyst-pie"></canvas></div>
 <span class="tag tag-estimate">estimate</span> shares of active agent time per analysis request. Human sign-off on the final report is excluded. Bottleneck: sandbox code execution — it is the only stage that scales with data volume rather than with tokens.
 
-<span class="figure-label">Ch 19 / Data analyst flow mermaid</span>
+<span class="figure-label">Ch 21 / Data analyst flow mermaid</span>
 <pre class="mermaid">
 flowchart TD
   Q["Natural-language question"] --> I["Query / intent interpretation est. 10–15%"]
@@ -335,7 +335,7 @@ flowchart TD
 
 <a id="ch19-cross"></a>
 ## Cross-workflow comparison
-<span class="figure-label">Ch 19 / Cross-workflow comparison table</span>
+<span class="figure-label">Ch 21 / Cross-workflow comparison table</span>
 | Workflow | Pattern | Dominant bottleneck (active time) | Human gate | Evidence grade |
 |---|---|---|---|---|
 | Coding agent | reproduce → patch → test → PR loop | Test execution (parallelizable) | PR review (excluded from pies) | reported scores exist but are board-dependent (83.5–98.2% spread) |
@@ -345,8 +345,8 @@ flowchart TD
 | Computer-use | capture → model → execute → continue loop | Model decision per step | Oversight pauses (variable) | Mostly unverified; Browserbase/Stagehand documented at SDK level |
 | Data analyst | query → code/sandbox → validate → report | Sandbox execution (scales with data volume) | Report sign-off | reported vendor cases only; no independent benchmark |
 
-<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 19">
-<span class="figure-label">Ch 19 / Key takeaways</span>
+<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 21">
+<span class="figure-label">Ch 21 / Key takeaways</span>
 
   - **The harness and the metric are part of the product.** Same model, different board: 83.5% vs 98.2% (coding). Same deployments, different metric name: ±17 points (service). Any comparison that fixes only the model name is not a comparison.
   - **All six workflows are variations of fan-out → merge → verify → human gate.** When a vendor claims a novel topology, ask which of the four stages it changes — the answer is usually "none; we just run it." The missing-source loop and the validation stage are where quality is actually won or lost.
@@ -356,7 +356,7 @@ flowchart TD
 
 Sources for this chapter (all accessed 2026-12-08): llmstiger.com (SWE-bench board, Claude Opus 4.7 83.5%); theaggregate.ai & kaggle.com (Vals/Kaggle boards, mini-swe-agent 2.4.6, ~$1.79/task); openai.com/index/browsecomp (BrowseComp: ~51.5% vs 9.9%, human trainers gave up on 70.8% of 1,255 questions); deepresearch-bench.github.io (ICLR 2026, 100 tasks, 22 fields, RACE); arXiv:2605.24218 (QUEST-35B: 64.6% BrowseComp, 48.2% DRBench); lorikeetcx.ai (median 70%, range 15–98.3%, n=195); myaskai.com (metric naming: 58.2/75/72.5%); mavenagi.com (74% rollback); sierra.ai/customers/airtable (80%, vendor case); councils.forbes.com (~$18B, 400+ use cases); neuralfactory.ai (450+, ~$1.5B value); cnbc.com 2026-10-13 (outside agents blocked); jpmorgan.com/payments/newsroom (agent controls; Hyundai Card + Kinexys mandate PoC); docs.browserbase.com & browserbase.com/blog (Stagehand); dataiku.com/blog/novo-nordisk (vendor case); pwc.com (Bedrock AgentCore case); quantumspring.ai (query-count case). AI generated — may contain mistakes.
 
-<div class="takeaways"><strong>Takeaways — Ch 19</strong>
+<div class="takeaways"><strong>Takeaways — Ch 21</strong>
 
 - Production agents recur as a small set of workflow shapes covering coding, deep research, customer service, financial compliance, computer use, and data analysis.
 - Across those shapes the common pattern is fan-out, merge, verification, and a human gate, with validation and missing-source loops doing much of the real work.

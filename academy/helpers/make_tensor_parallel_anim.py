@@ -222,8 +222,8 @@ PAGE = """<!DOCTYPE html>
 <body>
 <header class="book">
 <h1>Tensor parallelism <span class="subtitle">— a simple animation</span></h1>
-<p class="meta">Companion to Academy <a href="index.html">Ch. 2 (Parallelism and GPUs)</a> and
-<a href="index.html">Ch. 8 (networking and collectives)</a>. The whole trick in one picture:
+<p class="meta">Companion to Academy <a href="../academy/index.html#2-parallelism-and-gpus-hire-a-crowd-not-a-genius">ch. 2 (Parallelism and GPUs)</a> and
+<a href="../appendix/index.html#2-networking-and-collectives-how-many-gpus-act-like-one">appendix ch. 2 (networking and collectives)</a>. The whole trick in one picture:
 <b>column-parallel cut &rarr; local GEMM &rarr; row-parallel cut &rarr; local GEMM &rarr; one all-reduce</b>.
 Press Play, or step through at your own pace; change the GPU count to see the shapes change.</p>
 </header>
@@ -285,6 +285,11 @@ def main():
                      controls_anchor="<header class=\"book\">")
     out = os.path.join(ROOT, "academy", "tensor-parallel-animation.html")
     with open(out, "w", encoding="utf-8") as f:
+        f.write(page)
+    # appendix hosts a mirror of this figure page (figure-parity copy);
+    # keep both outputs byte-identical from this single generator
+    out2 = os.path.join(ROOT, "appendix", "tensor-parallel-animation.html")
+    with open(out2, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"wrote {os.path.relpath(out, ROOT)}: {len(page)} bytes")
 

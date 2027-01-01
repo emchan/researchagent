@@ -471,3 +471,15 @@ remain unrun or failing. Rendering checks do not replace factual verification.
 - Sidebar `<li>` elements must live inside an `<ol>`/`<ul>` with
   `list-style:none` (UA markers render as stray bullets when `<li>` is
   appended directly to `<nav>` — hwaccel/agentic defect 2026-12-31).
+
+## Tracked consistency debt (doubleagent pass 2026-12-31)
+
+- isagent and disruptive build their outlines with per-generator JS/markup
+  (`button[data-tab]` tabs / JS-assembled nav) instead of the pagegen `<ol>`
+  outline. Behaviour verified working in-container (labels, anchors, no
+  occlusion); the divergence is tracked here as debt per the single-template
+  directive, not silently accepted.
+- agentic-ecosystem sidebar/file numbers: chapter h1 numbers (now 1–36,
+  contiguous after the 7b/7c renumber of 2026-12-31) intentionally differ from
+  legacy file numbers (`NN-ch-N-...` filenames keep anchors stable); external
+  cross-page prose citations use file numbers ("agentic ch. 40") by convention.

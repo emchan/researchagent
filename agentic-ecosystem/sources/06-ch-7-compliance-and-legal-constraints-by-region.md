@@ -2,11 +2,11 @@
 
 
 ## Regional AI, data, and sector rules
-The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office enforcement powers apply from **2026-08-02** <span class="tag tag-reported">reported</span> (digital-strategy.ec.europa.eu; taylorwessing.com; EC presscorner IP_26_1714, 2026-07-31). Fines for GPAI breaches run to €15M or 3% of worldwide turnover, with a higher tier for prohibited practices <span class="tag tag-reported">reported</span>. Article 50 transparency obligations — marking synthetic content — also apply from 2026-08-02 <span class="tag tag-reported">reported</span>, which lands directly on agent-generated content pipelines (Ch 19's workflow diagrams assume marking hooks exist).
+The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office enforcement powers apply from **2026-08-02** <span class="tag tag-reported">reported</span> (digital-strategy.ec.europa.eu; taylorwessing.com; EC presscorner IP_26_1714, 2026-07-31). Fines for GPAI breaches run to €15M or 3% of worldwide turnover, with a higher tier for prohibited practices <span class="tag tag-reported">reported</span>. Article 50 transparency obligations — marking synthetic content — also apply from 2026-08-02 <span class="tag tag-reported">reported</span>, which lands directly on agent-generated content pipelines (Ch 21's workflow diagrams assume marking hooks exist).
 
 The transitional rule is the one procurement teams keep missing: models placed on the market *before* 2026-08-02 must still comply by **2027-08-02** under Art 111(3) <span class="tag tag-reported">reported</span>. That gives a one-year remediation window for installed bases — and it means 2027, not 2026, is the deadline that matters for legacy deployments. Member-state regulatory sandboxes are required by 2026-08-02 (Art 57) <span class="tag tag-reported">reported</span>; for builders, sandboxes are a compliance resource (supervised real-world testing) as much as a legal obligation.
 
-Outside the EU, the binding constraints are sectoral and cross-border rather than AI-statute-shaped: US healthcare/financial rules (HIPAA, GLBA, state privacy regimes) and federal procurement authorization (FedRAMP-style) gate where regulated data may be processed; China's PIPL and related localization regimes gate what may leave the country. This chapter references those regimes at category level — the specific enforcement details were not re-verified in this pass and are tagged accordingly. The regional table below is the working map; Ch 13 turns it into flow diagrams.
+Outside the EU, the binding constraints are sectoral and cross-border rather than AI-statute-shaped: US healthcare/financial rules (HIPAA, GLBA, state privacy regimes) and federal procurement authorization (FedRAMP-style) gate where regulated data may be processed; China's PIPL and related localization regimes gate what may leave the country. This chapter references those regimes at category level — the specific enforcement details were not re-verified in this pass and are tagged accordingly. The regional table below is the working map; Ch 15 turns it into flow diagrams.
 
 <span class="figure-label">Ch 7 / Regional compliance table</span>
 | Region | AI law / timing | Residency / transfer | Chip / export / supply | Agent-rack implication |
@@ -19,7 +19,7 @@ Outside the EU, the binding constraints are sectoral and cross-border rather tha
 ## Residency and transfer
 Residency requirements are where compliance becomes architecture. An agent session has at least five locational decisions: where the sandbox runs, where inference executes, where KV-cache/state is stored, where audit logs live, and where the control plane sits. Each regime in the table above constrains a different subset — GDPR/AI Act constrain EU personal data and model duties; PIPL/localization constrain China data; sectoral US rules constrain regulated content, not geography per se.
 
-The flow diagram below maps rules to rack components (gateway, inference, audit store, long-term storage) using region subgraphs. It is deliberately schematic: payload sizes and latencies live in Ch 13's flow diagrams, and this chapter's job is the boundary map — which rule attaches to which component. The global control plane should be metrics-only (no personal data) in any multi-region design; that is the single most portable compliance pattern in the book.
+The flow diagram below maps rules to rack components (gateway, inference, audit store, long-term storage) using region subgraphs. It is deliberately schematic: payload sizes and latencies live in Ch 15's flow diagrams, and this chapter's job is the boundary map — which rule attaches to which component. The global control plane should be metrics-only (no personal data) in any multi-region design; that is the single most portable compliance pattern in the book.
 
 <span class="figure-label">Ch 7 / Residency/compliance flow (boundary map: rules → gateway/inference/audit/store)</span>
 <pre class="mermaid">
@@ -47,7 +47,7 @@ flowchart LR
   CTRL -.-> UAUD
   CTRL -.-> CNAUD
 </pre>
-<p class="small" style="color:var(--muted)">Schematic boundary map; payload/latency annotations are in Ch 13. Mermaid renders client-side; if your environment blocks the CDN, the cards below carry the same content.
+<p class="small" style="color:var(--muted)">Schematic boundary map; payload/latency annotations are in Ch 15. Mermaid renders client-side; if your environment blocks the CDN, the cards below carry the same content.
 
 <div class="cards">
   <div class="card" data-detail="EU: AI Act GPAI duties from 2026-08-02; fines €15M/3%; Art 50 marking; sandboxes required (Art 57); legacy models compliant by 2027-08-02 (Art 111(3)).">### EU boundary <span class="tag tag-reported">reported</span><div class="small">Model-layer duties + content marking; dated and enforceable.</div></div>
@@ -68,7 +68,7 @@ The JPMorgan pattern is the private-sector mirror of government use: an institut
 | US federal authorization (FedRAMP-style) | Cloud boundary + continuous monitoring for federal workloads; affects where agent state may live | unverified — category-level reference; specifics not re-verified this pass |
 | EU public-sector AI use | GPAI conformity + Art 50 marking for public services; member-state sandboxes (Art 57) as testing path | reported — dates/fines verified (digital-strategy.ec.europa.eu; EC presscorner IP_26_1714) |
 | Regulated-enterprise gatekeeping (bank pattern) | Outside agents blocked by default; admission via signed mandates + audit (JPMorgan/Kinexys PoC) | reported — CNBC 2026-10-13; jpmorgan.com/payments/newsroom |
-| Sovereign/air-gapped deployments | Physically isolated racks (Ch 15 Design D); compliance simplicity for some regimes | estimate — pattern inference; no single named deployment verified this pass |
+| Sovereign/air-gapped deployments | Physically isolated racks (Ch 17 Design D); compliance simplicity for some regimes | estimate — pattern inference; no single named deployment verified this pass |
 
 <div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 7">
 <span class="figure-label">Ch 7 / Key takeaways</span>
@@ -85,5 +85,5 @@ The JPMorgan pattern is the private-sector mirror of government use: an institut
 - Compliance is an architecture input: sandbox location, inference location, state and KV handling, audit, and control-plane placement all need locational decisions.
 - A metrics-oriented global control plane is the most portable pattern, and regulated organisations mirror it privately through enforceable agent mandates.
 </div>
-The infrastructure-side deltas these constraints force — hardware and software — are collected in [Ch 7c](#ch7c).
+The infrastructure-side deltas these constraints force — hardware and software — are collected in [Ch 9](#ch7c).
 

@@ -1,4 +1,4 @@
-# Ch 13 — Network flow diagrams
+# Ch 15 — Network flow diagrams
 
 
 <a id="ch13-intrarack"></a>
@@ -7,7 +7,7 @@ Inside a rack, four networks coexist and they have very different traffic shapes
 
 The diagram below annotates each edge with typical payload sizes and hop latencies. All payload/latency figures are <span class="tag tag-estimate">estimate</span> planning arithmetic unless a vendor figure is cited inline; thick arrows mark transfers that can exceed 10 MB (weights, KV blocks, snapshots, image batches).
 
-<span class="figure-label">Ch 13 / Intra-rack mermaid</span>
+<span class="figure-label">Ch 15 / Intra-rack mermaid</span>
 <pre class="mermaid">
 flowchart LR
   subgraph RACK[GPU rack — scale-up domain]
@@ -33,7 +33,7 @@ A single agent step is a chain of small messages punctuated by large ones. The s
 
 Two design consequences. First, the human-perceptible part of an agent step (hundreds of ms to seconds) is dominated by model compute and tool execution, not by the network — so network over-engineering inside the rack buys little unless you are moving KV or snapshots across racks. Second, the network matters exactly where state moves: KV between prefill and decode pools (Dynamo documents this path with NIXL transfers), and snapshots between sandbox hosts. <span class="tag tag-reported">reported</span> (Dynamo disaggregation design); the rest is judgment.
 
-<span class="figure-label">Ch 13 / Agent-step sequence mermaid</span>
+<span class="figure-label">Ch 15 / Agent-step sequence mermaid</span>
 <pre class="mermaid">
 sequenceDiagram
   participant U as User/client
@@ -56,7 +56,7 @@ sequenceDiagram
   X-->>U: final response (KB-MB)
   Note over X,K: Bold/large transfers: prompt image batches, KV blocks, snapshots — all >10 MB candidates
 </pre>
-<p class="small" style="color:var(--muted)">Caveat: payload sizes are <span class="tag tag-estimate">estimate</span> (typical agent traces: KB-scale RPCs, MB-scale multimodal prompts, GB-scale KV for long contexts); hop latencies assume intra-pod 800G-class fabric. A 128k-token context on a 70B-class GQA model implies GB-scale KV per session — see Ch 18 for the arithmetic.
+<p class="small" style="color:var(--muted)">Caveat: payload sizes are <span class="tag tag-estimate">estimate</span> (typical agent traces: KB-scale RPCs, MB-scale multimodal prompts, GB-scale KV for long contexts); hop latencies assume intra-pod 800G-class fabric. A 128k-token context on a 70B-class GQA model implies GB-scale KV per session — see Ch 20 for the arithmetic.
 
 <a id="ch13-residency"></a>
 ## Multi-region and residency flow
@@ -64,7 +64,7 @@ Residency rules are now a topology constraint, not a footnote. The EU combinatio
 
 The metrics-only control plane is the load-bearing idea: a global orchestrator can schedule, rate-limit, and audit across regions without becoming a cross-border transfer itself. Where a workflow genuinely needs data to move (a EU customer question answered by a US model), the residency flow forces an explicit gateway decision — anonymize, tokenize, or refuse — and the audit log records which path was taken. That decision is a product policy, not a network setting. <span class="tag tag-estimate">estimate</span> (design pattern).
 
-<span class="figure-label">Ch 13 / Residency flow mermaid</span>
+<span class="figure-label">Ch 15 / Residency flow mermaid</span>
 <pre class="mermaid">
 flowchart TB
   subgraph EU13[EU13 region]
@@ -106,13 +106,13 @@ flowchart TB
 
 <a id="ch13-kv"></a>
 ## KV-transfer strategy
-The KV transfer path is where network design meets memory economics (Ch 12). Three patterns cover most deployments: (1) co-located — prefill and decode share a rack, KV never leaves the scale-up domain; (2) disaggregated — prefill and decode are separate pools and KV moves over the scale-out fabric (Dynamo's documented pattern: route to a decode worker first, choose a prefill worker via round-robin or KV-aware selection, transfer via NIXL); (3) pooled — KV lives in a CXL or RDMA-accessible pool shared by many servers (XCENA/SK hynix demos; Beluga's reported 89.6% TTFT cut). <span class="tag tag-reported">reported</span> for shipped/demoed patterns.
+The KV transfer path is where network design meets memory economics (Ch 14). Three patterns cover most deployments: (1) co-located — prefill and decode share a rack, KV never leaves the scale-up domain; (2) disaggregated — prefill and decode are separate pools and KV moves over the scale-out fabric (Dynamo's documented pattern: route to a decode worker first, choose a prefill worker via round-robin or KV-aware selection, transfer via NIXL); (3) pooled — KV lives in a CXL or RDMA-accessible pool shared by many servers (XCENA/SK hynix demos; Beluga's reported 89.6% TTFT cut). <span class="tag tag-reported">reported</span> for shipped/demoed patterns.
 
-Choose by session length and tenancy: short sessions favor co-located; long contexts and mixed tenancy favor disaggregated with KV-aware routing; fleet-wide memory scarcity favors pooling — but pooling imports the coherence tax measured in Ch 12. Whatever the pattern, the router should be cache-affinity-aware, because a prefix-cache hit is worth more than any link-speed upgrade. <span class="tag tag-estimate">estimate</span> (judgment from the shipped designs).
+Choose by session length and tenancy: short sessions favor co-located; long contexts and mixed tenancy favor disaggregated with KV-aware routing; fleet-wide memory scarcity favors pooling — but pooling imports the coherence tax measured in Ch 14. Whatever the pattern, the router should be cache-affinity-aware, because a prefix-cache hit is worth more than any link-speed upgrade. <span class="tag tag-estimate">estimate</span> (judgment from the shipped designs).
 
-<span class="figure-label">Ch 13 / Takeaways</span>
+<span class="figure-label">Ch 15 / Takeaways</span>
 <div style="border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:1em 0">
-<strong>Ch 13 takeaways</strong>
+<strong>Ch 15 takeaways</strong>
 
 - Agent steps are small-message chains punctuated by >10 MB events (image batches, KV blocks, snapshots); capacity-plan the bold arrows, latency-plan the rest. All figures here are <span class="tag tag-estimate">estimate</span> arithmetic.
 - Residency is a topology constraint: keep payloads in region (GDPR/AI Act, HIPAA/GLBA/FedRAMP, PIPL/APPI/PDPA), and keep the global control plane metrics-only so orchestration never becomes a cross-border transfer. <span class="tag tag-estimate">estimate</span> pattern.
@@ -121,7 +121,7 @@ Choose by session length and tenancy: short sessions favor co-located; long cont
 </div>
 Sources for this chapter (accessed 2026-12-08): NVIDIA Dynamo documentation (docs.nvidia.com/dynamo — disaggregated serving, KV-aware routing, NIXL); research notes snapshots 2026-12-06 (NVLink6 260 TB/s, Helios 1.4 PB/s, CX9, Firecracker boot figures via vendor-reported sources); Ch 7 regional compliance table (sibling chapter).
 
-<div class="takeaways"><strong>Takeaways — Ch 13</strong>
+<div class="takeaways"><strong>Takeaways — Ch 15</strong>
 
 - Inside a rack and pod, several networks coexist with very different traffic shapes, and an agent step is a chain of small messages punctuated by large transfers.
 - Capacity planning should focus on the large transfers such as KV blocks, snapshots, and image batches, while latency planning covers the intervening steps.

@@ -1,4 +1,6 @@
-# OpenAI API prices — fetched 2026-12-22 (platform.openai.com/docs/pricing)
+# OpenAI API prices
+
+*Prices fetched 2026-12-22 from platform.openai.com/docs/pricing.*
 
 Label: claimed (vendor list price, fetched live this run). Prices per 1M tokens unless noted.
 As-of: 2026-12-22. Tier semantics: "Short" = requests with up to 272,000 input tokens

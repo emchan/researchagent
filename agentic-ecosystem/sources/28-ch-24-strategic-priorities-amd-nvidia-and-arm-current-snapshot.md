@@ -1,4 +1,4 @@
-# Ch 24 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)
+# Ch 26 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)
 
 
 This chapter is a snapshot as of 2026-12-08 of what AMD, Nvidia, and Arm/AWS are optimizing for, what evidence supports that reading, and what would falsify it. A strategic priority is only real if it shows up in commitments — purchase agreements, foundry bookings, hiring, and product cadence. Where the evidence is a vendor claim, it is tagged <span class="tag tag-reported">reported</span>; where the reading is the writer's inference, it is tagged <span class="tag tag-estimate">estimate</span>.
@@ -7,7 +7,7 @@ The three companies are pursuing three different endgames. Nvidia is defending a
 
 ## Strategic priorities table
 
-Ch 24 / Strategic priorities table
+Ch 26 / Strategic priorities table
 
 | Company | Top priority | Evidence so far | Main risk | What to test |
 |---|---|---|---|---|
@@ -21,17 +21,17 @@ The three strategies are not independent. Nvidia's Groq acquisition directly tar
 
 A buyer's read of "who is winning" should not be based on announcements but on three observable quantities: shipped volume (Helios online at OpenAI Q4 2026?), independent benchmark parity (MI455X vs Rubin at matched precision), and price behavior (does NVIDIA hold pricing as AMD and Trainium enter?). Each is testable within two to four quarters.
 
-For the bust-exposure view of these same companies (debt, commitments, and where the systemic risk concentrates), see Ch 23 / Bust exposure table. For the claim-audit view (headline vs conservative reading of vendor numbers), see Ch 25.
+For the bust-exposure view of these same companies (debt, commitments, and where the systemic risk concentrates), see Ch 25 / Bust exposure table. For the claim-audit view (headline vs conservative reading of vendor numbers), see Ch 27.
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
-<strong>Takeaways — Ch 24</strong>
+<strong>Takeaways — Ch 26</strong>
 
 - <span class="tag tag-estimate">estimate</span> Nvidia's priority is schedule defense through the HBM4/CoWoS bottleneck plus decode-niche absorption via Groq; the testable falsifier is whether Rubin volume production and the Kyber roadmap materialize on the announced cadence.
 - <span class="tag tag-reported">reported</span> AMD's priority is converting 6 GW anchor deals (OpenAI, Meta) and warrant-locked lifetime revenue into shipped Helios volume; the testable falsifier is independent benchmark parity and Q4 2026 OpenAI Helios go-live.
 - <span class="tag tag-estimate">estimate</span> Arm/AWS's priority is making silicon choice invisible (Graviton5 + Trainium3 + Nitro v7) and monetizing it externally from 2027; the testable falsifier is whether external Trainium sales actually ship and whether vendor-adjacent efficiency claims survive customer workloads.
 
 </div>
-<div class="takeaways"><strong>Takeaways — Ch 24</strong>
+<div class="takeaways"><strong>Takeaways — Ch 26</strong>
 
 - A strategic priority only counts as real when it shows up in commitments such as purchase agreements, bookings, hiring, and product cadence.
 - The leading vendors are pursuing different endgames, from defending an integrated full stack to buying share through anchor-customer deals and vertical integration.

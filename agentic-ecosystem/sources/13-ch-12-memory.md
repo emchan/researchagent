@@ -1,4 +1,4 @@
-# Ch 12 — Memory
+# Ch 14 — Memory
 
 
 <a id="ch12-tiers"></a>
@@ -9,7 +9,7 @@ Supply reality shapes what you can buy: TrendForce forecasts HBM bits +40–55% 
 
 Latency ordering is stable even as capacities move: SRAM < HBM < local DDR5 < CXL-attached < RDMA-fetched < NVMe. The scatter chart below plots capacity vs bandwidth on log axes so the frontier is visible across four orders of magnitude; the Pareto frontier is computed from the plotted points and is therefore an <span class="tag tag-estimate">estimate</span> artifact, not a vendor claim.
 
-<span class="figure-label">Ch 12 / Memory tier table</span>
+<span class="figure-label">Ch 14 / Memory tier table</span>
 | Tier | Capacity (typical 2026 part) | Bandwidth | Latency vs DDR5 | Holds for agents | Cost pressure |
 |---|---|---|---|---|---|
 | On-package SRAM (LPU-class) | ~500 MB/package (Groq 3 LPU); 4 GB/package (Trainium3SR preview) | ~150 TB/s (Groq LPU, reported via trackers) | Orders of magnitude below DRAM estimate | Decode state for latency-critical loops; whole small models | HBM/SRAM compete for the same advanced packaging (CoWoS) reported |
@@ -19,7 +19,7 @@ Latency ordering is stable even as capacities move: SRAM < HBM < local DDR5 < CX
 | LPDDR5X (integrated/XPU) | 128 GB unified (DGX Spark GB10; Strix Halo up to 96 GB GPU-allocatable); Crescent Island 160–480 GB variants reported (sources disagree) | 256–273 GB/s (Strix Halo / DGX Spark) | Lower power per bit than DDR5 RDIMM estimate | Desk-side/edge inference, dev boxes | Capacity-per-watt play while DDR5 contracts tighten estimate |
 | CXL-attached DDR4/DDR5 | Up to 9 TB DDR4 / 6 TB DDR5 per Structera X controller; Penguin MemoryAI appliance 11 TB (3 TB DDR5 + up to 8×1 TB CXL AICs) | Structera X: up to 256 GB/s aggregate PCIe 6.0 across 4 hosts; per-host share is a fraction estimate | Adds ~µs-scale software overhead when shared across hosts (3–5 µs/lock measured, SC26) | Pooled KV cache across inference servers | Vendor pitch: KV tier "10× faster than NVMe-based approaches" (Penguin claim, reported) |
 | NVMe / SSD | TB-scale per node (e.g., 11.4 TB NVMe instances) | ~14 GB/s per PCIe 5.0 x4 drive (arithmetic); arrays aggregate | 100 µs–ms class estimate | Snapshots, cold KV, audit logs | Cheapest $/GB but slowest resume; DDR4 scarcity even pushes CXL-DDR4 products (Penguin, Dec 2026) reported |
-<span class="figure-label">Ch 12 / Bandwidth-capacity chart</span>
+<span class="figure-label">Ch 14 / Bandwidth-capacity chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch12-scatter" role="img" aria-label="Log-log scatter of memory capacity versus bandwidth with computed Pareto frontier"></canvas></div>
 Log-log scatter: x = capacity (GB), y = bandwidth (TB/s). Points are vendor-reported part figures (tagged in the table above); the dashed "Pareto frontier" line is computed from the plotted points and is an <span class="tag tag-estimate">estimate</span>. Hover a point for its label.
 
@@ -31,7 +31,7 @@ The measured reality is more nuanced than the press releases. UT Arlington/Intel
 
 A research system (Beluga, arXiv) reportedly cut time-to-first-token 89.6% and raised throughput using KV cache in a commercial CXL switch-based pool — but until a commercial switch ships with confirmed cross-server coherence (CXL 3.0 Back-Invalidate support was unconfirmed on the tested platform), buyers should treat pooled KV as an optimization to benchmark, not a default. <span class="tag tag-reported">reported</span> (research/vendor demo); production readiness <span class="tag tag-unverified">unverified</span>.
 
-<span class="figure-label">Ch 12 / Pooled memory table</span>
+<span class="figure-label">Ch 14 / Pooled memory table</span>
 | Product / demo | What it does | Status | Relevance |
 |---|---|---|---|
 | Marvell Structera S 30260 (CXL 3.0 switch) | 260-lane switch, up to 4 TB/s aggregate; rack-level memory pooling across CPUs/GPUs/XPUs | Sampling Q3 2026 reported | The switching layer for pooled KV in GPU racks |
@@ -47,7 +47,7 @@ A research system (Beluga, arXiv) reportedly cut time-to-first-token 89.6% and r
 
 The federated table below lists the mechanisms that actually move data between agent sessions today, with the measured or vendor-reported cost of each. The pattern: hardware coherence is fast but bounded by the rack; software coherence is unbounded but pays µs-scale taxes per shared object.
 
-<span class="figure-label">Ch 12 / Coherence scope table</span>
+<span class="figure-label">Ch 14 / Coherence scope table</span>
 | Level | Mechanism | Domain | Caveat |
 |---|---|---|---|
 | Intra-socket | Hardware cache coherence (snoop/directory) | One CPU package | Not a bottleneck; not what buyers negotiate |
@@ -55,7 +55,7 @@ The federated table below lists the mechanisms that actually move data between a
 | Rack scale-up | NVLink6 (260 TB/s/rack), NVLink-C2C (1.8 TB/s Vera↔Rubin), Helios 1.4 PB/s scale-up; NVLink Fusion opening NVLink to third parties | One rack / scale-up domain | Vendor-defined address space; cross-vendor scale-up is roadmap, not shipping unverified |
 | Inter-host CXL | CXL 3.x Back-Invalidate (specified); software locks where unsupported | Rack-scale pool (4 hosts measured) | SC26 measurement: no cross-host coherence/atomics on the tested platform; software lock tax 3–5 µs reported |
 | Federated / RDMA | RDMA writes, message passing, app-level consistency | Cross-region | No hardware coherence; 1.91 µs per 400 Gb/s RDMA write in the SC26 setup reported |
-<span class="figure-label">Ch 12 / Federated coherence table</span>
+<span class="figure-label">Ch 14 / Federated coherence table</span>
 | Mechanism | How it works | Why it fits agents |
 |---|---|---|
 | Software locks over CXL pool | Lamport-style fast mutex built from plain reads/writes; writers publish, readers invalidate | Works on today's hardware; pays 3.7 µs median / 132 µs p95 per lock — fine for partitioned KV, bad for shared mutable state |
@@ -70,7 +70,7 @@ Unified memory collapses the tier question at desk-side scale: DGX Spark (GB10) 
 
 The coherence and unified-memory cards below link the scopes to the prose above; click or focus each card for the detail-bar explanation.
 
-<span class="figure-label">Ch 12 / Coherence &amp; unified memory infographic</span>
+<span class="figure-label">Ch 14 / Coherence &amp; unified memory infographic</span>
 <div class="cards">
 <div class="card" tabindex="0" data-detail="Intra/multi-socket coherence is solved hardware (snooping, Infinity Fabric/UPI). EPYC 9965 is 1P/2P SP5; Clearwater Forest is LGA 7529. Do not spend negotiation capital here. [reported specs; judgment = estimate]">### Socket coherence <span class="tag tag-reported">reported</span>Hardware, solved — not a buying criterion
 </div>
@@ -80,12 +80,12 @@ The coherence and unified-memory cards below link the scopes to the prose above;
 </div>
 <div class="card" tabindex="0" data-detail="Unified memory workstations: DGX Spark 128 GB @ 273 GB/s, 240 W; Strix Halo 128 GB @ 256 GB/s, up to 96 GB GPU-allocatable, $3,999 desktop. The portability target for dev → edge → rack. [reported third-party spec pages]">### Unified-memory boxes <span class="tag tag-reported">reported</span>128 GB class, 240–273 GB/s — dev/edge, not racks
 </div>
-<div class="card" tabindex="0" data-detail="KV path strategy: HBM → host DRAM → CXL pool → NVMe, with Dynamo-style KV-aware routing keeping cache affinity (Ch 13/Ch 20). Tier deliberately; the tier you skip becomes your TTFT. [architecture judgment = estimate; Dynamo behavior reported]">### KV path across tiers <span class="tag tag-estimate">estimate</span>HBM → DRAM → CXL → NVMe; route by cache affinity
+<div class="card" tabindex="0" data-detail="KV path strategy: HBM → host DRAM → CXL pool → NVMe, with Dynamo-style KV-aware routing keeping cache affinity (Ch 15/Ch 22). Tier deliberately; the tier you skip becomes your TTFT. [architecture judgment = estimate; Dynamo behavior reported]">### KV path across tiers <span class="tag tag-estimate">estimate</span>HBM → DRAM → CXL → NVMe; route by cache affinity
 </div>
 </div>
-<span class="figure-label">Ch 12 / Takeaways</span>
+<span class="figure-label">Ch 14 / Takeaways</span>
 <div style="border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:1em 0">
-<strong>Ch 12 takeaways</strong>
+<strong>Ch 14 takeaways</strong>
 
 - HBM4 doubles the interface (2,048-bit, JEDEC JESD270-4) and vendors ship 2.8–3.3 TB/s per stack, but supply drives spec downgrades (MI450X 288 GB vs MI455X 432 GB) and makes KV offload a product category. <span class="tag tag-reported">reported</span>
 - Pooled CXL memory is now samplable/purchasable (Marvell Structera, Penguin 11 TB KV server, SK hynix CMM-DDR5), but the SC26 measurement shows shared mutable state pays 3–5 µs per software lock — pool partitioned KV, not shared state. <span class="tag tag-reported">reported</span>
@@ -95,7 +95,7 @@ The coherence and unified-memory cards below link the scopes to the prose above;
 
 Sources for this chapter (accessed 2026-12-08): JEDEC JESD270-4 HBM4 standard announcement (April 2025, via industry press); Samsung Semiconductor newsroom HBM4 release (2026-02-12); SK hynix newsroom (2025-09-12) and Q2 2026 call coverage; Micron HBM4 product page; aquanode.io HBM3E-vs-HBM4 comparison (2026-10-08); Marvell Structera press (2026-03-17) and StorageReview OCP coverage (2026-10-13); Penguin Solutions MemoryAI release (2026-03-16) and CXL DDR4 module release (2026-12-07); Tom's Hardware UT Arlington/Intel SC26 CXL study (2026-11-24); Montage Technology DCD demo blog (2026-06-22); StorageReview XCENA MX1 / SK hynix OCP coverage; research notes files (snapshots 2026-12-06).
 
-<div class="takeaways"><strong>Takeaways — Ch 12</strong>
+<div class="takeaways"><strong>Takeaways — Ch 14</strong>
 
 - A single agentic session touches several memory tiers, from accelerator memory for weights and active KV to host memory, pooled memory, and snapshot storage.
 - Pooled memory is moving from sampling toward purchasable systems, but shared mutable state carries a coherence and locking cost.

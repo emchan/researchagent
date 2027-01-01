@@ -1,11 +1,11 @@
-# Ch 7b — Multi-datacenter KV caching and data placement under regulation
+# Ch 8 — Multi-datacenter KV caching and data placement under regulation
 
 
 ## What the KV cache holds, and why regulation cares
 Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit skips prefill for a shared prompt prefix. But a cache block is not neutral storage. It is prompt text — and depending on the workload, PII, PHI, or trade secrets — persisted outside the request path, replicated to whichever datacenters the cache pool spans, and evicted on a schedule the serving system chooses, not the data subject. Regulation treats that persistence as processing: cross-jurisdiction replication is a transfer, retention is storage limitation, and erasure rights reach cache blocks like any other copy. Data placement inherits the same logic one level down: where vectors, audit logs, and long-term stores live is a compliance decision first and a performance decision second; the KV cache obeys whichever placement rule its store obeys.
 
 ## Placement rules that bind cache topology
-<span class="figure-label">Ch 7b / Regulation → cache &amp; placement consequences</span>
+<span class="figure-label">Ch 8 / Regulation → cache &amp; placement consequences</span>
 | Binding rule | Effect on KV caching | Effect on data placement | Rack / infra consequence |
 |---|---|---|---|
 | GDPR Ch. V transfer restrictions (SCCs / adequacy) | Cross-border prefix sharing is a transfer; in practice pools stay jurisdiction-scoped | Vectors and stores pinned per jurisdiction; border egress gated | Per-jurisdiction cache pools; hit-rate loss at borders; egress gate sized for compliance, not just cost | reported |
@@ -23,7 +23,7 @@ Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit ski
 - **Erasure propagation.** "It will expire" is not erasure: crypto-erasure via per-block keys or deletion certificates per evicted block, with eviction logs as the evidence trail (the same evidence pipeline the [applications compliance section](../applications/index.html#compliance-regulation-design) describes).
 - **TTL alignment.** A cache that outlives its source copy inverts the deletion guarantee; TTLs are enforced across cache and store together.
 
-<span class="figure-label">Ch 7b / Jurisdiction-scoped cache pools (routing + erasure path)</span>
+<span class="figure-label">Ch 8 / Jurisdiction-scoped cache pools (routing + erasure path)</span>
 <pre class="mermaid">
 flowchart LR
   U[Agent request] --> R{Placement-aware router}
@@ -40,11 +40,11 @@ flowchart LR
 - Whether crypto-erasure of cache blocks will be accepted as erasure for data-subject-rights purposes. <span class="tag tag-unverified">unverified</span>
 - How jurisdiction-scoped hit-rate decay prices into agentic TCO at scale (the App E calculator does not model it yet). <span class="tag tag-unverified">unverified</span>
 
-<div class="takeaways">**Takeaways — Ch 7b**
+<div class="takeaways">**Takeaways — Ch 8**
 
 - A KV cache block is user data at rest: regulation treats it as processing, transfer, and storage, so cache topology is a compliance surface before it is a performance surface.
 - Jurisdiction-scoped pools, placement-aware routing, content-light keys, erasure propagation, and TTL alignment are the recurring design responses.
 - The compliance cost shows up as hit-rate decay and duplicated capacity; model it with the App E TCO calculator, which does not yet include cache hit-rate decay.
 </div>
-<p>The hardware and software deltas these placement rules force across the whole stack are collected in [Ch 7c](#ch7c).
+<p>The hardware and software deltas these placement rules force across the whole stack are collected in [Ch 9](#ch7c).
 

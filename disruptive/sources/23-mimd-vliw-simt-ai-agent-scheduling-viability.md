@@ -1,4 +1,4 @@
-# 23. Could Itanium-style machines come back now that AI agents schedule? (MIMD vs VLIW/EPIC vs SIMT)
+#Could Itanium-style machines come back now that AI agents schedule? (MIMD vs VLIW/EPIC vs SIMT)
 
 Horizon note, 2026-12-22. The question as posed — "may MIMD machines like Itanium be
 viable now due to AI agents doing scheduling, or is many-core / SIMT better?" — contains a
