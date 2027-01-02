@@ -1,4 +1,4 @@
-# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-02 | git: 6dbe348b
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-02 | git: 01faa49d
 Dimension,Training (frontier labs),Inference / agentic serving
 Objective,Minimize job-completion time and cost per training FLOP,Minimize TTFT/inter-token latency and cost per token at SLA
 Load shape,"Sustained, steady-state for weeks; checkpoint-cycle sawtooth on storage","Bursty, diurnal + task-shaped spikes; fan-out events multiply concurrency"

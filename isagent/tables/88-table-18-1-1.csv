@@ -1,4 +1,4 @@
-# Table 18.1.1: | section: ch18 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 18.1.1: | section: ch18 | generated_at: 2027-01-02 | git: 01faa49d
 Class,Memory operands per ALU op,"Examples (year, GPR count)",Instruction count,Memory-bandwidth demand
 Register-register (load/store),0,"CDC 6600 (1963, 8); ARM (1985, 16); MIPS (1985, 32); SPARC (1987, 32); PowerPC (1992, 32); Alpha (1992, 32); RISC-V; AArch64; POWER",highest (load+store pairs),lowest (operands stay in the register file)
 Register-memory,≤1,"IBM 360/370 (1964, 18); PDP-11 (1970, 8); 68000 (1980, 16); Intel 80386/x86-64 (1985/2003, 8/16 GPR)",intermediate,intermediate

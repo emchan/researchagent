@@ -1,4 +1,4 @@
-# Table 12.1.2.1: | section: ch11 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 12.1.2.1: | section: ch11 | generated_at: 2027-01-02 | git: 01faa49d
 Field,Bits,Meaning,Source (file + symbol/line)
 Qualcomm Hexagon,packet-based: up to 4 instructions per 32-bit packet; new-packet signaled by low bits,Hexagon groups instructions into 32-bit packets; the packet header carries slot enables,llvm/lib/Target/Hexagon/HexagonDepInstrFormats.td packet classes [verified present]; QEMU target/hexagon/disas.c [verified present]
 All other ASIC/NPU,—,"TPU, Trainium/Neuron, Ascend, Gaudi, Tenstorrent, Apple ANE, RKNPU, XDNA/AIE, Intel NPU: no open objdump/LLVM machine-code path at the pinned refs",gaps recorded honestly per directive; vendor ISA docs / QEMU targets are the closest open references

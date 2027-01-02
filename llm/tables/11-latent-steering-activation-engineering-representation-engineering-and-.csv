@@ -1,4 +1,4 @@
-"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-02 | git: 6dbe348b"
+"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-02 | git: 01faa49d"
 Finding,Source (date),Implication
 "36 models / 14 families tested: substantial variability; many families show no improvement or degradation even after tuning; ""fundamental flaws"" in generalization assumptions","Steering off Course, ACL 2025 (2025.acl-long.974)",Steering is not a reliable scalable solution as-is; per-model validation required
 "Steerability is highly variable in-distribution; largely a property of the dataset, not the model; brittle OOD for several concepts","Analysing the Generalisation and Reliability of Steering Vectors, NeurIPS 2024",Construct-set choice dominates reported success

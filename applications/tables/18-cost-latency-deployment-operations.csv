@@ -1,4 +1,4 @@
-"# Cost, latency, deployment + operations | section: cost-latency-deployment | generated_at: 2027-01-02 | git: 6dbe348b"
+"# Cost, latency, deployment + operations | section: cost-latency-deployment | generated_at: 2027-01-02 | git: 01faa49d"
 Anchor,Value (as recorded),Source / date,Canonical home
 SWE-bench per-task cost,"~$1.79/task, mini-swe-agent 2.4.6 harness","Kaggle board, Nov 2026 (aggregator)",Coding agents
 SWE-bench board spread,"76.8%–98.2% top score across boards — spread measures boards/harnesses, not one model","multiple boards, Nov 2026",Coding agents

@@ -939,9 +939,9 @@ Sources for this chapter: research notes analysis-qwen4-35b-a3b-part3-4.html (sn
 <p>Two caveats belong on every slide that cites Design B. First, social/single-source claims of a Rubin spec cut (HBM4 pin rates dropping from 11.7 to 9.6 Gbps) circulated but could not be confirmed against NVIDIA documentation — tag <span class="tag tag-unverified">unverified</span> and do not underwrite a purchase on them. Second, the Rubin CPX part was reportedly pulled from the March 2026 roadmap, and an unconfirmed September 2026 report describes a 168 GB HBM4 redesign targeting Q1 2027 (<a class="auto" href="https://spheron.net">spheron.net</a>work) — <span class="tag tag-unverified">unverified</span>. Plan capacity around the confirmed NVL144 shape; treat CPX-derived capacity claims as contingent.</p>
 <span class="figure-label">Ch 17 / Design B figure — Vera Rubin NVL144 planning card</span>
 <div class="cards">
-  <div class="card" data-detail="Reported: volume production 2026; 144 Rubin GPUs w/ HBM4 + 88-core Vera CPUs + ConnectX-9 + NVLink6; ~3.6 EF FP4 inference / 1.2 EF FP8 training per rack; ~3.3x GB300 NVL72 (datacenterdynamics.com, accessed 2026-12-08)."><h4 class="card-h">Design B — headline <span class="tag tag-reported">reported</span>144 Rubin GPUs/rack · ~3.6 EF FP4 · ~1.2 EF FP8 · ~3.3× GB300 NVL72 · volume production 2026. Source: <a class="auto" href="https://datacenterdynamics.com">datacenterdynamics.com</a> (2026-12-08).</h4>
+  <div class="card" data-detail="Reported: volume production 2026; 144 Rubin GPUs w/ HBM4 + 88-core Vera CPUs + ConnectX-9 + NVLink6; ~3.6 EF FP4 inference / 1.2 EF FP8 training per rack; ~3.3x GB300 NVL72 (<a href='https://www.datacenterdynamics.com'>datacenterdynamics.com</a>, accessed 2026-12-08)."><h4 class="card-h">Design B — headline <span class="tag tag-reported">reported</span>144 Rubin GPUs/rack · ~3.6 EF FP4 · ~1.2 EF FP8 · ~3.3× GB300 NVL72 · volume production 2026. Source: <a class="auto" href="https://datacenterdynamics.com">datacenterdynamics.com</a> (2026-12-08).</h4>
 </div>
-  <div class="card" data-detail="Reported: Rubin GPU die carries 288 GB HBM4 via 12-high stacks, up to 22 TB/s peak per GPU, ~2.8x HBM3E (techpowerup.com/350947, accessed 2026-12-08). Rack HBM total 288 GB x 144 = ~41.5 TB is planning arithmetic (estimate)."><h4 class="card-h">Design B — memory tier <span class="tag tag-reported">reported</span>288 GB HBM4/GPU · up to 22 TB/s/GPU · ~41.5 TB HBM4/rack (arithmetic <span class="tag tag-estimate">estimate</span>). Source: <a class="auto" href="https://techpowerup.com/350947.">techpowerup.com/350947.</a></h4>
+  <div class="card" data-detail="Reported: Rubin GPU die carries 288 GB HBM4 via 12-high stacks, up to 22 TB/s peak per GPU, ~2.8x HBM3E (<a href='https://techpowerup.com/350947'>techpowerup.com/350947</a>, accessed 2026-12-08). Rack HBM total 288 GB x 144 = ~41.5 TB is planning arithmetic (estimate)."><h4 class="card-h">Design B — memory tier <span class="tag tag-reported">reported</span>288 GB HBM4/GPU · up to 22 TB/s/GPU · ~41.5 TB HBM4/rack (arithmetic <span class="tag tag-estimate">estimate</span>). Source: <a class="auto" href="https://techpowerup.com/350947.">techpowerup.com/350947.</a></h4>
 </div>
   <div class="card" data-detail="Reported profiles 156/187/227 kW (MaxLPS/Max-Q/Max-P) per research notes (accessed 2026-12-06); 100% liquid, 45C warm-water inlet. Per-GPU guidance 1,800-2,300 W. Final per-SKU TDPs not yet public — treat envelope as provisional."><h4 class="card-h">Design B — power envelope <span class="tag tag-reported">reported</span> / <span class="tag tag-unverified">unverified</span>Plan 156–227 kW/rack · liquid-only · confirm profile before floor-space commitment.</h4>
 </div>
@@ -954,9 +954,9 @@ Sources for this chapter: research notes analysis-qwen4-35b-a3b-part3-4.html (sn
 <p>The warm-pool pattern changes the sizing question from "how many sandboxes peak concurrently" to "how fast can the pool rehydrate." A pool that keeps 20–30% spare warm capacity (estimate) absorbs bursts that would otherwise require cold provisioning measured in seconds-to-minutes; the snapshot/restore machinery (Ch 19) is what converts idle cores from waste into burst headroom. Design C racks are typically air-cooled, 15–30 kW per rack (estimate), and are the cheapest place in the fleet to buy resilience — which is why Ch 19's isolation-tier table matters more here than anywhere else.</p>
 <span class="figure-label">Ch 17 / Design C figure — warm microVM pool card</span>
 <div class="cards">
-  <div class="card" data-detail="Arm host option: Graviton5 reported 192 cores/socket, 180 MB L3 (5x prior gen), DDR5-8800, PCIe Gen6; M9g/C9g/R9g instances. Source: builder.aws.com, aws.amazon.com, tomshardware/theregister (accessed 2026-12-08)."><h4 class="card-h">Design C — Arm host <span class="tag tag-reported">reported</span>Graviton5: 192 cores · 180 MB L3 · DDR5-8800 · PCIe Gen6 · best $/sandbox when EC2-native.</h4>
+  <div class="card" data-detail="Arm host option: Graviton5 reported 192 cores/socket, 180 MB L3 (5x prior gen), DDR5-8800, PCIe Gen6; M9g/C9g/R9g instances. Source: <a href='https://builder.aws.com'>builder.aws.com</a>, <a href='https://aws.amazon.com'>aws.amazon.com</a>, tomshardware/theregister (accessed 2026-12-08)."><h4 class="card-h">Design C — Arm host <span class="tag tag-reported">reported</span>Graviton5: 192 cores · 180 MB L3 · DDR5-8800 · PCIe Gen6 · best $/sandbox when EC2-native.</h4>
 </div>
-  <div class="card" data-detail="Dense x86 option: EPYC 9965 = 192C/384T, 500 W, 12ch DDR5-6000/6400, 384 MB L3 (amd.com, Phoronix); Xeon 6+ Clearwater Forest = up to 288 E-cores, 450 W flagship, DDR5-8000 (techpowerup.com/346941, servethehome). See Design E for the full comparison."><h4 class="card-h">Design C — dense x86 host <span class="tag tag-reported">reported</span>EPYC 9965: 192C/384T · 500 W · or Clearwater Forest: up to 288 E-cores · 450 W.</h4>
+  <div class="card" data-detail="Dense x86 option: EPYC 9965 = 192C/384T, 500 W, 12ch DDR5-6000/6400, 384 MB L3 (<a href='https://amd.com'>amd.com</a>, Phoronix); Xeon 6+ Clearwater Forest = up to 288 E-cores, 450 W flagship, DDR5-8000 (<a href='https://techpowerup.com/346941'>techpowerup.com/346941</a>, servethehome). See Design E for the full comparison."><h4 class="card-h">Design C — dense x86 host <span class="tag tag-reported">reported</span>EPYC 9965: 192C/384T · 500 W · or Clearwater Forest: up to 288 E-cores · 450 W.</h4>
 </div>
   <div class="card" data-detail="Estimate: 2x192-core node = 384 cores; at 4 vCPU/4 GB per sandbox that is ~96 sandboxes/node on vCPU grounds, ~250-280/node if memory-bound with 2-3:1 vCPU oversubscription. Per rack (16 nodes): ~1,500-4,500 sandboxes. All arithmetic estimate-tagged."><h4 class="card-h">Design C — pool sizing <span class="tag tag-estimate">estimate</span>~96–280 sandboxes/node at 4 GB units · oversubscription is a policy knob · size to burst, not peak.</h4>
 </div>
@@ -2131,6 +2131,7 @@ artifact into the reader's own decision process.
 </div>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
 <div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. All claims tagged reported / estimate / unverified.</div>
+<div id="detail-bar" role="status" aria-live="polite"></div>
 <script>
 </script>
 <script>
@@ -2665,6 +2666,37 @@ try{
 
 </script>
 <script>
+
+/* re-color charts when the theme toggles (B1: charts sampled theme at load) */
+try{
+  if(window.Chart){
+    var __recolor=function(){
+      var t=document.documentElement.getAttribute('data-theme');
+      var dark=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var ink=dark?'#e8ecf5':'#17203a', mut=dark?'#9fb0cc':'#5b6a86', grid=dark?'#2a3550':'#d6deef';
+      if(window.__raInk){ink=window.__raInk();mut=window.__raMuted();grid=window.__raGrid();}
+      Chart.defaults.color=ink; Chart.defaults.borderColor=grid;
+      document.querySelectorAll('canvas').forEach(function(cv){
+        var ch=Chart.getChart(cv); if(!ch||!ch.options) return;
+        var pl=ch.options.plugins||{};
+        if(pl.title){pl.title.color=ink;}
+        if(pl.legend&&pl.legend.labels){pl.legend.labels.color=ink;}
+        Object.keys(ch.options.scales||{}).forEach(function(k){
+          var sc=ch.options.scales[k];
+          if(sc.ticks){sc.ticks.color=mut;}
+          if(sc.grid){sc.grid.color=grid;}
+          if(sc.title){sc.title.color=mut;}
+        });
+        try{ch.update('none');}catch(e){}
+      });
+    };
+    new MutationObserver(__recolor).observe(document.documentElement,
+      {attributes:true,attributeFilter:['data-theme']});
+  }
+}catch(e){}
+</script>
+
+<script>
 (function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()
 </script>
 <script>
@@ -2846,7 +2878,7 @@ try {
 /* ---------- Shared detail bar for interactive elements ---------- */
 (function(){
   const bar=document.getElementById('detail-bar');
-  function show(el){const t=el.getAttribute('data-detail')||el.querySelector('.card-detail')?.textContent||'';if(!t)return;bar.textContent=t;bar.classList.add('visible');}
+  function show(el){const t=el.getAttribute('data-detail')||el.querySelector('.card-detail')?.textContent||'';if(!t)return;bar.innerHTML=t.replace(/<(?!\/?a\b)/g,'&lt;');bar.classList.add('visible');}
   function hide(){bar.classList.remove('visible');}
   document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-detail]');if(c)show(c);});
   document.addEventListener('mouseout',e=>{if(e.target.closest('[data-detail]'))hide();});

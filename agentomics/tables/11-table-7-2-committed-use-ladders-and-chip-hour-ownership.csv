@@ -1,4 +1,4 @@
-# Table 7.2: Committed-use ladders and chip-hour ownership | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 7.2: Committed-use ladders and chip-hour ownership | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-02 | git: 01faa49d
 Anchor,Figure,Source & date
 "Google TPU Ironwood ladder (per chip-hour, us-central1)",$12.00 on-demand / $8.40 1-yr / $5.40 3-yr,"cloud.google.com/tpu/pricing, verified 2026-12-08 (agentic-ecosystem Ch 16)"
 SemiAnalysis AI Cloud TCO model — chip-hour ownership,GB200 NVL72 $1.86–2.21/chip-hr; B200 $1.95/GPU-hr; H200 $1.22/chip-hr,July 2026 pricing surveys (disruptive/sources/17-semiconductor-ai-analyst.md)

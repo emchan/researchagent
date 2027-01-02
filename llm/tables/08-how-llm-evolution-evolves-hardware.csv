@@ -1,4 +1,4 @@
-# How LLM evolution evolves hardware | section: hardware-coevolution | generated_at: 2027-01-02 | git: 6dbe348b
+# How LLM evolution evolves hardware | section: hardware-coevolution | generated_at: 2027-01-02 | git: 01faa49d
 LLM-evolution trend,What it demands of hardware,Where it is catalogued
 Dense scaling (175B → 405B+),"Matrix-engine FLOPS; lower precision (BF16/FP8/FP4); bandwidth, not just FLOPS","hwaccel, aihw"
 Mixture-of-Experts routing,HBM capacity for expert residency; all-to-all / scale-up fabric for dispatch; grouped-GEMM kernels,"aihw, evolution"

@@ -1,4 +1,4 @@
-# Table 7.1: Spot / preemptible mechanics by cloud | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 7.1: Spot / preemptible mechanics by cloud | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-02 | git: 01faa49d
 Cloud,Discount ceiling,Interruption mechanics,Resume posture,SLA
 AWS Spot,up to 90% off on-demand,2-minute interruption notice + earlier rebalance-recommendation signal; stop/hibernate option instead of terminate,snapshot/restore; EBS-backed state survives stop,none for spot capacity
 GCP Spot (preemptible),up to 91% off,notice duration configurable 120 s or 0 (default); shutdown best-effort ≤30 s; STOP/DELETE actions; GPUs-on-spot preempted by default; standard GPU VMs get 1 h maintenance notice,checkpoint to GCS/disk; GCP does not bill VM hours for preemptions <1 min after start,none

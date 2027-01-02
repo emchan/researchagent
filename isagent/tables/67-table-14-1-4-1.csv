@@ -1,3 +1,3 @@
-# Table 14.1.4.1: | section: ch13 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 14.1.4.1: | section: ch13 | generated_at: 2027-01-02 | git: 01faa49d
 Field,Bits,Meaning,Source (file + symbol/line)
 Variable-width,16/32/48/64-bit instruction space,"RX instructions are 16, 32, 48, or 64 bits; the low bits of the first word select the width and opcode class",opcodes/rx-decode.opc (table rows) [verified]; opcodes/rx-dis.c — [not-checked] line anchors; resolution path: read rx-decode.opc

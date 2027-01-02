@@ -1,4 +1,4 @@
-# Honest Gaps — What Could Not Be Checked | section: gaps | generated_at: 2027-01-02 | git: 6dbe348b
+# Honest Gaps — What Could Not Be Checked | section: gaps | generated_at: 2027-01-02 | git: 01faa49d
 Gap,Status,What would resolve it
 "Microsoft Maia / Meta MTIA production detail (chip specs, deployment scale)",unverified — not in fact base; catalog-level mentions only (agentic-ecosystem Ch 15),"Vendor hardware manuals, Hot Chips sessions, deployment ledgers"
 "Z-Angle Memory silicon specs (cell/protocol/timing, ECC, controller, OS support)","unverified — prototype targeted FY2027, commercialization FY2029; TechInsights reports no technical details published","Intel/SAIMEMORY documentation, OCP disclosures, independent silicon analysis, shipping products"

@@ -1,4 +1,4 @@
-# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-02 | git: 6dbe348b
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-02 | git: 01faa49d
 Family,Named examples / benchmarks,Workload shape,What matters,Rack implication
 Coding agents,"Terminal-Bench 4.1 (66 tasks, hardened verifiers); SWE-bench Verified boards","Long-lived sandbox sessions, bursty tool calls, checkpoint/restore","Sandbox CPU density, storage IOPS, isolation tiers",Dense CPU sandbox pool + warm VM pool (Ch 17 Design C)
 Deep-research swarms,τ²-bench knowledge-retrieval domain; research-swarm products (Ch 21),"Fan-out retrieval, merge, retry loops","Network egress, KV reuse, dedupe",Scale-out NIC headroom; snapshot/fork path (Ch 20)

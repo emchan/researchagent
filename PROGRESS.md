@@ -4190,3 +4190,37 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   (inline-block, tints, radii),10 rows. Gates: check-html0 FAIL (64),
   liquid0, leaked0/169, build_kb refs983 claims659 graph2210/2267 search407
   (all stable vs prior commit), broken_links=[].
+- 2027-01-02 — remaining-defect sweep (user: "fix all these and push to main"):
+  (B1) **canvas charts didn't follow theme toggles** — llm's two Chart.js
+  charts and agentic's chart set sampled theme once at load; added a
+  MutationObserver on html[data-theme] (both projects) that re-colors
+  Chart.defaults + every live instance (ticks/grid/title/legend) and calls
+  update('none') — functional-tested with a Chart stub (stale #old ticks →
+  #9fb0cc/#2a3550 after toggle); Chart.js CDN is blocked in the preview
+  environment so the live charts degrade by design (if(window.Chart) guard).
+  (B2) **hwaccel/docs/infographic.md** design-doc copy still carried13
+  `<br/>` mermaid labels → converted to `\n` (matches the chapter).
+  (B3) **templates/applications-report-template.html** still appended a
+  " #" permalink to headings → block removed (outline entry kept).
+  (B4) **agentic data-detail hover bar** — bare domains in card hover texts
+  weren't clickable because the bar used textContent; the4 values
+  (datacenterdynamics.com, techpowerup.com/350947, builder.aws.com +
+  aws.amazon.com, amd.com, techpowerup.com/346941 — all fetch-verified200)
+  now carry anchors (single-quoted hrefs inside the double-quoted attribute)
+  and show() renders innerHTML with a `<(?!\/?a\b)` guard so `<=` values
+  (e.g. "Anthropic <=2 GW") stay literal. This exposed a PRE-EXISTING
+  break: `#detail-bar` had CSS+JS but no element in the generated page
+  (markup only existed in the retired book-skeleton) — every card hover
+  threw a null-innerHTML TypeError; markup added to CHROME. Runtime-
+  verified: bar renders with a working anchor, `<=2 GW` text intact.
+  (B5) **"light-only projects" ledger entry retracted** — verified all13
+  pages + root receive reader_controls' canonical dual-selector dark
+  palette (html[data-theme=light|dark] + @media dark→auto), injected last
+  in head so it wins ties; DARK_BOOK is complete (bg #0f1420, ink #e8ecf5,
+  panel2 #1e2740…). My earlier grep looked in generator files while the
+  palette lives in reader_controls.py — no defect existed. hwaccel/agentic
+  media clauses also present.
+  Gates: check-html0 FAIL (64), liquid0, leaked0/169, build_kb refs983
+  claims659 graph2210/2267 search407 (stable), broken_links=[] (3 flagged
+  internal anchors are known false positives:1 JS-concat string,2 unquoted
+  ids verified present).

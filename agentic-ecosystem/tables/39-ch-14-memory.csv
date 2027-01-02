@@ -1,4 +1,4 @@
-# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-02 | git: 6dbe348b
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-02 | git: 01faa49d
 Product / demo,What it does,Status,Relevance
 Marvell Structera S 30260 (CXL 3.0 switch),"260-lane switch, up to 4 TB/s aggregate; rack-level memory pooling across CPUs/GPUs/XPUs",Sampling Q3 2026 reported,The switching layer for pooled KV in GPU racks
 Marvell Structera X 3406 / 3506,"Expanders: 18 DDR4 slots → up to 9 TB, or 12 DDR5 slots → up to 6 TB; 4-host sharing; PCIe 6.0 x16 host link",Sampling Q1 2027 reported,"Capacity tier for KV/snapshot spill; DDR4 scarcity keeps the DDR4 SKU alive (Penguin CXL-8F2W-D4, Dec 2026)"

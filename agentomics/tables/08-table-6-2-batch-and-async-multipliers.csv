@@ -1,4 +1,4 @@
-# Table 6.2: Batch and async multipliers | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 6.2: Batch and async multipliers | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: 01faa49d
 Provider,Async tier,Multiplier vs standard,Latency traded,Source & fetch date
 OpenAI,Batch API,0.5× (GPT-6.x text),hours,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
 OpenAI,Flex processing,same as Batch for GPT-6.x text,hours,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"

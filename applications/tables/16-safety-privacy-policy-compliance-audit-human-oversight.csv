@@ -1,4 +1,4 @@
-"# Safety, privacy, policy, compliance, audit, human oversight | section: safety-privacy-compliance | generated_at: 2027-01-02 | git: 6dbe348b"
+"# Safety, privacy, policy, compliance, audit, human oversight | section: safety-privacy-compliance | generated_at: 2027-01-02 | git: 01faa49d"
 Control pattern,"Documented instance (source, date)",Domain,Canonical home
 Enforceable authority over prompts,"JPMorgan payments team: agentic payments need ""enforceable controls, not prompts"" (jpmorgan.com/payments)",financial,Financial risk
 Signed agent mandate,Hyundai Card + Kinexys PoC: AI agent managed Euro liquidity in a blockchain-deposit account under a signed mandate defining its authority (JPMorgan newsroom),financial,Financial risk

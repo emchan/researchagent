@@ -1,4 +1,4 @@
-# Table 16.8.1: | section: ch15 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 16.8.1: | section: ch15 | generated_at: 2027-01-02 | git: 01faa49d
 Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
 LoadStationary / MultiplyMoving (Neuron TensorE),Proprietary encoding — no public bit-level docs proprietary,Trainium note,Ch. 10
 MXU systolic array ops (TPU),Proprietary — systolic dataflow as documented in Ch. 10 not-checked,— (proprietary; see Ch. 10),Ch. 10

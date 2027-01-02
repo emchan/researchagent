@@ -1,4 +1,4 @@
-# 9. Collective dispatch across machines: NCCL / RCCL all-reduce | section: 9-collective-dispatch-across-machines-nccl--rccl-all-reduce | generated_at: 2027-01-02 | git: 6dbe348b
+# 9. Collective dispatch across machines: NCCL / RCCL all-reduce | section: 9-collective-dispatch-across-machines-nccl--rccl-all-reduce | generated_at: 2027-01-02 | git: 01faa49d
 Collective / variant,Entry + enqueue,What changes vs the traced all-reduce,Evidence
 Reduce-scatter / All-gather,Same,"Literally the two ring phases of §9.4 step 5, run standalone; planner picks ring/tree/NVLS by size — same proxy/NIC boundaries, no new stages","ncclReduceScatter/ncclAllGather (nccl.h.in), ncclBuildRings (rings.cc:29)"
 Broadcast / Reduce,Same,"Root-based tree (src/graph/trees.cc): root sources (broadcast) or sinks (reduce) the data; same boundaries, different graph and root handling",API in nccl.h.in; tree graph not line-traced

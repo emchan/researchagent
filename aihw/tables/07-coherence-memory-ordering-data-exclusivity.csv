@@ -1,4 +1,4 @@
-# Coherence + Memory Ordering + Data Exclusivity | section: coherence | generated_at: 2027-01-02 | git: 6dbe348b
+# Coherence + Memory Ordering + Data Exclusivity | section: coherence | generated_at: 2027-01-02 | git: 01faa49d
 Protocol,States,Use Case,Overhead
 MESI,"Modified, Exclusive, Shared, Invalid",Basic cache coherence,Invalidation traffic
 MESIF,"Modified, Exclusive, Shared, Invalid, Forward",Intel QPI/UPI (multi-socket),Forward state reduces bus traffic

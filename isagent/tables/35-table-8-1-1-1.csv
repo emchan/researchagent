@@ -1,4 +1,4 @@
-# Table 8.1.1.1: | section: ch07 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 8.1.1.1: | section: ch07 | generated_at: 2027-01-02 | git: 01faa49d
 Field,Bits,Meaning,Source (file + symbol/line)
 PTX,"source-level virtual ISA, not machine code",PTX is a virtual ISA (text + ptxas binary); it has no objdump/LLVM machine-code encoding — ptxas/cuobjdump are proprietary,"gap recorded honestly; closest open reference: LLVM NVPTX backend emits PTX text (llvm/lib/Target/NVPTX/), NVIDIA open-gpu-doc (ch. 07)"
 SASS,proprietary machine code,"SASS encodings are documented only by vendor tools (cuobjdump --dump-sass, nvdisasm) and reverse-engineering projects (ASCII, decuda tools)",gap recorded honestly; vendor tools proprietary; ch. 07 already cites NVIDIA open-gpu-doc

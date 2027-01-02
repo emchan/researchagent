@@ -616,6 +616,37 @@ try{
 
 </script>
 <script>
+
+/* re-color charts when the theme toggles (B1: charts sampled theme at load) */
+try{
+  if(window.Chart){
+    var __recolor=function(){
+      var t=document.documentElement.getAttribute('data-theme');
+      var dark=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var ink=dark?'#e8ecf5':'#17203a', mut=dark?'#9fb0cc':'#5b6a86', grid=dark?'#2a3550':'#d6deef';
+      if(window.__raInk){ink=window.__raInk();mut=window.__raMuted();grid=window.__raGrid();}
+      Chart.defaults.color=ink; Chart.defaults.borderColor=grid;
+      document.querySelectorAll('canvas').forEach(function(cv){
+        var ch=Chart.getChart(cv); if(!ch||!ch.options) return;
+        var pl=ch.options.plugins||{};
+        if(pl.title){pl.title.color=ink;}
+        if(pl.legend&&pl.legend.labels){pl.legend.labels.color=ink;}
+        Object.keys(ch.options.scales||{}).forEach(function(k){
+          var sc=ch.options.scales[k];
+          if(sc.ticks){sc.ticks.color=mut;}
+          if(sc.grid){sc.grid.color=grid;}
+          if(sc.title){sc.title.color=mut;}
+        });
+        try{ch.update('none');}catch(e){}
+      });
+    };
+    new MutationObserver(__recolor).observe(document.documentElement,
+      {attributes:true,attributeFilter:['data-theme']});
+  }
+}catch(e){}
+</script>
+
+<script>
 (function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()
 </script>
 <script>
@@ -797,7 +828,7 @@ try {
 /* ---------- Shared detail bar for interactive elements ---------- */
 (function(){
   const bar=document.getElementById('detail-bar');
-  function show(el){const t=el.getAttribute('data-detail')||el.querySelector('.card-detail')?.textContent||'';if(!t)return;bar.textContent=t;bar.classList.add('visible');}
+  function show(el){const t=el.getAttribute('data-detail')||el.querySelector('.card-detail')?.textContent||'';if(!t)return;bar.innerHTML=t.replace(/<(?!\/?a\b)/g,'&lt;');bar.classList.add('visible');}
   function hide(){bar.classList.remove('visible');}
   document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-detail]');if(c)show(c);});
   document.addEventListener('mouseout',e=>{if(e.target.closest('[data-detail]'))hide();});
@@ -906,7 +937,8 @@ CHROME = r"""<div id="search-bar" role="search">
   <div id="sectionhits" role="listbox" aria-label="Search results"></div>
 </div>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
-<div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. All claims tagged reported / estimate / unverified.</div>"""
+<div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. All claims tagged reported / estimate / unverified.</div>
+<div id="detail-bar" role="status" aria-live="polite"></div>"""
 SRCS = ['https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js', 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js']
 TITLE = "Agentic ecosystem deep dive — MagicNUC — qwen4-35b-a3b — 2026-12-08"
 NAV = "Ecosystem chapters"

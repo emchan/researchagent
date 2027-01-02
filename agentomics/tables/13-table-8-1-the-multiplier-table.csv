@@ -1,4 +1,4 @@
-# Table 8.1: The multiplier table | section: levers-what-would-have-to-change-to-move-the-price | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 8.1: The multiplier table | section: levers-what-would-have-to-change-to-move-the-price | generated_at: 2027-01-02 | git: 01faa49d
 Lever,What changes,By how much (reported),What breaks
 Cache-hit routing,Stable prefixes (same system prompt + repo context) price reads at the cache tier,0.025–0.1× of standard input [1],Any prefix edit invalidates downstream entries; cache keys must match the provider's TTL rules
 Batch / async submission,"Deferred execution tier, standard across providers",0.5× (derived from published batch rows) [1],"Latency windows (hours, not seconds); unsuitable for interactive agent loops"

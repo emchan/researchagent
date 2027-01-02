@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: 6dbe348b
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: 01faa49d
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Ironwood TPU (reasoning-model training/serving),Google (Jouppi et al.),Hot Chips 2025,Landmark talk (no formal awards),slides,none (internal),none,"9,216 chips, OCS-shared 1.77 PB HBM, 42.5 EF FP8; 2x perf/W vs prior gen."
 Celestial AI Photonic Fabric Module,Celestial AI (Winterbottom),Hot Chips 2025,Landmark talk,slides,none (vendor),none,World's first SoC with in-die optical IO (vendor claim); see funding table.

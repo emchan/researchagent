@@ -189,6 +189,34 @@ const chartBench = new Chart(document.getElementById('benchmark-performance-char
     plugins: { legend: { labels: { display: true, usePointStyle: true } }, crossing: { color: 'rgba(0,0,0,.2)' } },
   },
 });
+
+/* re-color charts when the theme toggles (B1: charts sampled theme at load) */
+try{
+  if(window.Chart){
+    var __recolor=function(){
+      var t=document.documentElement.getAttribute('data-theme');
+      var dark=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var ink=dark?'#e8ecf5':'#17203a', mut=dark?'#9fb0cc':'#5b6a86', grid=dark?'#2a3550':'#d6deef';
+      if(window.__raInk){ink=window.__raInk();mut=window.__raMuted();grid=window.__raGrid();}
+      Chart.defaults.color=ink; Chart.defaults.borderColor=grid;
+      document.querySelectorAll('canvas').forEach(function(cv){
+        var ch=Chart.getChart(cv); if(!ch||!ch.options) return;
+        var pl=ch.options.plugins||{};
+        if(pl.title){pl.title.color=ink;}
+        if(pl.legend&&pl.legend.labels){pl.legend.labels.color=ink;}
+        Object.keys(ch.options.scales||{}).forEach(function(k){
+          var sc=ch.options.scales[k];
+          if(sc.ticks){sc.ticks.color=mut;}
+          if(sc.grid){sc.grid.color=grid;}
+          if(sc.title){sc.title.color=mut;}
+        });
+        try{ch.update('none');}catch(e){}
+      });
+    };
+    new MutationObserver(__recolor).observe(document.documentElement,
+      {attributes:true,attributeFilter:['data-theme']});
+  }
+}catch(e){}
 } /* end if(window.Chart) */
 
 // ============================================================

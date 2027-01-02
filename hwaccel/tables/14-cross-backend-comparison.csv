@@ -1,4 +1,4 @@
-# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-02 | git: 6dbe348b
+# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-02 | git: 01faa49d
 Kernel family,CUDA,ROCm / HIP,SYCL,Triton,Metal / MPS,DirectML,WebGPU,Vulkan,OpenCL,CPU / AMX,TPU / XLA,NPU / CANN,MUSA
 Dense GEMM,S (GEMM-1..4),"S (GEMM-9,10)","S (GEMM-7,8)","S (GEMM-5,6)",S (GEMM-11),v,S (GEMM-12),S (GEMM-13),S (GEMM-14),S (GEMM-15),S (GEMM-16),v,v
 Quantized matvec/GEMM,S (QMM-1),S (QMM-9→GEMM-9),S (QMM-2),S (QMM-8),S (QMM-3),v,S (QMM-4),S (QMM-5),S (QMM-6),S (GEMM-15),—,v,v

@@ -1,4 +1,4 @@
-# Table 4.1.1.1: | section: ch03 | generated_at: 2027-01-02 | git: 6dbe348b
+# Table 4.1.1.1: | section: ch03 | generated_at: 2027-01-02 | git: 01faa49d
 Field,Bits,Meaning,Source (file + symbol/line)
 Legacy opcode map / escape,1st byte 0x0F / 0x0F38 / 0x0F3A escapes,selects the two-/three-byte opcode maps; VEX (C5/C4) and EVEX (0x62) prefixes select maps via the m-mmmmm field,"opcodes/i386-opc.tbl (encoding column); opcodes/i386-dis.c:9279-9300 (VEX), :9446-9487 (EVEX map select) [verified]"
 ModR/M,mod[7:6] reg[5:3] rm[2:0],mod = displacement size / register-direct; reg = register operand or opcode extension; rm = r/m register or SIB/memory escape,include/opcode/i386.h:103-105 MODRM_MOD_FIELD/MODRM_REG_FIELD/MODRM_RM_FIELD; LLVM Disassembler/X86Disassembler.cpp:629 readModRM() [verified]
