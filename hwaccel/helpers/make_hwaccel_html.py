@@ -75,7 +75,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
-#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+#ai-notice{pointer-events:none;position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
 .doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
 .doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}

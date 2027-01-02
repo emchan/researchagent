@@ -1,4 +1,4 @@
-"# AI verifying traditional software, and AI-found security bugs in deployed systems: handling the asymmetry | section: deepdive-20-ai-verifying-traditional-software-and-found-bug-scale | generated_at: 2027-01-01 | git: 302536be"
+"# AI verifying traditional software, and AI-found security bugs in deployed systems: handling the asymmetry | section: deepdive-20-ai-verifying-traditional-software-and-found-bug-scale | generated_at: 2027-01-02 | git: dbdfa59a"
 Quantity,Value,Source
 DafnyBench correct proofs (Claude 3.5 + DafnyPro),86% (+16 pp),arXiv:2601.05385
 Fine-tuned 7B/14B on DafnyBench,68% / 70%,arXiv:2601.05385

@@ -4064,3 +4064,32 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   +3 paywalled; SemiAnalysis shortage note = subscription). Gates:
   check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
   (references969, graph2,201 nodes); internal links0 dead.
+- 2027-01-02 — defect batch (user-reported wave, all verified in-browser):
+  (1) **llm Ch3 figures hover/click activated the wrong box** — root cause:
+  the `#ai-notice` badge is `position:fixed; z-index:1250` at the viewport
+  corner and swallowed pointer events; `elementFromPoint` at the "Unified
+  Multimodal" node center returned the banner, not the node. Fix:
+  `pointer-events:none` added to every `#ai-notice{position:fixed…}` rule
+  (10 generators + disruptive report-template + applications template +
+  book-skeleton), all pages regenerated; browser-verified 8/8 nodes hit-test
+  correctly and the right detail box updates. (2) **aihw heading at the page
+  end** — the `#attribution` colophon carried a second `<h1>` while the top
+  header holds the real one; colophon h1 demoted to `<p><strong>` (h1 count
+  =1). (3) **academy filter chapter stale/unneeded** — `sources/99-
+  interactive-table-controls.md` deleted (heading, nav entry, filter input
+  all gone; toc.json/llms.txt/search-index re-derived to0 matches).
+  (4) **hwaccel broken table headers** — three tables had their header line
+  glued to a `<div …>` opener (sources/06 ×2: infographic index + hidden
+  backend-coverage vtable; sources/05 findings table), so pagegen skipped the
+  header and rendered the first DATA row as `<th>` plus literal pipe text;
+  newline after each opener → all three parse (vtable =24 `<th>` cells
+  verified). (5) **hwaccel Panel A mermaid** — labels switched from `<br/>`
+  to mermaid-native `\n` (ch.93 convention): source file now entity-free,
+  DOM-verified0 real `<br>`, SVG present with48 visible edges = mermaid;
+  treeA.mmd converted to match. Note: the published GitHub Pages site still
+  serves origin/main @2dca39d8 (built2026-12-30) — every "still broken"
+  report reproduces ONLY there (its Panel A has no SVG, its index has the
+  double back-link); draft has all fixes — merge pending user go-ahead.
+  Dated copies re-issued as `*2027-01-02.html` (12 old withdrawn). Gates:
+  check-html0 FAIL (88 checks), liquid0, leaked0/169 (census181),
+  build_kb broken_links=[] (refs976, search407).

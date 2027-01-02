@@ -1,4 +1,4 @@
-# Ch 24 — Next steps for performance and throughput workloads | section: ch-22-next-steps-for-performance-and-throughput-workloads | generated_at: 2027-01-01 | git: 302536be
+# Ch 24 — Next steps for performance and throughput workloads | section: ch-22-next-steps-for-performance-and-throughput-workloads | generated_at: 2027-01-02 | git: dbdfa59a
 Workload,Benchmarks to run,Rack metrics to report
 Agentic inference (low-latency decode),estimate vLLM/SGLang with production model; Groq 3 LPU decode latency (if available); Trainium3SR SRAM decode (AWS),estimate Tokens/sec per user; p50/p99 latency; HBM bandwidth utilization; KV cache hit rate; memory capacity headroom
 "Agentic inference (throughput, batch)",estimate MLPerf Inference; vLLM batch mode; AMD MI455X vs NVIDIA Rubin comparison,estimate Tokens/sec per rack; power per token (kW/token); interconnect bandwidth utilization; batch size sensitivity

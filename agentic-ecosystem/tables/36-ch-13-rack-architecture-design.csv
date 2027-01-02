@@ -1,4 +1,4 @@
-# Ch 13 — Rack architecture design | section: ch-11-rack-architecture-design | generated_at: 2027-01-01 | git: 302536be
+# Ch 13 — Rack architecture design | section: ch-11-rack-architecture-design | generated_at: 2027-01-02 | git: dbdfa59a
 Component,Current options (2026-12),Design guidance for agents
 GPU / XPU accelerators,"NVIDIA Vera Rubin (288 GB HBM4/GPU; 19.2 vs 22 TB/s — vendor pages disagree); AMD MI455X (432 GB HBM4, up to 23.3 TB/s per AMD; 19.6 TB/s in some coverage); Intel Crescent Island (Xe3P, 160–480 GB LPDDR5X variants reported, 350 W air-cooled, sampling 2H 2026)","Pick by memory footprint per session, not FLOPS: agentic decode is bandwidth/latency-bound; prefer SKUs whose HBM capacity holds your longest working context without offload"
 CPU host (sandbox/orchestration),"Intel Xeon 6+ Clearwater Forest (up to 288 E-cores/socket, 330–450 W); AMD EPYC 9965 (192c/384t, 500 W); AWS Graviton5 (192 Neoverse V3 cores, PCIe Gen6)","Size for concurrent sandboxes × per-sandbox RAM (Ch 17 Design C/E); E-core density favors many small sandboxes, P-core/SMT favors fewer heavy ones"

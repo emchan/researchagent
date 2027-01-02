@@ -15,4 +15,3 @@ Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables
 - [6. Kernels and systems: where the math meets the hardware](index.html#6-kernels-and-systems-where-the-math-meets-the-hardware)
 - [7. Quantum computing: different rules, different-shaped problems](index.html#7-quantum-computing-different-rules-different-shaped-problems)
 - [8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing](index.html#8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing)
-- [Interactive: filter the reference tables](index.html#interactive-filter-the-reference-tables)

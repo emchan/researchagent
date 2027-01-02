@@ -1,4 +1,4 @@
-# Table 15.1.1: | section: ch10 | generated_at: 2027-01-01 | git: 302536be
+# Table 15.1.1: | section: ch10 | generated_at: 2027-01-02 | git: dbdfa59a
 Item,Classification,Notes
 SPIR-V,Portable binary instruction set / IR secondary,Khronos-defined opcode/operand format; versioned (1.0+).
 Vulkan,API + execution/memory model secondary,Vulkan dispatches SPIR-V compute shaders; Vulkan is not itself an instruction set.

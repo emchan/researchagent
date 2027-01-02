@@ -1,4 +1,4 @@
-# Table 11.5.1: | section: ch12 | generated_at: 2027-01-01 | git: 302536be
+# Table 11.5.1: | section: ch12 | generated_at: 2027-01-02 | git: dbdfa59a
 Family,Dataflow,Accumulator,Notes
 x86 AMX,tile (16-row x N-col) outer product,tile regs (TMRA-TMR7? not-checked),TDPBSSD/TDPBF16PS
 Arm SME,outer product into ZA,ZA tile (streaming SVE2A),FMOPA/FMOPS/UMOPA

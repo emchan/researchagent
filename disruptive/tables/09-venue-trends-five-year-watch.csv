@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 302536be
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: dbdfa59a
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 D4RT: dynamic 4D reconstruction,Google DeepMind + Oxford VGG,CVPR 2026,Best Paper,CVPR open access,none found (vendor-internal),none found,Point-tracked 4D reconstruction; extends feed-forward 3D line (VGGT) to dynamics.
 Native and Compact Structured Latents (3D generation),(see award page),CVPR 2026,Best Paper (Student),CVPR open access,none found,none found,Structured-latent 3D generation; compactness as design goal.

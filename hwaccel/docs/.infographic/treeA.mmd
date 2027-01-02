@@ -5,22 +5,22 @@ graph TD
   classDef base fill:#5a189a,color:#fff,stroke:#2d0a54
 
   LLVM["LLVM / MLIR"]:::base
-  CUTLASS["CUTLASS<br/>CuTe C++ templates"]:::fork
-  NCCL["NCCL<br/>LL / LL128 / Simple / symmetric"]:::fork
-  TK["ThunderKittens<br/>tile primitives"]:::fork
+  CUTLASS["CUTLASS\nCuTe C++ templates"]:::fork
+  NCCL["NCCL\nLL / LL128 / Simple / symmetric"]:::fork
+  TK["ThunderKittens\ntile primitives"]:::fork
 
-  SYCLC["sycl-compiler<br/>(intel/llvm)"]:::base
-  TRITON["Triton<br/>nvidia + amd backends"]:::base
+  SYCLC["sycl-compiler\n(intel/llvm)"]:::base
+  TRITON["Triton\nnvidia + amd backends"]:::base
   CTILE["CUDA Tile IR"]:::base
-  STLA["SYCL-TLA<br/>CUTLASS → SYCL/Xe"]:::fork
-  RCCL["RCCL<br/>NCCL → ROCm"]:::fork
-  DGEMM["DeepGEMM<br/>SM90/SM100 FP8/FP4"]:::fork
-  FA["FlashAttention<br/>FA2/FA3/FA4"]:::fork
+  STLA["SYCL-TLA\nCUTLASS → SYCL/Xe"]:::fork
+  RCCL["RCCL\nNCCL → ROCm"]:::fork
+  DGEMM["DeepGEMM\nSM90/SM100 FP8/FP4"]:::fork
+  FA["FlashAttention\nFA2/FA3/FA4"]:::fork
   XF["xFormers"]:::lib
-  SAGE["SageAttention<br/>INT8/FP8/FP4"]:::lib
-  MK["MegaKernels<br/>persistent kernel"]:::lib
-  DEEPEP["DeepEP<br/>EP dispatch/combine"]:::lib
-  MSCCL["MSCCL<br/>XML/MSCCLang custom algorithms"]:::lib
+  SAGE["SageAttention\nINT8/FP8/FP4"]:::lib
+  MK["MegaKernels\npersistent kernel"]:::lib
+  DEEPEP["DeepEP\nEP dispatch/combine"]:::lib
+  MSCCL["MSCCL\nXML/MSCCLang custom algorithms"]:::lib
 
   PT["PyTorch"]:::serv
   TF["TensorFlow"]:::serv

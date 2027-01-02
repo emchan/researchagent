@@ -1,7 +1,8 @@
 # All infographics in this report [#](#all-infographics-in-this-report)
   Every infographic in this report and where it lives. The four dependency/coverage views are shown below with the buttons; the rest open in their home tab.
 
-  <div class=tablewrap>| Infographic | Home tab | What it shows | View |
+  <div class=tablewrap>
+| Infographic | Home tab | What it shows | View |
 |---|---|---|---|
 | Combined dependency + coverage PNG | Infographics / Executive summary | Project lineage tree plus project × backend coverage heatmap | Show here |
 | Project lineage tree (SVG) | Infographics | Fork / lineage graph of the cloned projects | Show here |
@@ -502,7 +503,8 @@
 </g>
 </svg>
 </div><span class="figcap"><b>Figure 4.1.2:</b> Project lineage tree (SVG)</span>
-  <div class=imgbox id=vtable style="display:none"><div class="tablewrap">| project | cuda | rocm | sycl | xpu | oneapi | ipex | amx | vulkan | opencl | metal | webgpu | dml | cpu | triton | tpu | npu | hpu | neuron | musa | mlu | onnx | openvino | total |
+  <div class=imgbox id=vtable style="display:none"><div class="tablewrap">
+| project | cuda | rocm | sycl | xpu | oneapi | ipex | amx | vulkan | opencl | metal | webgpu | dml | cpu | triton | tpu | npu | hpu | neuron | musa | mlu | onnx | openvino | total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | pytorch | 14 | 11 |  | 6 |  | 2 | 6 |  |  | 5 |  |  | 8 |  |  |  |  |  |  |  |  |  | 52 |
 | llama-cpp | 2 | 2 | 3 |  |  |  | 4 | 20 | 15 | 2 | 3 |  |  |  |  |  |  |  |  |  |  |  | 51 |

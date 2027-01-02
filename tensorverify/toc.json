@@ -1,8 +1,8 @@
 {
  "project": "tensorverify",
  "title": "Tensor Kernel Formal Verification — Survey and Assessment",
- "generated_at": "2027-01-01",
- "git": "302536be",
+ "generated_at": "2027-01-02",
+ "git": "dbdfa59a",
  "chapters": [
   {
    "id": "abstract",

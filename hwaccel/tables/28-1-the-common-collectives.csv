@@ -1,4 +1,4 @@
-# 1. The common collectives | section: 1-the-common-collectives | generated_at: 2027-01-01 | git: 302536be
+# 1. The common collectives | section: 1-the-common-collectives | generated_at: 2027-01-02 | git: dbdfa59a
 Collective,Semantics,Typical message,Ring cost per rank,Typical use
 All-reduce,"Combine one buffer on every rank (sum, max, …); every rank gets the result",1 MB–1 GB per step,"2(N-1)/N · S bytes, ~2(N-1)α latency","Data-parallel gradient sync, tensor-parallel row-linear output"
 All-gather,Every rank contributes a shard; every rank receives all shards,1 MB–100 MB,"(N-1)/N · S bytes, ~(N-1)α","FSDP/ZeRO parameter gather, tensor-parallel input gather, expert token gather"

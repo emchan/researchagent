@@ -1,8 +1,8 @@
 {
  "project": "academy",
  "title": "Academy — researchagent foundation",
- "generated_at": "2027-01-01",
- "git": "302536be",
+ "generated_at": "2027-01-02",
+ "git": "dbdfa59a",
  "chapters": [
   {
    "id": "anatomy-of-an-agent-viewed-from-each-level",
@@ -311,11 +311,6 @@
      "id": "the-through-line"
     }
    ]
-  },
-  {
-   "id": "interactive-filter-the-reference-tables",
-   "title": "Interactive: filter the reference tables",
-   "headings": []
   }
  ]
 }

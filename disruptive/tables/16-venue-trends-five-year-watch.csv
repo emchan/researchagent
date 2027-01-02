@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 302536be
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: dbdfa59a
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Mamba: linear-time sequence modeling with selective state spaces,"Gu, Dao",COLM 2024,Outstanding Paper,COLM 2024 · arXiv · repo,github.com/state-spaces/mamba,yes (state-spaces/mamba),SSM architecture; see funding table (Cartesia).
 Hidden in plain sight: VLMs overlook their visual representations,"Fu, Bonnen, Guillory, Darrell",COLM 2025,Outstanding Paper,OpenReview,none found,none found,VLM visual-representation failure mode.

@@ -1,4 +1,4 @@
-"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-01 | git: 302536be"
+"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-02 | git: dbdfa59a"
 Quantity,Value,Source
 Apple M4 ANE,"16 cores, 38 TOPS, <3W peak",aifetchly/edgesiliconlab/cawbot analyses
 ANE stride A11→M4,2 cores → 16 cores; 11 → 38 TOPS,clawbot wiki / notify.show

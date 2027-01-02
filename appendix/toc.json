@@ -1,8 +1,8 @@
 {
  "project": "appendix",
  "title": "Appendix — researchagent moved deep-dives",
- "generated_at": "2027-01-01",
- "git": "302536be",
+ "generated_at": "2027-01-02",
+ "git": "dbdfa59a",
  "chapters": [
   {
    "id": "1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse",

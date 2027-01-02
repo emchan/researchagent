@@ -1,4 +1,4 @@
-# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: 302536be
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-02 | git: dbdfa59a
 Slow stage,Retry / queue amplification,End-to-end effect across steps and fan-out
 Prefill queue saturation (long-context bursts),Timeout → client retry re-enters the same queue; batch scheduler delays grow superlinearly near capacity (queueing theory: wait ∝ 1/(1−ρ)),"Every downstream stage idles behind TTFT; a research swarm's N subagents share the prefill queue, so fan-out turns a p99 spike into N× queued work"
 Sandbox cold start (warm-pool exhaustion),Pool empties under burst → cold boot per session; health-check retries add seconds each; orchestrator may reschedule mid-step,Session wall-clock grows by (cold-start − warm-start) × steps-per-session; CI-style merge bursts fire hundreds of sessions at once (Ch 18 burstiness)

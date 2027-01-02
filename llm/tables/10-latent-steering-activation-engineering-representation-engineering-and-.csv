@@ -1,4 +1,4 @@
-"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-01 | git: 302536be"
+"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-02 | git: dbdfa59a"
 Family,Method,Source (date),Mechanism
 Difference-based,Activation Addition (ActAdd),"Turner et al. 2023, arXiv:2308.10248","Single direction: mean activation difference between contrasting prompt pairs (""love"" vs ""hate"")"
 Difference-based,Contrastive Activation Addition (CAA),Rimsky et al. 2024,Mean-diff averaged over many positive/negative pairs per behavior; the standard baseline

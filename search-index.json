@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01",
- "git": "302536be",
+ "generated_at": "2027-01-02",
+ "git": "dbdfa59a",
  "items": [
   {
    "project": "academy",
@@ -55,12 +55,6 @@
    "id": "8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing",
    "title": "8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing",
    "snippet": "The CPU is not one thing — it is six different machines wearing the same name, and which role it plays (compute engine, heterogeneous SoC, embedded MCU, enriched/accelerated host, …"
-  },
-  {
-   "project": "academy",
-   "id": "interactive-filter-the-reference-tables",
-   "title": "Interactive: filter the reference tables",
-   "snippet": "The row filter sits directly above the first reference table; as you type it narrows rows in every table on this page — handy for narrowing the CPU/GPU/number-format tables to one …"
   },
   {
    "project": "applications",

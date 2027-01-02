@@ -325,7 +325,7 @@ pre code{background:none;padding:0}
 .backlink{margin:0 0 6px;font-size:14px}
 .foundation-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
 border-radius:8px;padding:10px 14px}
-#ai-notice{position:fixed;right:14px;bottom:72px;z-index:1200;max-width:290px;
+#ai-notice{pointer-events:none;position:fixed;right:14px;bottom:72px;z-index:1200;max-width:290px;
   background:var(--panel2);color:var(--ink);border:1px solid var(--warn,#8a6d00);
   border-left:5px solid var(--warn,#8a6d00);border-radius:10px;padding:.55em .85em;
   font-size:.76rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}

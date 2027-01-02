@@ -1,4 +1,4 @@
-# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: 302536be
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-02 | git: dbdfa59a
 #,Reference,Type,What it supports
 66,X-MoE: Scalable MoE Training on HPC Platforms (SC 2025) — https://dl.acm.org/doi/10.1145/3712285.3759886,ACM,DeepSeek-style MoE on AMD MI250X Frontier (ACM DL)
 67,AdaptiveKV: Accelerating KV Cache Offloading (ACM TACO 2026) — https://dl.acm.org/doi/10.1145/3821219,ACM,CXL pool KV offload (ACM DL)

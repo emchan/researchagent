@@ -8,22 +8,22 @@ Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase line
   classDef base fill:#5a189a,color:#fff,stroke:#2d0a54
 
   LLVM[<span class="tok-str">"LLVM / MLIR"</span>]:::base
-  CUTLASS[<span class="tok-str">"CUTLASS&lt;br/&gt;CuTe C++ templates"</span>]:::fork
-  NCCL[<span class="tok-str">"NCCL&lt;br/&gt;LL / LL128 / Simple / symmetric"</span>]:::fork
-  TK[<span class="tok-str">"ThunderKittens&lt;br/&gt;tile primitives"</span>]:::fork
+  CUTLASS[<span class="tok-str">"CUTLASS\nCuTe C++ templates"</span>]:::fork
+  NCCL[<span class="tok-str">"NCCL\nLL / LL128 / Simple / symmetric"</span>]:::fork
+  TK[<span class="tok-str">"ThunderKittens\ntile primitives"</span>]:::fork
 
-  SYCLC[<span class="tok-str">"sycl-compiler&lt;br/&gt;(intel/llvm)"</span>]:::base
-  TRITON[<span class="tok-str">"Triton&lt;br/&gt;nvidia + amd backends"</span>]:::base
+  SYCLC[<span class="tok-str">"sycl-compiler\n(intel/llvm)"</span>]:::base
+  TRITON[<span class="tok-str">"Triton\nnvidia + amd backends"</span>]:::base
   CTILE[<span class="tok-str">"CUDA Tile IR"</span>]:::base
-  STLA[<span class="tok-str">"SYCL-TLA&lt;br/&gt;CUTLASS → SYCL/Xe"</span>]:::fork
-  RCCL[<span class="tok-str">"RCCL&lt;br/&gt;NCCL → ROCm"</span>]:::fork
-  DGEMM[<span class="tok-str">"DeepGEMM&lt;br/&gt;SM90/SM100 FP8/FP4"</span>]:::fork
-  FA[<span class="tok-str">"FlashAttention&lt;br/&gt;FA2/FA3/FA4"</span>]:::fork
+  STLA[<span class="tok-str">"SYCL-TLA\nCUTLASS → SYCL/Xe"</span>]:::fork
+  RCCL[<span class="tok-str">"RCCL\nNCCL → ROCm"</span>]:::fork
+  DGEMM[<span class="tok-str">"DeepGEMM\nSM90/SM100 FP8/FP4"</span>]:::fork
+  FA[<span class="tok-str">"FlashAttention\nFA2/FA3/FA4"</span>]:::fork
   XF[<span class="tok-str">"xFormers"</span>]:::lib
-  SAGE[<span class="tok-str">"SageAttention&lt;br/&gt;INT8/FP8/FP4"</span>]:::lib
-  MK[<span class="tok-str">"MegaKernels&lt;br/&gt;persistent kernel"</span>]:::lib
-  DEEPEP[<span class="tok-str">"DeepEP&lt;br/&gt;EP dispatch/combine"</span>]:::lib
-  MSCCL[<span class="tok-str">"MSCCL&lt;br/&gt;XML/MSCCLang custom algorithms"</span>]:::lib
+  SAGE[<span class="tok-str">"SageAttention\nINT8/FP8/FP4"</span>]:::lib
+  MK[<span class="tok-str">"MegaKernels\npersistent kernel"</span>]:::lib
+  DEEPEP[<span class="tok-str">"DeepEP\nEP dispatch/combine"</span>]:::lib
+  MSCCL[<span class="tok-str">"MSCCL\nXML/MSCCLang custom algorithms"</span>]:::lib
 
   PT[<span class="tok-str">"PyTorch"</span>]:::serv
   TF[<span class="tok-str">"TensorFlow"</span>]:::serv

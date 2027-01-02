@@ -1,4 +1,4 @@
-"# AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon | section: deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding | generated_at: 2027-01-01 | git: 302536be"
+"# AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon | section: deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding | generated_at: 2027-01-02 | git: dbdfa59a"
 Quantity,Value,Source
 AlphaChip floorplan generation time,< 6 hours (vs weeks/months human),[1] Nature 2021
 AlphaChip TPU v5e → Trillium blocks placed,10 → 25 blocks,[2] DeepMind blog

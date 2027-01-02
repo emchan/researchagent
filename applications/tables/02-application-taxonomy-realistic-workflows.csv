@@ -1,4 +1,4 @@
-# Application taxonomy + realistic workflows | section: application-taxonomy | generated_at: 2027-01-01 | git: 302536be
+# Application taxonomy + realistic workflows | section: application-taxonomy | generated_at: 2027-01-02 | git: dbdfa59a
 Domain,Shipped,Pilot,Research prototype,Proposed,Irreversible-action risk,Human gate typical
 Financial risk,"yes (banks, payments)",yes,yes,yes,"high (payments, credit)",mandatory for irreversible steps
 Customer support,yes,yes,yes,yes,"medium (refunds, account changes)",confirmation before sensitive actions

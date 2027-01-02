@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 302536be
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-02 | git: dbdfa59a
 Field,Reported reported,Unverified / contingent unverified
 Rack shape,"72 × MI455X + 18 × Venice EPYC (Venice reported up to 256 cores each); 18 × 4-GPU compute trays (amd.com, rocm.blogs.amd.com)",—
 Memory,Up to 31 TB HBM4/rack (≈432 GB/GPU by arithmetic); up to 36 TB DDR5 per rack (rocm.blogs.amd.com),MI450X 288 GB spec-cut variant appears only in TrendForce report titles (research notes)

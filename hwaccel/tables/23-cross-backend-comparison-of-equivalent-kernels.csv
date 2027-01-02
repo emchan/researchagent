@@ -1,4 +1,4 @@
-# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 302536be
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-02 | git: dbdfa59a
 Op,CUDA,ROCm,SYCL,Vulkan,OpenCL,Metal,CPU
 Q4_K mat-vec,ggml-cuda/mmvq.cu,"same source, hipcc",ggml-sycl/mmvq.cpp,mul_mat_vec_q4_k.comp,mul_mat_vec*.cl,mul_mv.metal,vec.cpp + amx/mmq.cpp
 Q4_K matmul,ggml-cuda/mmq.cu,GGML_HIP_MMQ_MFMA,mmq.cpp (DPAS),mul_mmq*.comp,gemm_coopk_q4_k_q8_1_dp4a.cl,mul_mm.metal,AMX INT4 (cpu_attn_amx)
