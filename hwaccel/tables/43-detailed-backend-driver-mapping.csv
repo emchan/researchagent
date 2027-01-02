@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: ae16af39
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: a80fea6d
 Interface,Projects,/dev Nodes,Key APIs
 Gaudi CCL,"tgi, deepspeed",/dev/gaudi*,"Custom collective communication, HCCL-like"
 Gaudi compiler,deepspeed,/dev/gaudi*,"Model compilation, graph optimization"
