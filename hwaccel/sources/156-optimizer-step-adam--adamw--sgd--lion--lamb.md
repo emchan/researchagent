@@ -7,7 +7,7 @@ Canonical rows: [`kernels.md` § Optimizer step](docs/kernels.html). Adam/AdamW/
 
 The fused AdamW step: one kernel per parameter tensor updates weights in place (m/v state buffers, bias correction, weight decay, epsilon). The full 78-line file is shown. The SGD twin (`opt-step-sgd.cu`, 49 lines) and the SYCL/Vulkan equivalents implement the same update. Per README, fusion is verified by the kernel body (single kernel doing the full AdamW update), not by name.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">opt_step_adamw_f32</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">opt_step_adamw_f32</span>(
     <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> x, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> g, <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> g_m, <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> g_v,
     <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> pars, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> k) {
 
@@ -43,7 +43,7 @@ The fused AdamW step: one kernel per parameter tensor updates weights in place (
 
 DeepSpeed's multi-tensor Adam: the `AdamFunctor` (L34) is a functor applied per-chunk over a list of parameter tensors (one launch per chunk, many tensors — the "multi-tensor" pattern). The CPU path (`cpu_adam.cpp` pybind bindings → `cpu_adam_impl.cpp`) exposes `adam_update`/`adam_update_scaled`/`adam_rollback` and a ZenFlow overlapped variant. The op-builder Python files (`cpu_adam.py`, `cpu_lion.py`, `fused_adam.py`) select implementations at build time. Per README, `FusedAdam`/`FusedLion`/`FusedLamb` names are verified against source where present (the CPU Adam is source-present; the CUDA `FusedLion`/`FusedLamb` are op-builder selections, `not-checked` for kernel bodies).
 
-<code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> T, <span class="tok-kw">typename</span> index_t<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> T, <span class="tok-kw">typename</span> index_t<span class="tok-op">></span>
 <span class="tok-kw">struct</span> AdamFunctor {
     <span class="tok-kw">__device__</span> <span class="tok-kw">__forceinline__</span> <span class="tok-type">void</span> <span class="tok-kw">operator</span>()(<span class="tok-type">int</span> chunk_size,
                                                <span class="tok-kw">volatile</span> <span class="tok-type">int</span><span class="tok-op">*</span> noop_gmem,

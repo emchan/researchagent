@@ -43,7 +43,7 @@ Four norm kernels in one file: `norm_f32` (LayerNorm-style: mean+var), `group_no
 
 The SYCL norm family mirrors the CUDA one and adds `l2_norm_f32`. Same reduction structure; SYCL workgroup mapping in `norm_f32_sycl` (L305+).
 
-<code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">rms_norm_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span><span class="tok-op">*</span> x, <span class="tok-type">float</span><span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols,
+<pre><code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">rms_norm_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span><span class="tok-op">*</span> x, <span class="tok-type">float</span><span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols,
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> src_stride_col, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> src_stride_row, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> src_stride_channel, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> src_stride_sample,
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> dst_stride_col, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> dst_stride_row, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> dst_stride_channel, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> dst_stride_sample,
     <span class="tok-kw">const</span> <span class="tok-type">float</span> eps, <span class="tok-kw">const</span> sycl<span class="tok-op">::</span>nd_item<span class="tok-op"><</span><span class="tok-num">3</span><span class="tok-op">>&</span> item_ct1, <span class="tok-type">float</span><span class="tok-op">*</span> s_sum, <span class="tok-type">int</span> block_size,
@@ -115,7 +115,7 @@ vLLM ships both `layernorm_kernels.cu` (rms_norm_kernel L15, plus type-convertin
 
 A Triton RMSNorm: per-row sum-of-squares reduction (`tl.sum` over BLOCK_SIZE), rsqrt, weight multiply, with `INCLUDE_WEIGHT` constexpr toggling the weight. The row index is cast to int64 (`tl.program_id(0).to(tl.int64)`) for large tensors. Recorded for the Triton norm row.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">_rms_norm_kernel</span><span class="tok-op">(</span>
     x_ptr<span class="tok-op">,</span>
     h1_ptr<span class="tok-op">,</span>
@@ -151,7 +151,7 @@ A Triton RMSNorm: per-row sum-of-squares reduction (`tl.sum` over BLOCK_SIZE), r
 
 A source-fused norm: multiple pre-FC normalization passes fused into one kernel (the Gemma RMSNorm variant at L10 suggests a model-specific fusion). The "fused" name is backed by the kernel bodies (norm math inline). The sibling `fused_sigmoid_gate_mul.py` (§ACT-5) is another vLLM Triton fusion.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">_gemma_rms_norm</span><span class="tok-op">(</span>x<span class="tok-op">,</span> w<span class="tok-op">,</span> eps<span class="tok-op">,</span> HIDDEN_SIZE<span class="tok-op">:</span> tl<span class="tok-op">.</span>constexpr<span class="tok-op">)</span><span class="tok-op">:</span>
     x <span class="tok-op">=</span> x<span class="tok-op">.</span>to<span class="tok-op">(</span>tl<span class="tok-op">.</span>float32<span class="tok-op">)</span>
     mean_sq <span class="tok-op">=</span> tl<span class="tok-op">.</span><span class="tok-bi">sum</span><span class="tok-op">(</span>x <span class="tok-op">*</span> x<span class="tok-op">,</span> axis<span class="tok-op">=</span><span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">/</span> HIDDEN_SIZE
@@ -186,7 +186,7 @@ A source-fused norm: multiple pre-FC normalization passes fused into one kernel 
 
 The WebGPU RMSNorm fuses the normalization with a downstream multiply (`rms_norm_mul`): the `update` function overloads apply scale/mul per element. The `row_norm.wgsl` and `group_norm.wgsl` siblings complete the family. kernels.md records `rms_norm_mul.wgsl`, `row_norm.wgsl`, `group_norm.wgsl` under WebGPU norms.
 
-<code><span class="tok-pre">#ifdef</span> OVERLAP
+<pre><code><span class="tok-pre">#ifdef</span> OVERLAP
 
 <span class="tok-pre">@group</span>(<span class="tok-num">0</span>) <span class="tok-pre">@binding</span>(<span class="tok-num">0</span>)
 <span class="tok-kw">var</span><span class="tok-op"><</span>storage, read_write<span class="tok-op">></span> rn_src<span class="tok-op">:</span> <span class="tok-type">array</span><span class="tok-op"><</span><span class="tok-type">f32</span><span class="tok-op">></span>;
@@ -235,7 +235,7 @@ MLX ships separate `rms_norm.metal` and `layer_norm.metal` kernels. Recorded as 
 
 ThunderKittens expresses LayerNorm with its tile abstraction (`rt_fl`, `sv_fl` register/shared tiles, warp-level reduction). The TK kernel family also includes `rotary.cu` (§ROPE-TK), `linear_attention.cu` + `mamba2.cu` (§LIN), and GEMM kernels (§GEMM). Recorded for the CUDA tile-DSL norm row.
 
-<code><span class="tok-pre">#include</span> <span class="tok-str">"kittens.cuh"</span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-str">"kittens.cuh"</span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cooperative_groups.h<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>curand_kernel.h<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cuda<span class="tok-op">/</span>semaphore<span class="tok-op">></span>
@@ -271,7 +271,7 @@ ThunderKittens expresses LayerNorm with its tile abstraction (`rt_fl`, `sv_fl` r
 
 The Ascend backend exposes a vendor-fused `add + RMSNorm + quantize` op (`aclnnAddRmsNormQuantV2`) through a C++ wrapper that marshals tensors to ACLNN and launches. This is vendor-primitive fusion: the fusion happens inside the CANN library, not in source-visible kernel code. The wrapper documents the parameter order and optional tensors (scales2, zeroPoints, beta) — source-present evidence of the fused op's interface.
 
-<code>      (<span class="tok-op">*</span>outputTuple)[kXOutIdx]<span class="tok-op">-></span><span class="tok-fn">ToTensor</span>(),
+<pre><code>      (<span class="tok-op">*</span>outputTuple)[kXOutIdx]<span class="tok-op">-></span><span class="tok-fn">ToTensor</span>(),
       <span class="tok-kw">nullptr</span>);
 
   <span class="tok-kw">return</span> SUCCESS;

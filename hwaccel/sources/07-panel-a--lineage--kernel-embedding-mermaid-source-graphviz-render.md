@@ -1,7 +1,7 @@
 # Panel A — lineage & kernel embedding (Mermaid source, Graphviz render) [#](#panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render)
 Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase lineage (forks): CUTLASS → **sycl-tla**, NCCL → **rccl**, ThunderKittens → **megakernels**, LLVM/MLIR → **triton / sycl-compiler / cuda-tile**.
 
-<code><span class="tok-kw">graph</span> TD
+<pre><code><span class="tok-kw">graph</span> TD
   classDef fork fill:#7f4f24,color:#fff,stroke:#3e2712,stroke-width:2px
   classDef lib fill:#1f3b5c,color:#fff,stroke:#0d1b2a
   classDef serv fill:#2d6a4f,color:#fff,stroke:#143225

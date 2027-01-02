@@ -1,4 +1,4 @@
-"# Table 5.1: Standard tier (text tokens, per 1M) | section: openai-api-prices | generated_at: 2027-01-02 | git: a81e1bd4"
+"# Table 5.1: Standard tier (text tokens, per 1M) | section: openai-api-prices | generated_at: 2027-01-02 | git: 2d19af04"
 Model,Short in,Short out,Short cached in,Short 30m write,Short 12h write,Long in,Long out,Long cached in
 gpt-6.3-astra,8.00,40.00,0.40,10.00,20.00,16.00,60.00,0.80
 gpt-6.2-astra,8.00,40.00,0.40,10.00,20.00,16.00,60.00,0.80

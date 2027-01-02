@@ -11,7 +11,7 @@
 
 This is the host-side fusion *decision* logic, and it is the honest way to document llama.cpp fusion: rather than claiming "fused" from a name, `fusion.cu` inspects the graph (are `ffn_up`/`ffn_gate` both `MUL_MAT` and `glu` a `GLU`?) and decides whether to route the triple through a fused kernel path. `ggml_cuda_mm_weight_scale_fusable` checks that weight scales are contiguous and per-expert (for MoE) before enabling fusion. The actual fused kernel is `mul_mat_q` with `fusion_available` (GEMM-2). This is **fusion in source** decided at graph-analysis time, with an unfused fallback (separate MUL_MAT + GLU kernels) when the conditions are not met.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">bool</span> <span class="tok-fn">ggml_cuda_mm_weight_scale_fusable</span>(<span class="tok-kw">const</span> ggml_tensor <span class="tok-op">*</span> mm) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">bool</span> <span class="tok-fn">ggml_cuda_mm_weight_scale_fusable</span>(<span class="tok-kw">const</span> ggml_tensor <span class="tok-op">*</span> mm) {
     <span class="tok-kw">const</span> ggml_tensor <span class="tok-op">*</span> s <span class="tok-op">=</span> <span class="tok-fn">ggml_get_src_scale</span>(mm, <span class="tok-num">0</span>);
     <span class="tok-kw">return</span> s <span class="tok-op">&&</span> s<span class="tok-op">-></span>type <span class="tok-op">==</span> GGML_TYPE_F32 <span class="tok-op">&&</span> <span class="tok-fn">ggml_is_contiguous</span>(s) <span class="tok-op">&&</span>
         <span class="tok-fn">ggml_nelements</span>(s) <span class="tok-op">==</span> (mm<span class="tok-op">-></span>op <span class="tok-op">==</span> GGML_OP_MUL_MAT_ID <span class="tok-op">?</span> mm<span class="tok-op">-></span>src[<span class="tok-num">0</span>]<span class="tok-op">-></span>ne[<span class="tok-num">2</span>] <span class="tok-op">:</span> <span class="tok-num">1</span>) <span class="tok-op">&&</span>
@@ -60,7 +60,7 @@ Cross-reference: the fused MLA-key-concat + RoPE + cache-insert kernel is excerp
 
 A recurring vLLM fusion pattern across model families (DeepSeek-V4, MiniMax-M3, Muse-Spark): QK-norm + RoPE + KV-cache insertion (+ quantization) fused into one kernel. The fusion is source-present (kernel bodies perform norm+rope+insert), and the *family* of these files (5+ model-specific variants) is itself evidence that fusion is a deliberate, repeated engineering pattern here — not a name. The unfused equivalent chain: QK-norm kernel + `rotary_embedding_kernel` (pos_encoding_kernels.cu) + `reshape_and_cache_kernel` (cache_kernels.cu).
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">fusedQKNormRopeKernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">fusedQKNormRopeKernel</span>(
     <span class="tok-type">void</span><span class="tok-op">*</span> qkv_void,                  <span class="tok-com">// Combined QKV tensor</span>
     <span class="tok-type">int</span> <span class="tok-kw">const</span> num_heads_q,           <span class="tok-com">// Number of query heads</span>
     <span class="tok-type">int</span> <span class="tok-kw">const</span> num_heads_k,           <span class="tok-com">// Number of key heads</span>
@@ -96,7 +96,7 @@ A recurring vLLM fusion pattern across model families (DeepSeek-V4, MiniMax-M3, 
 
 DeepGEMM ships GEMM kernels with fused epilogues: the `with_swiglu` variant applies SwiGLU activation in the GEMM epilogue (the "GEMM + activation" fusion), `with_add_norm` / `with_bias_add_norm` fuse residual-add + norm into the epilogue, and `with_segmented` fuses segmented reduction. The epilogue operators live in `deep_gemm/include/deep_gemm/epilogue/operators.cuh` + `sm100_store_cd*.cuh`. This is **fusion in source** at the GEMM-epilogue level: the activation/norm is part of the kernel's store stage, removing the intermediate GEMM-output write+read. The `experimental/` directory naming (`with_swiglu`, `with_add_norm`) is corroborated by the kernel bodies (epilogue operator init/prefetch, GEMM-1).
 
-<code>CUTLASS_GLOBAL <span class="tok-type">void</span> <span class="tok-kw">__launch_bounds__</span>(kNumThreads, <span class="tok-num">1</span>)
+<pre><code>CUTLASS_GLOBAL <span class="tok-type">void</span> <span class="tok-kw">__launch_bounds__</span>(kNumThreads, <span class="tok-num">1</span>)
 <span class="tok-fn">sm100_bf16_gemm_nt_with_swiglu_n5632_k1024_impl</span>(<span class="tok-type">uint32_t</span> shape_m,
                                                 <span class="tok-kw">const</span> <span class="tok-kw">__grid_constant__</span> cute<span class="tok-op">::</span>TmaDescriptor tensor_map_a,
                                                 <span class="tok-kw">const</span> <span class="tok-kw">__grid_constant__</span> cute<span class="tok-op">::</span>TmaDescriptor tensor_map_b,
@@ -132,7 +132,7 @@ DeepGEMM ships GEMM kernels with fused epilogues: the `with_swiglu` variant appl
 
 vLLM's Triton fusion set: `_gelu_and_mul_sparse_kernel` (activation.py) fuses GELU + multiply *and* an inline mean/variance normalization of the gate (the TODO comment at the load site — "Investigate delaying this load to reduce spills for large reductions" — is source-present evidence of the register-pressure cost of fusion). `fused_pre_fc_norms.py` fuses pre-FC norms; `fused_sigmoid_gate_mul.py` fuses sigmoid-gate-mul; `qkv_padded_fp8_quant.py` fuses QKV FP8 quantization with padding. These are **fusion in source** (Triton), and the activation.py TODO comment is a rare source-present acknowledgment that fusion raises register pressure/spills.
 
-<code><span class="tok-com"># SPDX-License-Identifier: Apache-2.0</span>
+<pre><code><span class="tok-com"># SPDX-License-Identifier: Apache-2.0</span>
 <span class="tok-com"># SPDX-FileCopyrightText: Copyright contributors to the vLLM project</span>
 
 <span class="tok-kw">import</span> torch
@@ -180,7 +180,7 @@ The CUTLASS epilogue-fusion visitor pattern (bias/activation/residual fused into
 
 The Ascend backend exposes vendor-fused ops (`aclnnAddRmsNormQuantV2` = add+RMSNorm+quantize; `aclnnFusedInferAttentionScore` = fused attention) through C++ wrappers. This is **vendor-primitive fusion**: the fusion happens inside the CANN/ACLNN library (binary), not in source-visible kernel code. The wrapper source documents the fused op's interface (parameter order, optional tensors), which is source-present evidence that the fused primitive exists, but the kernel body is `not-checked` (vendor binary). Per README, this is recorded as vendor-primitive fusion, not source fusion.
 
-<code>      (<span class="tok-op">*</span>outputTuple)[kXOutIdx]<span class="tok-op">-></span><span class="tok-fn">ToTensor</span>(),
+<pre><code>      (<span class="tok-op">*</span>outputTuple)[kXOutIdx]<span class="tok-op">-></span><span class="tok-fn">ToTensor</span>(),
       <span class="tok-kw">nullptr</span>);
 
   <span class="tok-kw">return</span> SUCCESS;
@@ -216,7 +216,7 @@ OpsErrorCode AclnnAddRmsNormQuantV2<span class="tok-op">::</span><span class="to
 
 The megakernels repo (Hazy Research, built on ThunderKittens) is the clearest example of **persistent / megakernel** fusion: a single persistent kernel that runs an entire LLM layer (or more) by chaining operations through a software pipeline. `rms_matvec_rope_append.cu` fuses RMSNorm + matvec + RoPE + KV-append into one megakernel stage (`struct rms_qkv_rope_append` with TK `rv_fl`/`sv_fl` tiles); `upgate.cu` fuses the gate/up projection; `matvec_adds.cu` fuses matvec + residual adds; `llama.cu` is the driver that sequences the whole model. This is fusion by *construction* (one persistent kernel, many logical ops), and the TK tile primitives (`kittens::rv_fl<16>`, `matvec_reduce`) make the fusion explicit in source. The megakernel approach trades occupancy/registers for eliminated launch overhead and intermediate traffic — the classic fusion tradeoff, here a deliberate architecture.
 
-<code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> Config, <span class="tok-kw">typename</span> Globals<span class="tok-op">></span> <span class="tok-kw">struct</span> rms_qkv_rope_append {
+<pre><code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> Config, <span class="tok-kw">typename</span> Globals<span class="tok-op">></span> <span class="tok-kw">struct</span> rms_qkv_rope_append {
     <span class="tok-kw">static</span> <span class="tok-kw">constexpr</span> <span class="tok-type">int</span> opcode <span class="tok-op">=</span>
         OPCODE_RMS_QKV_MatVecRopeAppend; <span class="tok-com">// Op index within the layer --</span>
                                          <span class="tok-com">// controls which barrier to listen to.</span>

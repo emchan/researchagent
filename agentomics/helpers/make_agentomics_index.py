@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "academy", "helpers"))
 sys.path.insert(0, ROOT)
 import make_academy_html as acad  # noqa: E402  (reuses renderer + CSS)
 import reader_controls as rc  # noqa: E402
+import pagegen as pg  # noqa: E402
 
 SOURCES = os.path.join(BASE, "sources")
 MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
@@ -103,6 +104,7 @@ the linked primary sources.</p>
                      controls_anchor="<header")
     page = rc.linkify(page)  # bare URLs in text -> anchors
     out = os.path.join(BASE, f"agentomics-{MODELNAME}-{DATE}.html")
+    page = pg.linkify_visible(page)
     open(out, "w", encoding="utf-8").write(page)
     shutil.copyfile(out, os.path.join(BASE, "index.html"))
     print(f"wrote {out}: {len(page)//1024} KB, {len(chapters)} chapters, copied to index.html")

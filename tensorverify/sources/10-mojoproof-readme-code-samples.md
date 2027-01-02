@@ -15,7 +15,7 @@ lake build</code></pre>
 ## lean
 <p class="code-expl" data-expl="1">This MojoProof example imports a verified kernel module (Vsub) and prints its axioms, showing how a consumer checks exactly which assumptions a proved kernel relies on.
 
-<code>import MojoProof.Kernels.Vsub
+<pre><code>import MojoProof.Kernels.Vsub
 
 #print axioms MojoProof.Kernels.vadd.correct
 #print axioms MojoProof.Kernels.vsub.correct</code></pre>

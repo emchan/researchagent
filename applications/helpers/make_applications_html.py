@@ -88,13 +88,6 @@ PAGE_JS = r"""
     var h2=sec.querySelector('h2');
     var a=document.createElement('a');a.href='#'+sec.id;
     a.textContent=h2?h2.textContent:sec.id;
-    /* permalink on each h2 */
-    if(h2){
-      var p=document.createElement('a');p.href='#'+sec.id;p.textContent=' #';
-      p.className='permalink';p.setAttribute('aria-label','Permalink to '+ (h2.textContent||sec.id));
-      p.style.cssText='color:var(--muted);text-decoration:none;font-weight:400;font-size:.8em';
-      h2.appendChild(p);
-    }
     nav.appendChild(a);
   });
   function toggle(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open);}
@@ -186,7 +179,9 @@ CHROME = r"""<div id="search-bar" role="search">
 </div>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
 <div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. Verify important claims against the cited sources.</div>
-<div id="detail-bar" role="status" aria-live="polite"></div>"""
+<div id="detail-bar" role="status" aria-live="polite"></div>
+
+"""
 SRCS = []
 TITLE = "Applications & benchmarks for agentic AI — research report"
 NAV = "Application chapters"

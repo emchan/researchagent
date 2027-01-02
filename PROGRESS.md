@@ -4113,3 +4113,47 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   line-level reading; record tool/index-date/call-coverage behind any
   graph-sourced claim. Gates: check-html0 FAIL, liquid0, leaked0/169,
   build_kb broken_links=[].
+- 2027-01-02 — defect wave3 (user reports: applications "# #", disruptive
+  links, hwaccel mermaid "still broken"):
+  (1) **applications headings rendered "…# #" at runtime** — static HTML was
+  clean; root cause was `helpers/recovered_scripts.js` (a Dec-27 recovery
+  artifact) being appended verbatim to PAGE_JS by pagegen, so the outline +
+  permalink script ran twice and every <h2> collected TWO " #" permalinks.
+  Fix: recovered_scripts.js deleted in all four projects that carried it
+  (aihw/applications/llm/tensorverify); its theme-switcher IIFE turned out to
+  be a stale twin of reader_controls' `ra-behavior` (identical cur/sync/click/
+  storage logic), so nothing was lost; the applications permalink append was
+  also removed (single "#", no other project shows one, and the anchor was a
+  no-op jump). Runtime-verified: headingsWithHash=0, outline=26 entries once,
+  theme toggle auto→dark works. (2) **disruptive "links not clickable"** —
+  the reported table is the Source watchlist in report-template.html whose
+  "Primary pointers" column held bare schemeless domains (github.com/QwenLM,
+  datacenterdynamics, techpowerup, meta-llama, chipstrat…); the same bare
+  domains sat in the tile-popover SOURCES JSON, prose, and other projects.
+  Fix: `pagegen.linkify_visible()` now runs at the end of render() (and in
+  disruptive/evolution/agentomics' custom writers): wraps bare domains, no-TLD
+  vendor names (datacenterdynamics/techpowerup/meta-llama/electronicsweekly/
+  globenewswire/chipstrat — each fetch-verified,403=bot-wall accepted), and
+  `arXiv NNNN.NNNNN` ids in anchors — TEXT NODES ONLY (skips script/style/
+  pre/code/existing anchors/title/button/label/attributes; bails if a nested
+  anchor would result). All auto-anchors carry class="auto". applications
+  sources/22,23,25 got explicit anchors for their bare github/cekura links
+  (all fetch-verified200). (3) **build_kb dedupe regression caught by gate**:
+  linkify gave reference rows a url-based dedupe key where they previously
+  keyed on text[:60], false-colliding rows sharing a domain (Diamond Rapids
+  ref lost to an unrelated datacenterdynamics row) → refs983→978. Fix:
+  build_kb excludes class="auto" anchors from url extraction (both <tr> and
+  <li> paths), exactly restoring pre-linkify keys → refs back to983, claims
+ 659, search407; graph +2 nodes/+2 edges (explicit anchors only). (4) **hwaccel
+  mermaid "still broken"** — the source block contains a blank line after
+  `classDef base`; markdown HTML blocks (type-7, bare <code>) END at blank
+  lines, so any markdown viewer truncates the mermaid there — exactly where
+  both user pastes stopped. The site itself was fine (pagegen promotes to
+  <pre><code>). Fix: wrapped124 blank-line-containing bare <code> blocks in
+  <pre></pre> across28 source files (hwaccel117, tensorverify8, aihw1) —
+  harmless to pagegen (idempotent promotion), correct in every md viewer.
+  Gates: check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
+  (refs983, claims659, graph2210/2267, search407), internal links0 real
+  breaks (3 flagged:1 JS-concat string,2 unquoted-id false positives).
+  Runtime browser checks: applications headings/outline/theme ✓,83 auto-links
+  rendered ✓.

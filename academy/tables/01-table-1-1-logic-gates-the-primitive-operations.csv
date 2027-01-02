@@ -1,4 +1,4 @@
-# Table 1.1: Logic gates: the primitive operations | section: 1-computers-and-cpus-a-recipe-following-machine | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 1.1: Logic gates: the primitive operations | section: 1-computers-and-cpus-a-recipe-following-machine | generated_at: 2027-01-02 | git: 2d19af04
 A,B,AND,OR,NAND,NOR,XOR,XNOR
 0,0,0,0,1,1,0,1
 0,1,0,1,1,0,1,0

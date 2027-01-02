@@ -1,3 +1,3 @@
-# Table 14.1.8.1: | section: ch13 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 14.1.8.1: | section: ch13 | generated_at: 2027-01-02 | git: 2d19af04
 Field,Bits,Meaning,Source (file + symbol/line)
 Fixed 32-bit,opcode + operand fields in the 32-bit word,Alpha uses fixed 32-bit instructions; opcode field width varies by instruction class,include/opcode/alpha.h:28 struct alpha_opcode [verified]; opcodes/alpha-opc.c — [not-checked] line anchors; resolution path: read alpha-opc.c

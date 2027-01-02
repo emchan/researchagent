@@ -103,14 +103,14 @@ reproducible; text description alone is not.
 </ul></div>
 
 - **Sources (orientation):**
-- agentrr (github.com/ip174/agentrr, github.com/prhks/agentrr)
+- agentrr (<a href="https://github.com/ip174/agentrr">github.com/ip174/agentrr</a>, <a href="https://github.com/prhks/agentrr">github.com/prhks/agentrr</a>)
 - Chronicle (ACL 2026 Realm, aclanthology.org/2026.realm.1.71)
 - AgentRewind (arXiv 2608.14380)
 - "Measuring Session State Recovery for Crashed LLM Agents" (arXiv 2612.00477)
 - PromptCrash (arXiv 2612.18011)
 - SynDebug / "Causal Attribution Meets Impact-aware Verification" (EMNLP 2026 Findings)
 - AutoCrashFL (SAP HANA, coinse 2026)
-- netcore-lldb (github.com/cadneowl/netcore-lldb)
+- netcore-lldb (<a href="https://github.com/cadneowl/netcore-lldb">github.com/cadneowl/netcore-lldb</a>)
 - Meziantou "Analyzing a .NET crash dump with an AI agent" (2026-11)
 - bytesavant "From Crash Dump to Root Cause" (2026-07)
 - VS Code docs "Debug a runtime failure with an agent and the debugger"

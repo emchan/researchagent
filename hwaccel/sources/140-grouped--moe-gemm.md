@@ -7,7 +7,7 @@ Canonical rows: [`kernels.md` § Grouped / MoE GEMM](docs/kernels.html). Ragged 
 
 The MoE-indexed GEMM helper maps expert ids to tile ranges so that `MUL_MAT_ID` can compute per-expert GEMMs in one launch. The tile-spec machinery (`ggml_cuda_mm_id_tile_spec`, used by `mul_mat_q` in GEMM-2) is what lets the same kernel serve dense, MoE, and fused gate/up/GLU shapes.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mm_ids_helper</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mm_ids_helper</span>(
         <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> ids,
         <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> ids_src1, <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> ids_dst, ggml_cuda_mm_id_tile_spec <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> tile_spec,
         <span class="tok-kw">const</span> <span class="tok-type">int</span> n_tokens, <span class="tok-kw">const</span> <span class="tok-type">int</span> n_expert_used_var, <span class="tok-kw">const</span> <span class="tok-type">int</span> nchannels_y, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> tile_width,
@@ -43,7 +43,7 @@ The MoE-indexed GEMM helper maps expert ids to tile ranges so that `MUL_MAT_ID` 
 
 MoE routing top-k: selects the top-k experts per token from router logits. The SYCL twin (`topk-moe.cpp`, §MOE-3) and the Vulkan shader (`topk_moe.comp`, present in tree) implement the same selection; the Triton `triton_kernels/topk.py` grouped-topk (§TOPK-4) is the portable analogue.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">topk_moe_cuda</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span>         logits,
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">topk_moe_cuda</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span>         logits,
                               <span class="tok-type">float</span> <span class="tok-op">*</span>               weights,
                               <span class="tok-type">int32_t</span> <span class="tok-op">*</span>             ids,
                               <span class="tok-type">float</span> <span class="tok-op">*</span>               bias,
@@ -79,7 +79,7 @@ MoE routing top-k: selects the top-k experts per token from router logits. The S
 
 SYCL counterpart of MOE-2; same routing semantics, SYCL workgroup mapping.
 
-<code><span class="tok-pre">#include</span> <span class="tok-op"><</span>cfloat<span class="tok-op">></span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-op"><</span>cfloat<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>initializer_list<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>vector<span class="tok-op">></span>
 
@@ -115,7 +115,7 @@ SYCL counterpart of MOE-2; same routing semantics, SYCL workgroup mapping.
 
 vLLM's fused MoE routing: grouped top-k over expert logits with fused sigmoid/softplus scoring variants (`topk_softplus_sqrt*.cu` siblings in the same directory are per-dtype instantiations). The `__launch_bounds__(BlockDim)` warp-level kernel (L929) and the `WarpTopKLaunchConfig` variant (L1102) show two launch configurations for different expert counts.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">grouped_topk_fused_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">grouped_topk_fused_kernel</span>(
     T<span class="tok-op">*</span> scores, <span class="tok-type">float</span><span class="tok-op">*</span> topk_values, IdxT<span class="tok-op">*</span> topk_indices, BiasT <span class="tok-kw">const</span><span class="tok-op">*</span> bias,
     <span class="tok-kw">bool</span> <span class="tok-kw">const</span><span class="tok-op">*</span> is_padding, <span class="tok-type">int64_t</span> <span class="tok-kw">const</span> num_tokens, <span class="tok-type">int64_t</span> <span class="tok-kw">const</span> num_experts,
     <span class="tok-type">int64_t</span> <span class="tok-kw">const</span> n_group, <span class="tok-type">int64_t</span> <span class="tok-kw">const</span> topk_group, <span class="tok-type">int64_t</span> <span class="tok-kw">const</span> topk,
@@ -259,7 +259,7 @@ RDNA3 MoE quantized GEMM: WMMA-based Q4 expert GEMM, arch-gated like GEMM-9. The
 
 DeepGEMM ships a dedicated mega-MoE inference kernel for Blackwell: FP8/FP4 grouped GEMM with the same tcgen05/TMA machinery as GEMM-1, specialized for the MoE inference shape (many small expert GEMMs). The `sm100_bf16_mega_moe_inference.cuh` sibling is the BF16 variant. Recorded so the CUDA mega-MoE row is source-backed.
 
-<code><span class="tok-pre">#pragma</span> once
+<pre><code><span class="tok-pre">#pragma</span> once
 
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cstdint<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cutlass<span class="tok-op">/</span>arch<span class="tok-op">/</span>barrier.h<span class="tok-op">></span>
@@ -295,7 +295,7 @@ DeepGEMM ships a dedicated mega-MoE inference kernel for Blackwell: FP8/FP4 grou
 
 OpenCL MoE GEMM with the same filename-encoded accumulation path as QMM-6 (`_q8_1`, `_dp4a`, `_f32`, `_coopmat` suffixes; the `gemm_moe_*` family has 20+ files covering Q4_0..Q8_0, K-quants, MXFP4). kernels.md records this family under OpenCL.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_moe_q4_k_q8_1_dp4a</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_moe_q4_k_q8_1_dp4a</span>(
         __read_only  image1d_buffer_t src0_q,   <span class="tok-com">// q4_K weights (transposed, packed nibbles)</span>
         __global     <span class="tok-type">half</span> <span class="tok-op">*</span>           src0_d,   <span class="tok-com">// per-superblock scale</span>
         __global     <span class="tok-type">half</span> <span class="tok-op">*</span>           src0_dm,  <span class="tok-com">// per-superblock min</span>
@@ -331,7 +331,7 @@ OpenCL MoE GEMM with the same filename-encoded accumulation path as QMM-6 (`_q8_
 
 The classic vLLM MoE routing kernel: top-k over expert logits with fused softmax (the `moeTopK` kernel). The `topk_softplus_sqrt_*` family in the same directory are the newer scoring variants (MOE-4). Together they show routing evolved in source: sigmoid → softplus+sqrt → grouped fused.
 
-<code><span class="tok-kw">__launch_bounds__</span>(TPB) <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">moeTopK</span>(
+<pre><code><span class="tok-kw">__launch_bounds__</span>(TPB) <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">moeTopK</span>(
     <span class="tok-kw">const</span> <span class="tok-type">float</span><span class="tok-op">*</span> inputs_after_softmax,
     <span class="tok-kw">const</span> <span class="tok-kw">bool</span><span class="tok-op">*</span> finished,
     <span class="tok-type">float</span><span class="tok-op">*</span> output,
@@ -367,7 +367,7 @@ The classic vLLM MoE routing kernel: top-k over expert logits with fused softmax
 
 PyTorch XPU grouped GEMM is a dispatch/check layer: FP8 rowwise vs blocked scale checks and swizzle validation, then delegation to the XPU backend (oneAPI). Recorded as `no-snippet-found` for a handwritten XPU grouped-GEMM kernel in this clone — the dispatch layer is the source-present evidence.
 
-<code><span class="tok-pre">#include</span> <span class="tok-op"><</span>c10<span class="tok-op">/</span>core<span class="tok-op">/</span>Scalar.h<span class="tok-op">></span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-op"><</span>c10<span class="tok-op">/</span>core<span class="tok-op">/</span>Scalar.h<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>c10<span class="tok-op">/</span>core<span class="tok-op">/</span>ScalarType.h<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>c10<span class="tok-op">/</span>util<span class="tok-op">/</span>Exception.h<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>c10<span class="tok-op">/</span>util<span class="tok-op">/</span>SmallVector.h<span class="tok-op">></span>

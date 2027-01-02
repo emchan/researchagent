@@ -10,7 +10,7 @@ pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</
 ### Shell
 <p class="code-expl" data-expl="1">This SentryWard example runs the synchronization check (including the well-synchronization and race-freedom obligations) over a kernel, showing the verifier's check categories in one command.
 
-<code># Run the synchronization check, including race freedom
+<pre><code># Run the synchronization check, including race freedom
 sentryward kernel.ptx --input input.json > output.json
 
 ## Override one analysis assumption for this invocation
@@ -31,7 +31,7 @@ sentryward kernel.ptx \
 <p class="code-expl" data-expl="1">This
  Python example drives SentryWard programmatively: import the verifier, call verify on a kernel, and inspect the result — the library API surface for embedding the checks in a build pipeline.
 
-<code>from sentryward import verify
+<pre><code>from sentryward import verify
 
 result = verify(
     "kernel.ptx",

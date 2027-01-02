@@ -7,7 +7,7 @@ Sliding-window, local, and sparse attention are source-present as: llama.cpp `fa
 
 Converts a dense attention mask (sliding window / local / arbitrary) into a sparse index list that the flash-attention kernel consumes — the "masking + KV-pruning + indexing" mechanism the README asks about. The SYCL twin is `fattn-sparse.cpp` (§SPARSE-2); the Vulkan sparse variant is `flash_attn_sparse_compact.comp` (§SPARSE-3).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">flash_attn_mask_to_sparse_indices</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">flash_attn_mask_to_sparse_indices</span>(
         <span class="tok-kw">const</span> <span class="tok-type">half</span> <span class="tok-op">*</span> mask_ptr, <span class="tok-type">int32_t</span> <span class="tok-op">*</span> indices_ptr, <span class="tok-type">int32_t</span> <span class="tok-op">*</span> counts_ptr, <span class="tok-kw">const</span> <span class="tok-type">int</span> ne30, <span class="tok-kw">const</span> <span class="tok-type">int</span> n_queries,
         <span class="tok-kw">const</span> <span class="tok-type">int</span> n_kv_max, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> s31, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> s33) {
     <span class="tok-fn">ggml_cuda_pdl_sync</span>();
@@ -43,7 +43,7 @@ Converts a dense attention mask (sliding window / local / arbitrary) into a spar
 
 The SYCL sparse path compacts masks and gathers rows/masks for sparse attention (three helper kernels in the excerpt). The L205 comment notes a Level Zero ordering subtlety ("a queue memset is not always ordered before the next kernel") — a source-present synchronization note.
 
-<code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">sparse_fa_compact_mask</span>(sycl<span class="tok-op">::</span>queue <span class="tok-op">*</span> stream,
+<pre><code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">sparse_fa_compact_mask</span>(sycl<span class="tok-op">::</span>queue <span class="tok-op">*</span> stream,
                                    <span class="tok-kw">const</span> sycl<span class="tok-op">::</span><span class="tok-type">half</span> <span class="tok-op">*</span> __restrict__ mask,
                                    <span class="tok-type">int32_t</span> <span class="tok-op">*</span> __restrict__ indices,
                                    <span class="tok-type">int32_t</span> <span class="tok-op">*</span> __restrict__ count,
@@ -79,7 +79,7 @@ The SYCL sparse path compacts masks and gathers rows/masks for sparse attention 
 
 The Vulkan sparse-attention compact shader: compacts sparse indices/masks before the attention phases (§DEC-4). Part of the Vulkan flash-attention family (`flash_attn.comp`, `flash_attn_cm1/cm2.comp`, `flash_attn_prefill.comp`, `flash_attn_decode_phase_1/2.comp`, `flash_attn_mask_opt.comp`).
 
-<code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
     <span class="tok-kw">const</span> uint i1 <span class="tok-op">=</span> gl_WorkGroupID.x;
     <span class="tok-kw">const</span> uint i2 <span class="tok-op">=</span> gl_WorkGroupID.y;
     <span class="tok-kw">const</span> uint i3 <span class="tok-op">=</span> gl_WorkGroupID.z;
@@ -115,7 +115,7 @@ The Vulkan sparse-attention compact shader: compacts sparse indices/masks before
 
 The `lightning-indexer` family (README long-tail list) is a sparse-attention indexer: three kernel variants (MMA, vec, tile) select which KV blocks/tokens to attend to. The Vulkan twin (`lightning_indexer.comp`) and the SGLang `minimax_sparse_ops`/`deep_select.py` are siblings. This is source-present sparse-selection compute, not a name-based inference.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">lightning_indexer_kernel_mma</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">lightning_indexer_kernel_mma</span>(
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> Q, <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> K, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> W, <span class="tok-kw">const</span> <span class="tok-type">half</span> <span class="tok-op">*</span> M, <span class="tok-type">float</span> <span class="tok-op">*</span> dst,
         <span class="tok-type">int64_t</span> n_stream, <span class="tok-type">int64_t</span> n_batch, <span class="tok-type">int64_t</span> n_kv,
         <span class="tok-type">size_t</span> nb1, <span class="tok-type">size_t</span> nb2, <span class="tok-type">size_t</span> nb3,

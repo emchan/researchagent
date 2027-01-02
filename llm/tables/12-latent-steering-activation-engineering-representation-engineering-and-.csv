@@ -1,4 +1,4 @@
-"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-02 | git: a81e1bd4"
+"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-02 | git: 2d19af04"
 Repo,Focus,Notes
 andyzoujm/representation-engineering,Official RepE (MIT),"repe / repe_eval packages, LoRRA fine-tuning, RepReading/RepControl pipelines"
 IBM-Labs/activation-steering,ICLR 2025 companion library,pca_pairwise extraction; Colab demos; pairs with arXiv:2409.05907

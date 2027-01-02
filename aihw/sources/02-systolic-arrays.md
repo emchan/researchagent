@@ -17,7 +17,7 @@
       A systolic array is a 2D grid of processing elements (PEs) where data pulses propagate rhythmically ("systolic" = cardiac) through the array. Each PE performs a multiply-accumulate operation and passes results to neighbors. The key advantage is **data reuse**: weights or activations flow through the array, minimizing external memory bandwidth.
 
       
-      <code>// Pseudocode: 2D systolic array for C = A x B
+      <pre><code>// Pseudocode: 2D systolic array for C = A x B
 // A: M x K matrix, B: K x N matrix, C: M x N matrix
 // PE[i][j] computes C[i][j] += A[i][k] * B[k][j]
 

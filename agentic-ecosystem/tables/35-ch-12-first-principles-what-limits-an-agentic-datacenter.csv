@@ -1,4 +1,4 @@
-# Ch 12 — First principles: what limits an agentic datacenter | section: ch-10-first-principles-what-limits-an-agentic-datacenter | generated_at: 2027-01-02 | git: a81e1bd4
+# Ch 12 — First principles: what limits an agentic datacenter | section: ch-10-first-principles-what-limits-an-agentic-datacenter | generated_at: 2027-01-02 | git: 2d19af04
 Rack generation,Approx IT power,Cooling,Status (as of 2026-12-08)
 Hopper HGX H100-era (8 GPU),~30–40 kW reported,Air or air-assisted; some liquid retrofits,Installed base; still the reference for air-cooled rooms
 GB200 NVL72,~120–130 kW reported,Mostly liquid (direct-to-chip),Shipping 2024–2026

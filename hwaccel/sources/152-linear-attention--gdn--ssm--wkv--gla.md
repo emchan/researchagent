@@ -43,7 +43,7 @@ The GDN (gated delta net) recurrent update: `gated_delta_net_cuda` is the scalar
 
 WKV (RWKV) linear attention: `rwkv_wkv_f32` (WKV6) and `rwkv_wkv7_f32` (WKV7) implement the recurrent WKV scan over (B, T, C, H). GLA (gated linear attention) is `gated_linear_attn_f32` (the full 93-line file is shown). The README long-tail names `wkv`, `gla` map here. The SYCL twins (`wkv.cpp`, `gla.cpp`), Metal (`wkv.metal`), Vulkan (`wkv6/wkv7.comp`, `gla.comp`), OpenCL (`gated_delta_net.cl` covers GDN; WKV/GLA via respective files) complete the set.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">rwkv_wkv7_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">int</span> B, <span class="tok-kw">const</span> <span class="tok-type">int</span> T, <span class="tok-kw">const</span> <span class="tok-type">int</span> C, <span class="tok-kw">const</span> <span class="tok-type">int</span> H, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> r, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> w, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> k, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> v, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> a, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> b, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> s, <span class="tok-type">float</span> <span class="tok-op">*</span> dst) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">rwkv_wkv7_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">int</span> B, <span class="tok-kw">const</span> <span class="tok-type">int</span> T, <span class="tok-kw">const</span> <span class="tok-type">int</span> C, <span class="tok-kw">const</span> <span class="tok-type">int</span> H, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> r, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> w, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> k, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> v, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> a, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> b, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> s, <span class="tok-type">float</span> <span class="tok-op">*</span> dst) {
     <span class="tok-kw">const</span> <span class="tok-type">int</span> tid <span class="tok-op">=</span> <span class="tok-kw">threadIdx</span>.x;
     <span class="tok-kw">const</span> <span class="tok-type">int</span> bid <span class="tok-op">=</span> <span class="tok-kw">blockIdx</span>.x;
 
@@ -115,7 +115,7 @@ The Mamba/SSM family: `ssm-scan.cu` holds the SSD (state-space duality) scan ker
 
 The SYCL backend carries the full linear-attention family (GDN, WKV, GLA, SSM scan/conv) mirroring the CUDA set. Recorded for cross-backend equivalence; bodies not individually excerpted to control size.
 
-<code><span class="tok-pre">#include</span> <span class="tok-op"><</span>sycl<span class="tok-op">/</span>sycl.hpp<span class="tok-op">></span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-op"><</span>sycl<span class="tok-op">/</span>sycl.hpp<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-str">"dpct/helper.hpp"</span>
 <span class="tok-pre">#include</span> <span class="tok-str">"common.hpp"</span>
 <span class="tok-pre">#include</span> <span class="tok-str">"ggml.h"</span>
@@ -151,7 +151,7 @@ The SYCL backend carries the full linear-attention family (GDN, WKV, GLA, SSM sc
 
 Four more backends carry GDN/WKV/SSM/GLA. The WebGPU `gated_delta_net.wgsl` (`main` at L102) and `ssm_scan.wgsl` (state-slot indexing) are excerpted below; the rest are inventory-equivalent. kernels.md records all of these under the linear-attention row.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">main</span>(
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">main</span>(
     <span class="tok-pre">@builtin</span>(workgroup_id) workgroup_id<span class="tok-op">:</span> <span class="tok-type">vec3</span><span class="tok-op"><</span><span class="tok-type">u32</span><span class="tok-op">></span>,
     <span class="tok-pre">@builtin</span>(local_invocation_id) local_id<span class="tok-op">:</span> <span class="tok-type">vec3</span><span class="tok-op"><</span><span class="tok-type">u32</span><span class="tok-op">></span>
 ) {
@@ -187,7 +187,7 @@ Four more backends carry GDN/WKV/SSM/GLA. The WebGPU `gated_delta_net.wgsl` (`ma
 
 MLX ships a gated-delta-update Metal kernel (with `_nax` and `_vjp` variants for new-architecture and vector-Jacobian paths). Recorded for the Metal GDN row; the `_vjp` variants indicate autograd support.
 
-<code><span class="tok-pre">#include</span> <span class="tok-str">"mlx/backend/metal/kernels/gated_delta_update.h"</span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-str">"mlx/backend/metal/kernels/gated_delta_update.h"</span>
 <span class="tok-pre">#include</span> <span class="tok-str">"mlx/backend/metal/kernels/utils.h"</span>
 
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> metal;
@@ -223,7 +223,7 @@ MLX ships a gated-delta-update Metal kernel (with `_nax` and `_vjp` variants for
 
 ThunderKittens expresses linear attention and Mamba2 with its tile abstraction (`__global__ __launch_bounds__(NUM_THREADS,1)` at linear_attention.cu L133; `mamba2_fwd_template` struct at mamba2.cu L50). The TK `rotary.cu` (ROPE-TK below) and GEMM kernels complete the TK family. Recorded for the CUDA tile-DSL linear-attention row.
 
-<code><span class="tok-kw">template</span><span class="tok-op"><</span>ducks<span class="tok-op">::</span>rt<span class="tok-op">::</span>row_layout RT<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span><span class="tok-op"><</span>ducks<span class="tok-op">::</span>rt<span class="tok-op">::</span>row_layout RT<span class="tok-op">></span>
 <span class="tok-kw">__device__</span> <span class="tok-kw">static</span> <span class="tok-kw">inline</span> <span class="tok-type">void</span> <span class="tok-fn">wg_mask</span>(RT <span class="tok-op">&</span>dst, <span class="tok-kw">const</span> RT <span class="tok-op">&</span>src, <span class="tok-type">float</span> slope) {
     <span class="tok-kw">const</span> <span class="tok-kw">typename</span> RT<span class="tok-op">::</span>dtype packed_val <span class="tok-op">=</span> base_types<span class="tok-op">::</span>packing<span class="tok-op"><</span><span class="tok-kw">typename</span> RT<span class="tok-op">::</span>dtype<span class="tok-op">>::</span><span class="tok-fn">pack</span>(<span class="tok-num">0.0f</span>);
 
@@ -331,7 +331,7 @@ A fused GDN input-projection kernel: splits/reshapes/concats the QKVZBA projecti
 
 A ROCm-specific fused chunked KDA (Kimi Delta Attention) kernel: the in-source comment at L582–L586 explains the workgroup/residency tradeoff ("one workgroup is resident per CU and no LDS/VGPR headroom can add a second. KS raises waves/SIMD by widening the workgroup instead") — source-present evidence of occupancy/register tuning. The `fused_kda_decode_kernel_rocm.cu` sibling is the decode path. Recorded for the ROCm linear-attention row.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-kw">__launch_bounds__</span>(<span class="tok-num">64</span> <span class="tok-op">*</span> WAVES <span class="tok-op">*</span> KS,
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-kw">__launch_bounds__</span>(<span class="tok-num">64</span> <span class="tok-op">*</span> WAVES <span class="tok-op">*</span> KS,
                              KS) <span class="tok-type">void</span> <span class="tok-fn">kda_chunk_fused</span>(Params p) {
 <span class="tok-pre">#ifdef</span> ROCM_USE_FUSED_PREFILL_KDA
   <span class="tok-kw">constexpr</span> <span class="tok-type">int</span> kNV <span class="tok-op">=</span> BVW <span class="tok-op">/</span> <span class="tok-num">16</span>;
@@ -367,7 +367,7 @@ A ROCm-specific fused chunked KDA (Kimi Delta Attention) kernel: the in-source c
 
 The README long-tail name `dsv4-hc` (DeepSeek-V4 hyper-connections) maps to three kernels (comb/pre/post). The Vulkan `dsv4_hc_pre/post/comb.comp` and OpenCL `dsv4_hc.cl` are twins. Recorded because the README lists this name explicitly.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">dsv4_hc_comb_f32</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">dsv4_hc_comb_f32</span>(
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> mixes,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> scale,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> base,

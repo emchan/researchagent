@@ -7,7 +7,7 @@ Canonical row: [`kernels.md` § GeGLU / SiLU / GLU](docs/kernels.html). Gated ac
 
 The gated activation kernels compute `dst = silu(gate) * up` (and OAI/clamp variants) elementwise over the gated dimension. `unary_gated_op_kernel` takes two inputs (x, g) and produces the product; `swiglu_oai_kernel` adds alpha/limit clamping (OAI = OpenAI-style clamped SwiGLU); `swiglu_clamp_kernel` is the clamped variant. The host dispatch (`ggml_cuda_op_reglu` L393, `ggml_cuda_op_silu` L229) selects per op. This is the source-present evidence for GLU/SwiGLU/RegLU as elementwise kernels (the fused gate/up/GLU *triple* is §FUSE-1).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">unary_gated_op_kernel</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> x, <span class="tok-kw">const</span> T <span class="tok-op">*</span> g, T <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> k, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> n, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> o0, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> o1) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">unary_gated_op_kernel</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> x, <span class="tok-kw">const</span> T <span class="tok-op">*</span> g, T <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> k, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> n, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> o0, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> o1) {
     <span class="tok-fn">ggml_cuda_pdl_lc</span>();
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> i <span class="tok-op">=</span> <span class="tok-type">int64_t</span>(<span class="tok-kw">blockDim</span>.x)<span class="tok-op">*</span><span class="tok-kw">blockIdx</span>.x <span class="tok-op">+</span> <span class="tok-kw">threadIdx</span>.x;
 
@@ -43,7 +43,7 @@ The gated activation kernels compute `dst = silu(gate) * up` (and OAI/clamp vari
 
 vLLM's fused activation-and-multiply kernel: computes `act(x_gate) * x_up` in one pass (the "activation + GEMM epilogue" family at the elementwise level). The Triton sibling `vllm/kernels/triton/activation.py` (`_gelu_and_mul_sparse_kernel`) shows a sparse GELU variant with mean/variance normalization inline. Recorded for the CUDA + Triton activation rows.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">act_and_mul_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">act_and_mul_kernel</span>(
     scalar_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> out,          <span class="tok-com">// [..., d]</span>
     <span class="tok-kw">const</span> scalar_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> input,  <span class="tok-com">// [..., 2, d]</span>
     <span class="tok-kw">const</span> <span class="tok-type">int</span> d, <span class="tok-kw">const</span> <span class="tok-type">float</span> limit, <span class="tok-kw">const</span> <span class="tok-type">float</span> alpha, <span class="tok-kw">const</span> <span class="tok-type">float</span> beta) {
@@ -79,7 +79,7 @@ vLLM's fused activation-and-multiply kernel: computes `act(x_gate) * x_up` in on
 
 The `triton_kernels` SwiGLU with alpha/limit clamping (`clip(x, limit, clip_lower)` at L7). The host wrapper (`swiglu.py` L28/L85) supports routing data (MoE) — the activation can be fused with routing. Recorded for the Triton activation row.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">thread_local_absmax</span><span class="tok-op">(</span>x<span class="tok-op">,</span> BLOCK_SIZE<span class="tok-op">:</span> tl<span class="tok-op">.</span>constexpr<span class="tok-op">,</span> NUM_THREADS<span class="tok-op">:</span> tl<span class="tok-op">.</span>constexpr<span class="tok-op">)</span><span class="tok-op">:</span>
     <span class="tok-kw">return</span> tl<span class="tok-op">.</span><span class="tok-bi">max</span><span class="tok-op">(</span>tl<span class="tok-op">.</span>reshape<span class="tok-op">(</span>tl<span class="tok-op">.</span><span class="tok-bi">abs</span><span class="tok-op">(</span>x<span class="tok-op">)</span><span class="tok-op">,</span> <span class="tok-op">[</span>NUM_THREADS<span class="tok-op">,</span> BLOCK_SIZE <span class="tok-op">//</span> NUM_THREADS<span class="tok-op">]</span><span class="tok-op">)</span><span class="tok-op">,</span> axis<span class="tok-op">=</span><span class="tok-num">1</span><span class="tok-op">)</span>
 
@@ -112,7 +112,7 @@ The `triton_kernels` SwiGLU with alpha/limit clamping (`clip(x, limit, clip_lowe
 
 A fused sigmoid-gate-multiply kernel (the README long-tail name `fused_sigmoid_gate_mul` is a real source symbol here). Computes `sigmoid(gate) * x` fused. Recorded because the README explicitly lists this name; the fusion is source-present (one kernel).
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">_fused_sigmoid_gate_mul_kernel</span><span class="tok-op">(</span>
     x_ptr<span class="tok-op">,</span>
     gate_ptr<span class="tok-op">,</span>

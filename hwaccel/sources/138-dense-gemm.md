@@ -7,7 +7,7 @@ Canonical family table: [`kernels.md` § Dense GEMM](docs/kernels.html). The GEM
 
 This is the entry point of DeepGEMM's Blackwell (sm100) GEMM kernel, written against CUTLASS/CuTe primitives. The excerpt is the kernel signature plus the compile-time configuration block that fixes the tcgen05 (fifth-generation tensor core) MMA geometry: UMMA_M/UMMA_N/UMMA_K, shared-memory pack factors, scale-factor (SF) granularity, TMEM column layout, and epilogue staging. The signature takes TMA descriptors (`cute::TmaDescriptor tensor_map_a/b/sfa/sfb/cd`) as `__grid_constant__` parameters — global→shared memory is moved by the TMA engine, and the MMA accumulates in tensor memory (TMEM). The `1d1d` in the filename refers to the 1-D scale-factor layout for block-scaled operands. The mainloop body (scheduler index computation, TMA load pipeline, MMA issue) lives later in the same file (L231+; `not-checked` here).
 
-<code>CUTLASS_GLOBAL <span class="tok-type">void</span> <span class="tok-kw">__launch_bounds__</span>(kNumNonEpilogueThreads <span class="tok-op">+</span> kNumEpilogueThreads, <span class="tok-num">1</span>)
+<pre><code>CUTLASS_GLOBAL <span class="tok-type">void</span> <span class="tok-kw">__launch_bounds__</span>(kNumNonEpilogueThreads <span class="tok-op">+</span> kNumEpilogueThreads, <span class="tok-num">1</span>)
 <span class="tok-fn">sm100_fp8_fp4_gemm_1d1d_impl</span>(<span class="tok-type">int</span><span class="tok-op">*</span> grouped_layout,
                              <span class="tok-type">uint32_t</span> shape_m, <span class="tok-type">uint32_t</span> shape_n, <span class="tok-type">uint32_t</span> shape_k,
                              <span class="tok-kw">const</span> <span class="tok-kw">__grid_constant__</span> EpilogueOperatorArgs epilogue_args,
@@ -43,7 +43,7 @@ This is the entry point of DeepGEMM's Blackwell (sm100) GEMM kernel, written aga
 
 llama.cpp's workhorse quantized GEMM: one kernel computes `dst = op(A_quant @ B)` for many quantization types (Q4_0…Q8_0, K-quants, IQ-quants, NVFP4, F8_E4M3) selected by host-side template instantiation (`mmq.cuh` + `mmq-config-*.cuh` per architecture). The excerpt shows the kernel signature and the fusion-availability guard: when the graph dispatcher (`fusion.cu`) decides that a gate/up/GLU triple can be fused, the kernel takes `x_gate`, `glu_op`, `glu_limit`, and per-tile expert specs (`tile_spec`, `ids_dst`) so that MoE indexed GEMM (`MUL_MAT_ID`) and gated activation happen inside one launch. `TURING_MMA_AVAILABLE` selects the tensor-core (mma.sync) path on Turing+; otherwise CUDA-core DP4A/vector paths in `mmq-vec-dot.cuh` are used.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_q</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_q</span>(
         <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> x, <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> x_gate, <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> y, <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> ids_dst,
         <span class="tok-kw">const</span> ggml_cuda_mm_id_tile_spec <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> tile_spec, <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> dst, <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> tmp_fixup,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> y_scale, <span class="tok-kw">const</span> ggml_glu_op glu_op, <span class="tok-kw">const</span> <span class="tok-type">float</span> glu_limit,
@@ -79,7 +79,7 @@ llama.cpp's workhorse quantized GEMM: one kernel computes `dst = op(A_quant @ B)
 
 Stream-K GEMM splits the K dimension across CTAs to balance work when M·N does not fill the GPU; partial K-slices are written to a `tmp_fixup` buffer and a second kernel reduces them. This is the source-present fixup/reduction stage. The Vulkan backend has a parallel shader (`mul_mat_stream_k_fixup.comp`, excerpted in the Vulkan long-tail section), and Triton's persistent-matmul tutorial (GEMM-6) shows the same idea portably.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_q_stream_k_fixup</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_q_stream_k_fixup</span>(
         <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> ids_dst, <span class="tok-kw">const</span> ggml_cuda_mm_id_tile_spec <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> tile_spec, <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> dst,
         <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> tmp_last_tile, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> blocks_per_ne00, <span class="tok-kw">const</span> <span class="tok-type">int</span> nrows_x, <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols_dst,
         <span class="tok-kw">const</span> <span class="tok-type">int</span> stride_col_dst, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> nchannels_y, <span class="tok-kw">const</span> <span class="tok-type">int</span> stride_channel_dst, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> nsamples_y,
@@ -128,7 +128,7 @@ CUTLASS examples are host-side drivers: they select a kernel type (e.g. `cutlass
 
 OpenAI's `triton_kernels` package ships a production matmul used by OpenAI models. The kernel takes LHS/RHS in possibly-MX-scaled formats (the `stride_*_mx_*` arguments and `tl.assume` hints at the excerpt tail show per-row/per-block scale strides for microscaling formats), accumulates in FP32 via `tl.dot`, and supports fused activation + bias + optional split-K through the host-side `matmul()` (`matmul.py` L248). This is the canonical "Triton backend" GEMM snippet: one source, many GPUs (NVIDIA/AMD/Intel via each vendor's Triton backend).
 
-<code><span class="tok-pre">@triton.jit</span>
+<pre><code><span class="tok-pre">@triton.jit</span>
 <span class="tok-kw">def</span> <span class="tok-fn">_compute_packed_n_w</span><span class="tok-op">(</span>N<span class="tok-op">,</span> W_N_DIVISOR<span class="tok-op">:</span> tl<span class="tok-op">.</span>constexpr<span class="tok-op">,</span> SWIZZLE_MX_VALUE<span class="tok-op">:</span> tl<span class="tok-op">.</span>constexpr<span class="tok-op">):</span>
     packed_n_w <span class="tok-op">=</span> tl<span class="tok-op">.</span>cdiv<span class="tok-op">(</span>N<span class="tok-op">,</span> W_N_DIVISOR<span class="tok-op">)</span>
     <span class="tok-kw">if</span> SWIZZLE_MX_VALUE <span class="tok-op">==</span> <span class="tok-str">"HOPPER_VALUE"</span><span class="tok-op">:</span>
@@ -164,7 +164,7 @@ _matmul_repr <span class="tok-op">=</span> make_matmul_repr<span class="tok-op">
 
 The persistent-matmul tutorial demonstrates a single kernel launch that loops over output tiles (persistent CTAs) instead of one CTA per tile, with optional TMA descriptor loads and `tl.dot`. It is the portable counterpart of llama.cpp's stream-K fixup (GEMM-3) and DeepGEMM's persistent schedule (GEMM-1): same idea (fixed grid, tile loop, optional split-K reduction), expressed in Triton.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit<span class="tok-op">(</span>launch_metadata<span class="tok-op">=</span>_matmul_launch_metadata<span class="tok-op">)</span>
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit<span class="tok-op">(</span>launch_metadata<span class="tok-op">=</span>_matmul_launch_metadata<span class="tok-op">)</span>
 <span class="tok-kw">def</span> <span class="tok-fn">matmul_kernel</span><span class="tok-op">(</span>a_ptr<span class="tok-op">,</span> b_ptr<span class="tok-op">,</span> c_ptr<span class="tok-op">,</span>  <span class="tok-com">#</span>
                   M<span class="tok-op">,</span> N<span class="tok-op">,</span> K<span class="tok-op">,</span>  <span class="tok-com">#</span>
                   stride_am<span class="tok-op">,</span> stride_ak<span class="tok-op">,</span>  <span class="tok-com">#</span>
@@ -200,7 +200,7 @@ The persistent-matmul tutorial demonstrates a single kernel launch that loops ov
 
 sycl-tla is the Intel fork of CUTLASS that targets Intel GPUs through SYCL (findings.md #1, #13 document its BMG GEMM performance regression fix and the repo rebasing). The example drives a `GemmUniversalAdapter` the same way CUTLASS examples drive NVIDIA ones — proof that the CUTLASS programming model (collective mainloop + epilogue + tile scheduler) was ported to SYCL. The Xe epilogue fusion visitor (`include/cutlass/epilogue/fusion/xe_visitor.hpp`) is excerpted under FUSE-6; findings.md #6 records a register-spill fix in exactly that visitor, i.e. fusion hurting occupancy is a documented, source-tracked event here.
 
-<code>    Call with `<span class="tok-op">--</span>help` <span class="tok-kw">for</span> information about available options
+<pre><code>    Call with `<span class="tok-op">--</span>help` <span class="tok-kw">for</span> information about available options
 <span class="tok-op">*/</span>
 
 <span class="tok-pre">#include</span> <span class="tok-str">"cutlass/epilogue/collective/default_epilogue.hpp"</span>
@@ -236,7 +236,7 @@ sycl-tla is the Intel fork of CUTLASS that targets Intel GPUs through SYCL (find
 
 The SYCL backend reuses the CUDA quantized-GEMM structure through dpct-annotated source (`__dpct_inline__`, `dpct::vectorized_binary<sycl::char4>` with `sub_sat()` — saturating signed byte arithmetic that maps to Intel DPAS / AMD V_DOT instructions). The vec-dot helpers compute the inner product between a quantized block and an FP32/quantized vector, the same mathematical core as the CUDA `mmq` path; the kernel launch and workgroup mapping live in `mmq.cpp`/`mmvq.cpp` host code (not excerpted).
 
-<code><span class="tok-kw">static</span> __dpct_inline__ <span class="tok-type">float</span> <span class="tok-fn">vec_dot_q4_0_q8_1_mul_mat</span>(
+<pre><code><span class="tok-kw">static</span> __dpct_inline__ <span class="tok-type">float</span> <span class="tok-fn">vec_dot_q4_0_q8_1_mul_mat</span>(
     <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span>__restrict__ x_ql, <span class="tok-kw">const</span> sycl<span class="tok-op">::</span>half2 <span class="tok-op">*</span>__restrict__ x_dm,
     <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span>__restrict__ x_qh, <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span>__restrict__ x_sc,
     <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span>__restrict__ y_qs, <span class="tok-kw">const</span> sycl<span class="tok-op">::</span>half2 <span class="tok-op">*</span>__restrict__ y_ds,
@@ -272,7 +272,7 @@ The SYCL backend reuses the CUDA quantized-GEMM structure through dpct-annotated
 
 RDNA3 has no cuBLAS-equivalent for these quantized shapes, so vLLM ships hand-written WMMA kernels for Q4 GEMM on RDNA3 GPUs. The kernel name encodes the tile: 16×16 per warp, 1 warp per tile. This is the ROCm counterpart of the CUDA quantized-GEMM family; the MoE variant (`moe_q_gemm_rdna3.cu`, MoE section) and the WMMA decode-attention (`octave_decode_wmma_rdna3.cu`, attention section) follow the same pattern.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">gemm_q4_wmma_kernel_16x16_1w</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">gemm_q4_wmma_kernel_16x16_1w</span>(
     <span class="tok-kw">const</span> T<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> a, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span><span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> b_q,
     <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span><span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> b_qzeros, <span class="tok-kw">const</span> T<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> b_scales,
     T<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> c, <span class="tok-kw">const</span> <span class="tok-type">int</span> size_m, <span class="tok-kw">const</span> <span class="tok-type">int</span> size_n, <span class="tok-kw">const</span> <span class="tok-type">int</span> size_k,
@@ -308,7 +308,7 @@ RDNA3 has no cuBLAS-equivalent for these quantized shapes, so vLLM ships hand-wr
 
 PyTorch on ROCm can route BF16 GEMM to AMD's Composable Kernel library instead of rocBLAS. The dispatch function checks tileability (`m % 256`, `n % 128`, `k % 64`) and pads when needed, then selects a CK kernel configuration. This is vendor-primitive delegation with a source-present dispatch layer: the CK kernels themselves live in the CK submodule (not vendored in this clone; `not-checked`).
 
-<code><span class="tok-pre">#undef</span> __HIP_NO_HALF_CONVERSIONS__
+<pre><code><span class="tok-pre">#undef</span> __HIP_NO_HALF_CONVERSIONS__
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>ATen<span class="tok-op">/</span>native<span class="tok-op">/</span>hip<span class="tok-op">/</span>ck_gemm.h<span class="tok-op">></span>
 
 <span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(USE_ROCM_CK_GEMM)
@@ -344,7 +344,7 @@ PyTorch on ROCm can route BF16 GEMM to AMD's Composable Kernel library instead o
 
 Apple Silicon GEMM for quantized weights: threadgroups compute tiles of the output, dequantizing Q4/Q5/Q6/Q8 blocks on the fly. The sibling `mul_mm_tensor.metal` (excerpted in the quantized-matvec section) uses the Apple GPU matrix core (MPS/tensor ops) path. Metal has no public tensor-core intrinsic equivalent to mma.sync in this source; the "tensor" variant keys off `simdgroup_matrix`-style ops where available.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_mul_mm</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_mul_mm</span>(
         constant ggml_metal_kargs_mul_mm <span class="tok-op">&</span> args,
         device <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> src0,
         device <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> src1,
@@ -380,7 +380,7 @@ Apple Silicon GEMM for quantized weights: threadgroups compute tiles of the outp
 
 The WebGPU backend keeps accumulators in registers (`array<array<f32, TILE_N>, TILE_M>`) per workgroup item and stores them at the end — a register-tiled GEMM portable across WebGPU implementations. The `.tmpl` template system (`mul_mat_decls.tmpl`) generates type-specialized variants; `mul_mat_subgroup_matrix.wgsl` is the subgroup-matrix (vendor-primitive) variant. kernels.md records both.
 
-<code><span class="tok-kw">enable</span> <span class="tok-type">f16</span>;
+<pre><code><span class="tok-kw">enable</span> <span class="tok-type">f16</span>;
 
 <span class="tok-pre">#define</span> DECLARE_BYTE_LOADERS_SRC0
 
@@ -416,7 +416,7 @@ The WebGPU backend keeps accumulators in registers (`array<array<f32, TILE_N>, T
 
 The Vulkan backend expresses quantized matvec/matmul in GLSL compute shaders with `#include`-composed helper libraries (`mul_mat_vec_base.glsl`, `dequant_funcs.glsl`, `mul_mat_vec_iface.glsl`). `calc_superblock` shows the Q4_K superblock scale unpacking (packed 6-bit scales → FP) done per workgroup; `mul_mat_stream_k_fixup.comp` is the Vulkan twin of the CUDA stream-K fixup (GEMM-3). kernels.md records `mul_mat_stream_k_fixup.comp` under the Vulkan column.
 
-<code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
     <span class="tok-kw">const</span> uint first_row <span class="tok-op">=</span> NUM_ROWS <span class="tok-op">*</span> (gl_WorkGroupID.x <span class="tok-op">+</span> gl_NumWorkGroups.x <span class="tok-op">*</span> gl_WorkGroupID.z);
 
     <span class="tok-com">// do NUM_ROWS at a time, unless there aren't enough remaining rows</span>
@@ -440,7 +440,7 @@ The Vulkan backend expresses quantized matvec/matmul in GLSL compute shaders wit
 
 OpenCL GEMM for Q4_K/Q6_K weights with an optional DP4A path (`_dp4a` suffix files; the non-DP4A variants use scalar/vector FMA). The "coopk" (cooperative kernel) family names the workgroup-cooperative tiling. kernels.md records `gemm_noshuffle_q4_k_f32.cl` and the coopk family under OpenCL.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_coopk_q4_k_q8_1_dp4a</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_coopk_q4_k_q8_1_dp4a</span>(
 <span class="tok-pre">#ifdef</span> COOPK_Q_BIN
     global <span class="tok-kw">const</span> uint   <span class="tok-op">*</span> src0_q,     <span class="tok-com">// eight consecutive K nibbles per uint, [k/8][m]</span>
 <span class="tok-pre">#else</span>
@@ -476,7 +476,7 @@ OpenCL GEMM for Q4_K/Q6_K weights with an optional DP4A path (`_dp4a` suffix fil
 
 Intel AMX (Advanced Matrix Extensions) gives CPUs tile registers (2 MB TMEM per socket in server parts) driven by `ldtilecfg`/`tdpbssd`-style intrinsics. The comment at L194 documents the tiling contract: "Each `amx` kernel handles 4 blocks at a time: 2MB * 2NB, when m < 2 * BLOCK_M, unpack A". This is the CPU tensor-core analogue in the clone set; PyTorch CPU delegates to oneDNN/MKL (vendor, `not-checked` in this pass).
 
-<code><span class="tok-com">// define amx tile config data structure</span>
+<pre><code><span class="tok-com">// define amx tile config data structure</span>
 <span class="tok-kw">struct</span> tile_config_t{
     <span class="tok-type">uint8_t</span> palette_id <span class="tok-op">=</span> <span class="tok-num">0</span>;
     <span class="tok-type">uint8_t</span> start_row <span class="tok-op">=</span> <span class="tok-num">0</span>;
@@ -512,7 +512,7 @@ Intel AMX (Advanced Matrix Extensions) gives CPUs tile registers (2 MB TMEM per 
 
 The TPU matmul op is a thin Pallas kernel around the MXU (matrix multiply unit) primitive: `pl.dot`-class operations on tile references with an FP32 accumulator tile. Unlike GPU backends there is no warp/tile scheduler in source — the TPU compiler (Mosaic/XLA) owns scheduling. This is the "TPU / XLA" column of kernels.md.
 
-<code><span class="tok-kw">def</span> <span class="tok-fn">matmul_kernel</span><span class="tok-op">(</span>x_tile_ref<span class="tok-op">,</span> y_tile_ref<span class="tok-op">,</span> o_tile_ref<span class="tok-op">,</span> acc_ref<span class="tok-op">):</span>
+<pre><code><span class="tok-kw">def</span> <span class="tok-fn">matmul_kernel</span><span class="tok-op">(</span>x_tile_ref<span class="tok-op">,</span> y_tile_ref<span class="tok-op">,</span> o_tile_ref<span class="tok-op">,</span> acc_ref<span class="tok-op">):</span>
   <span class="tok-pre">@pl.when</span><span class="tok-op">(</span>pl<span class="tok-op">.</span>program_id<span class="tok-op">(</span><span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">)</span>
   <span class="tok-kw">def</span> <span class="tok-fn">init</span><span class="tok-op">():</span>
     acc_ref<span class="tok-op">[...]</span> <span class="tok-op">=</span> jnp<span class="tok-op">.</span>zeros_like<span class="tok-op">(</span>acc_ref<span class="tok-op">)</span>
@@ -541,7 +541,7 @@ The TPU matmul op is a thin Pallas kernel around the MXU (matrix multiply unit) 
 
 TVM ships CUTLASS grouped-GEMM wrappers as runtime contrib ops (`refl::GlobalDef().def("cutlass.group_gemm", ...)`), i.e. the MoE grouped GEMM is delegated to CUTLASS kernels compiled into the TVM runtime. Same pattern as OpenVINO's JIT emitter (GEMM-18) and Ascend's ACLNN wrappers: vendor/library primitive delegation rather than handwritten kernels.
 
-<code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> ElementA, <span class="tok-kw">typename</span> ElementB, <span class="tok-kw">typename</span> ElementC<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> ElementA, <span class="tok-kw">typename</span> ElementB, <span class="tok-kw">typename</span> ElementC<span class="tok-op">></span>
 <span class="tok-kw">struct</span> CutlassGroupGemm<span class="tok-op"><</span><span class="tok-num">90</span>, ElementA, ElementB, ElementC<span class="tok-op">></span> {
   <span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">run</span>(ElementA<span class="tok-op">*</span> A, ElementB<span class="tok-op">*</span> B, <span class="tok-type">int64_t</span><span class="tok-op">*</span> indptr, <span class="tok-type">uint8_t</span><span class="tok-op">*</span> workspace, <span class="tok-type">int</span> workspace_size,
                   <span class="tok-type">int</span> N, <span class="tok-type">int</span> K, <span class="tok-type">int</span> num_groups, <span class="tok-type">float</span> alpha, <span class="tok-type">float</span> beta, ElementC<span class="tok-op">*</span> C,
@@ -577,7 +577,7 @@ TVM ships CUTLASS grouped-GEMM wrappers as runtime contrib ops (`refl::GlobalDef
 
 OpenVINO's CPU plugin does not ship handwritten GEMM kernels for every ISA; it JIT-emits them (JIT generator emits the actual instruction sequence at runtime) and delegates blocked GEMM to oneDNN/brgemm (`src/common/snippets/src/op/brgemm.cpp`, `fuse_transpose_brgemm.cpp` passes). This is compiler/JIT fusion infrastructure: the "kernel" is generated per shape/ISA. Recorded here so the CPU column is not misread as "no GEMM exists".
 
-<code><span class="tok-com">// Copyright (C) 2018-2026 Intel Corporation</span>
+<pre><code><span class="tok-com">// Copyright (C) 2018-2026 Intel Corporation</span>
 <span class="tok-com">// SPDX-License-Identifier: Apache-2.0</span>
 <span class="tok-com">//</span>
 

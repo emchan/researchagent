@@ -1,4 +1,4 @@
-# Table 6.3.1: | section: ch06 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 6.3.1: | section: ch06 | generated_at: 2027-01-02 | git: 2d19af04
 QEMU target,ISA family,Status
 qemu-system-mips / mipsel / mips64el,MIPS (MIPS I-IV / microMIPS / nanoMIPS),not-checked — QEMU TCG; MIPS MSA? not-checked
 qemu-system-loongarch64 / loongarch32,LoongArch (Loongson),not-checked — LSX/LASX SIMD? not-checked

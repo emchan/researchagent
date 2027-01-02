@@ -7,7 +7,7 @@ Canonical row: [`kernels.md` § Quantize / dequantize](docs/kernels.html) and §
 
 Activation quantization kernels: `quantize_q8_1` (per-row/per-block Q8_1 with amax reduction), `quantize_mmq_nvfp4`/`quantize_mmq_mxfp4` (block-scaled FP4 for the NVFP4/MXFP4 matmul paths), `quantize_mmq_q8_1`. These feed the quantized GEMM (GEMM-2/QMM). The packing (4-bit pairs into bytes) and scale computation are source-present. The SYCL/Vulkan/OpenCL twins (`quantize.hpp`, `quantize_q8_1.comp`, `quant_a_q8_1.cl`) implement equivalent quantization.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">quantize_q8_1</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">quantize_q8_1</span>(
         <span class="tok-kw">const</span> src_t <span class="tok-op">*</span> x_ptr, <span class="tok-type">void</span> <span class="tok-op">*</span> vy_ptr,
         <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne00, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> s01, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> s02, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> s03,
         <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne0, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> ne1, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> ne2) {
@@ -43,7 +43,7 @@ Activation quantization kernels: `quantize_q8_1` (per-row/per-block Q8_1 with am
 
 FP8 E4M3 quantization with a two-stage amax reduction (partials → final), then scale + cast. The `fp8_amax_partials`/`fp8_amax_final` pair is the standard two-pass amax pattern. This is the source-present FP8 quantization for the F8_E4M3 weight/activation path (the `ggml_cuda_mm_weight_scale_fusable` check in `fusion.cu` keys off `GGML_TYPE_F8_E4M3`).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">quantize_fp8_e4m3</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">quantize_fp8_e4m3</span>(
         <span class="tok-kw">const</span> src_t <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> x, <span class="tok-type">uint8_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> y, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> amax,
         <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> scale, <span class="tok-type">int64_t</span> ne0, <span class="tok-type">int64_t</span> ne1, <span class="tok-type">int64_t</span> ne2, <span class="tok-type">int64_t</span> ne, <span class="tok-type">int64_t</span> s1, <span class="tok-type">int64_t</span> s2, <span class="tok-type">int64_t</span> s3) {
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> i <span class="tok-op">=</span> (<span class="tok-type">int64_t</span>) <span class="tok-kw">blockIdx</span>.x<span class="tok-op">*</span><span class="tok-kw">blockDim</span>.x <span class="tok-op">+</span> <span class="tok-kw">threadIdx</span>.x;
@@ -79,7 +79,7 @@ FP8 E4M3 quantization with a two-stage amax reduction (partials → final), then
 
 The Vulkan backend has a `dequant_*.comp` family (one per quant type: q4_k, q6_k, q8_0, iq*_*, mxfp4, nvfp4, f8_e4m3, tq*_*) plus `quantize_q8_1.comp` and copy-from/to-quant shaders. The `dequant_funcs.glsl` shared library (783 lines) holds the dequantization math. kernels.md records the dequant family under Vulkan quantize/dequant.
 
-<code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
     [[unroll]] <span class="tok-kw">for</span> (uint wgy <span class="tok-op">=</span> <span class="tok-num">0</span>; wgy <span class="tok-op"><</span> <span class="tok-num">256</span>; wgy<span class="tok-op">++</span>) {
         <span class="tok-kw">const</span> uint ib <span class="tok-op">=</span> gl_WorkGroupID.x <span class="tok-op">*</span> <span class="tok-num">256</span> <span class="tok-op">+</span> wgy;
         <span class="tok-kw">if</span> (ib <span class="tok-op">>=</span> p.nel <span class="tok-op">/</span> QUANT_K) {
@@ -115,7 +115,7 @@ The Vulkan backend has a `dequant_*.comp` family (one per quant type: q4_k, q6_k
 
 OpenCL dtype conversion (`cvt.cl`: bf16→f16 and related) and activation quantization (`quant_a_q8_1.cl`, `moe_reorder_quant_a_q8_1.cl` for MoE). Recorded for the OpenCL quantize/cast row.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_bf16_to_f16</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_bf16_to_f16</span>(
     global <span class="tok-kw">const</span> ushort <span class="tok-op">*</span> src,
     global <span class="tok-type">half</span> <span class="tok-op">*</span> dst,
     ulong off_dst,

@@ -7,7 +7,7 @@ Canonical rows: [`kernels.md` § Quantized mat-vec / matmul](docs/kernels.html).
 
 Decode-phase matvec: one row of quantized weights times a batch of activation vectors. Each warp/block reduces over K; quantized blocks are dequantized on the fly using per-block scales (`dm`/`scales`), accumulated in FP32. The MOE sibling `mul_mat_vec_q_moe` (L966) adds expert-id indexing. This is the canonical "quantized matvec" snippet; the matmul (M>1) counterpart is `mmq.cu`/`mmq.cuh` (GEMM-2).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_vec_q</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">mul_mat_vec_q</span>(
         <span class="tok-kw">const</span> <span class="tok-type">void</span> <span class="tok-op">*</span> vx_ptr, <span class="tok-kw">const</span> <span class="tok-type">void</span> <span class="tok-op">*</span> vy_ptr, <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span> ids_ptr, <span class="tok-kw">const</span> ggml_cuda_mm_fusion_args_device fusion, <span class="tok-type">float</span> <span class="tok-op">*</span> dst_ptr,
         <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> ncols_x, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> nchannels_y, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> stride_row_x, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> stride_col_y,
         <span class="tok-type">uint32_t</span> stride_col_dst, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> channel_ratio, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> stride_channel_x,
@@ -43,7 +43,7 @@ Decode-phase matvec: one row of quantized weights times a batch of activation ve
 
 The SYCL matvec mirrors the CUDA one through dpct-annotated source; the saturating byte arithmetic (`dpct::sub_sat`) maps to Intel DPAS / AMD V_DOT. Recorded here so the SYCL quantized-matvec row is source-backed rather than assumed from the CUDA file.
 
-<code><span class="tok-pre">#include</span> <span class="tok-str">"mmvq.hpp"</span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-str">"mmvq.hpp"</span>
 
 <span class="tok-pre">#include</span> <span class="tok-str">"ggml.h"</span>
 <span class="tok-pre">#include</span> <span class="tok-str">"common.hpp"</span>
@@ -79,7 +79,7 @@ The SYCL matvec mirrors the CUDA one through dpct-annotated source; the saturati
 
 Apple Silicon quantized matvec: `mul_mv.metal` holds the CUDA-core-style path (templates over `block_q_type`, NR0 rows per threadgroup); `mul_mv_mma.metal` holds the matrix-core (simdgroup matrix) path. The template instantiation macros at the top of `quantized.metal` (`instantiate_simple`, `instantiate_qmm`) generate per-type/per-bit variants — the same instantiation pattern as the WebGPU `.tmpl` system.
 
-<code><span class="tok-kw">template</span><span class="tok-op"><</span><span class="tok-kw">typename</span> block_q_type, <span class="tok-type">short</span> NR0, <span class="tok-kw">typename</span> args_t<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span><span class="tok-op"><</span><span class="tok-kw">typename</span> block_q_type, <span class="tok-type">short</span> NR0, <span class="tok-kw">typename</span> args_t<span class="tok-op">></span>
 <span class="tok-type">void</span> <span class="tok-fn">mul_vec_q_n_f32_impl</span>(
         args_t args,
         device <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> src0,
@@ -115,7 +115,7 @@ Apple Silicon quantized matvec: `mul_mv.metal` holds the CUDA-core-style path (t
 
 The WebGPU matvec uses the same block-quantized layouts; `partial_index` maps workgroup items to (row, k-slice) pairs. The `mul_mat_vec_q_acc.tmpl` template adds the accumulation variant. kernels.md records `mul_mat_vec.wgsl` under the WebGPU quantized row.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">partial_index</span>(row<span class="tok-op">:</span> <span class="tok-type">u32</span>, thread<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">u32</span> {
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">partial_index</span>(row<span class="tok-op">:</span> <span class="tok-type">u32</span>, thread<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">u32</span> {
     <span class="tok-kw">return</span> row <span class="tok-op">*</span> WG_SIZE <span class="tok-op">+</span> thread;
 }
 
@@ -151,7 +151,7 @@ The WebGPU matvec uses the same block-quantized layouts; `partial_index` maps wo
 
 Vulkan matvec for Q4_K: the `.comp` file is a thin wrapper; the math is in `mul_mat_vec_base.glsl` / `dequant_funcs.glsl` includes (present in tree, not excerpted — `not-checked`). The Q4_K superblock scale unpacking is shown in GEMM-13.
 
-<code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
     <span class="tok-kw">const</span> uint first_row <span class="tok-op">=</span> NUM_ROWS <span class="tok-op">*</span> (gl_WorkGroupID.x <span class="tok-op">+</span> gl_NumWorkGroups.x <span class="tok-op">*</span> gl_WorkGroupID.z);
 
     <span class="tok-com">// do NUM_ROWS at a time, unless there aren't enough remaining rows</span>
@@ -175,7 +175,7 @@ Vulkan matvec for Q4_K: the `.comp` file is a thin wrapper; the math is in `mul_
 
 The OpenCL family names the accumulation path in the filename suffix: `_q8_1` (dequant to q8_1 then integer dot), `_dp4a` (integer DP4A instruction), `_f32` (FP32 FMA), `_coopmat` (cooperative matrix). This naming is source-present (filename + kernel symbol), not inferred.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_coopk_q4_k_q8_1_dp4a</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_gemm_coopk_q4_k_q8_1_dp4a</span>(
 <span class="tok-pre">#ifdef</span> COOPK_Q_BIN
     global <span class="tok-kw">const</span> uint   <span class="tok-op">*</span> src0_q,     <span class="tok-com">// eight consecutive K nibbles per uint, [k/8][m]</span>
 <span class="tok-pre">#else</span>
@@ -211,7 +211,7 @@ The OpenCL family names the accumulation path in the filename suffix: `_q8_1` (d
 
 MLX supports 1/2/3/4/5/6/8-bit quantization with a template that unpacks packed bits into per-thread vectors and computes the group sum in one pass. The `bits == 2` branch shows the unpack arithmetic (`x[i+1]/4.0f`, `/16`, `/64` — base-4 digit expansion). The `.metal` instantiation files (`quantized.metal`, `fp_quantized.metal`) generate the kernel variants; the actual matvec/qmm kernels are in `steel/gemm/` (not excerpted — `not-checked`).
 
-<code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> T, <span class="tok-kw">typename</span> U, <span class="tok-type">int</span> values_per_thread, <span class="tok-type">int</span> bits<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">typename</span> T, <span class="tok-kw">typename</span> U, <span class="tok-type">int</span> values_per_thread, <span class="tok-type">int</span> bits<span class="tok-op">></span>
 <span class="tok-kw">inline</span> U <span class="tok-fn">load_vector</span>(<span class="tok-kw">const</span> device T<span class="tok-op">*</span> x, thread U<span class="tok-op">*</span> x_thread) {
   <span class="tok-kw">static_assert</span>(
       bits <span class="tok-op">==</span> <span class="tok-num">1</span> <span class="tok-op">||</span> bits <span class="tok-op">==</span> <span class="tok-num">2</span> <span class="tok-op">||</span> bits <span class="tok-op">==</span> <span class="tok-num">3</span> <span class="tok-op">||</span> bits <span class="tok-op">==</span> <span class="tok-num">4</span> <span class="tok-op">||</span> bits <span class="tok-op">==</span> <span class="tok-num">5</span> <span class="tok-op">||</span>
@@ -247,7 +247,7 @@ MLX supports 1/2/3/4/5/6/8-bit quantization with a template that unpacks packed 
 
 A Triton kernel that quantizes QKV projections to FP8 with padding — the "quantize + GEMM input preparation" fusion point between the quantize family and GEMM. Recorded so the Triton quantized-GEMM row is source-backed.
 
-<code><span class="tok-com"># SPDX-License-Identifier: Apache-2.0</span>
+<pre><code><span class="tok-com"># SPDX-License-Identifier: Apache-2.0</span>
 <span class="tok-com"># SPDX-FileCopyrightText: Copyright contributors to the vLLM project</span>
 <span class="tok-str">"""Stride-aware FP8 quantization with head_dim padding for ViT attention.
 

@@ -150,6 +150,9 @@ def parse_page(slug):
                 num = int(cells[0]) if re.fullmatch(r"\d+", cells[0]) else n
                 cite = " | ".join(c for c in cells[1:] if c) or cells[0]
                 raw = " ".join(raw_cells[1:] if len(raw_cells) > 1 else raw_cells)
+                # auto-generated linkify anchors (class="auto") must not change
+                # the dedupe key: exclude them, then apply the pre-linkify logic
+                raw = re.sub(r'<a class="auto"[^>]*>.*?</a>', "", raw, flags=re.S)
                 url = (re.search(r'href="(https?://[^"]+)"', raw)
                        or re.search(r"https?://[^\s<|]+", cite))
                 sec_refs.append({
@@ -161,7 +164,9 @@ def parse_page(slug):
                     text = strip_tags(lm.group(1))
                     if len(text) < 15:
                         continue
-                    url = (re.search(r'href="(https?://[^"]+)"', lm.group(1))
+                    _li = re.sub(r'<a class="auto"[^>]*>.*?</a>', "", lm.group(1),
+                                 flags=re.S)
+                    url = (re.search(r'href="(https?://[^"]+)"', _li)
                            or re.search(r"https?://[^\s<]+", text))
                     sec_refs.append({
                         "num": len(sec_refs) + 1, "text": text,

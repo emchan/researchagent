@@ -43,7 +43,7 @@ The broadcast binary-op kernel (add/mul/div/etc. with broadcasting): `k_bin_bcas
 
 The elementwise/reduction/scans family: `op_clamp_kernel` (clamp with mask), `roll_f32_cuda` (roll/rotate), `divide_by_count` (mean finalize), `sumrows`/`sum` (row reductions), `cumsum_kernel` (prefix scan, with CUB variant at L12), plus scale/fill/pad/upscale. The README long-tail names `clamp`, `roll`, `fill`, `pad`, `upscale`, `sum`, `mean`, `sumrows`, `cumsum`, `scan` map here. The WebGPU `binary.wgsl`/`scale.wgsl`/`cumsum.wgsl`/`sum_rows.wgsl` and Vulkan `scale.comp`/`fill.comp`/`sum_rows.comp`/`cumsum*.comp` are twins.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">op_clamp_kernel</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> x, T <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> T min, <span class="tok-kw">const</span> T max, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> k,
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">op_clamp_kernel</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> x, T <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> T min, <span class="tok-kw">const</span> T max, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> k,
         <span class="tok-kw">const</span> <span class="tok-type">uint3</span> ne0, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> ne1, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> ne2,
         <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s01, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s02, <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s03,
         <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s1,  <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s2,  <span class="tok-kw">const</span> <span class="tok-type">uint32_t</span> s3) {
@@ -92,7 +92,7 @@ Cross-reference: the Triton reduce machinery (softmax/sum/mean/max/argmax) is ex
 
 The WebGPU elementwise family: `binary.wgsl` (broadcast binary op via the `op` function overloads), `scale.wgsl`, `unary.wgsl`, plus norm shaders. Recorded for the WebGPU elementwise row; kernels.md records `binary.wgsl`, `scale.wgsl`, `unary.wgsl` under elementwise.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">op</span>(a<span class="tok-op">:</span> DataType, b<span class="tok-op">:</span> DataType) <span class="tok-op">-></span> DataType {
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">op</span>(a<span class="tok-op">:</span> DataType, b<span class="tok-op">:</span> DataType) <span class="tok-op">-></span> DataType {
 <span class="tok-pre">#ifdef</span> OP_ADD
     <span class="tok-kw">return</span> a <span class="tok-op">+</span> b;
 <span class="tok-pre">#elif</span> <span class="tok-fn">defined</span>(OP_SUB)

@@ -1,4 +1,4 @@
-# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-02 | git: a81e1bd4
+# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-02 | git: 2d19af04
 Layer,Decides,Cost per call
 Python → torch op,"arg boxing, dispatch key","~µs, amortized"
 Dispatcher (DispatchKeySet),backend kernel choice,"lookup, cached"

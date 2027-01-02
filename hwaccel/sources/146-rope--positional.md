@@ -43,7 +43,7 @@ Four RoPE variants in one file: `rope_norm` (norm-style, interleaved pairs), `ro
 
 The SYCL RoPE mirrors the CUDA one and additionally shows the YaRN extrapolation helper (`rope_yarn`: `theta_interp = freq_scale * theta_extrap`, ramp mixing, `mscale` attenuation) and the `mrope_sections` struct for multi-modal rope. The `sycl::cos/sin` and `sycl::log` calls map to the device math library. This is the source-present evidence that RoPE scaling (freq_scale, YaRN, mscale) is implemented identically across backends.
 
-<code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">rope_norm</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span>x, D <span class="tok-op">*</span>dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ne00, <span class="tok-kw">const</span> <span class="tok-type">int</span> ne01,
+<pre><code><span class="tok-kw">static</span> <span class="tok-type">void</span> <span class="tok-fn">rope_norm</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span>x, D <span class="tok-op">*</span>dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ne00, <span class="tok-kw">const</span> <span class="tok-type">int</span> ne01,
                       <span class="tok-kw">const</span> <span class="tok-type">int</span> ne02, <span class="tok-kw">const</span> <span class="tok-type">int</span> s01, <span class="tok-kw">const</span> <span class="tok-type">int</span> s02,
                       <span class="tok-kw">const</span> <span class="tok-type">int</span> s03, <span class="tok-kw">const</span> <span class="tok-type">int</span> s1, <span class="tok-kw">const</span> <span class="tok-type">int</span> s2, <span class="tok-kw">const</span> <span class="tok-type">int</span> s3,
                       <span class="tok-kw">const</span> <span class="tok-type">int</span> n_dims, <span class="tok-kw">const</span> <span class="tok-type">int</span> n_offs, <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span>pos,
@@ -79,7 +79,7 @@ The SYCL RoPE mirrors the CUDA one and additionally shows the YaRN extrapolation
 
 The WebGPU RoPE selects the variant by a `mode` parameter (`is_mrope = bool(params.mode & 8)`, `is_imrope = params.mode == 40`, `is_vision = params.mode == 24` at the excerpt tail) — a single shader dispatches neox/normal/mrope/vision by mode bits. `freq_factor(i)` computes the inverse frequency; `rotate` applies the 2-D rotation.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">freq_factor</span>(i<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">f32</span> {
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">freq_factor</span>(i<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">f32</span> {
     <span class="tok-kw">return</span> src2[params.offset_src2 <span class="tok-op">+</span> i<span class="tok-op">/</span><span class="tok-num">2</span>];
 }
 
@@ -115,7 +115,7 @@ The WebGPU RoPE selects the variant by a `mode` parameter (`is_mrope = bool(para
 
 Metal RoPE with a templated `kernel_rope_norm` (L48) and a second variant (L105+, likely neox/mrope). Same mathematical structure as the CUDA/SYCL paths; threadgroup indexing maps rows to threads.
 
-<code><span class="tok-kw">template</span><span class="tok-op"><</span><span class="tok-kw">typename</span> T<span class="tok-op">></span>
+<pre><code><span class="tok-kw">template</span><span class="tok-op"><</span><span class="tok-kw">typename</span> T<span class="tok-op">></span>
 kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_rope_norm</span>(
         constant ggml_metal_kargs_rope <span class="tok-op">&</span> args,
         device <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> src0,
@@ -151,7 +151,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_rope_norm<
 
 MLX ships its own RoPE Metal kernel (distinct from llama.cpp's). Recorded so the Metal RoPE row has two independent source implementations. The MLX kernel family also includes `rms_norm.metal`, `softmax.metal`, `gated_delta_update.metal` (excerpted in their families).
 
-<code><span class="tok-com">// Copyright © 2023-2024 Apple Inc.</span>
+<pre><code><span class="tok-com">// Copyright © 2023-2024 Apple Inc.</span>
 
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>metal_math<span class="tok-op">></span>
 
@@ -259,7 +259,7 @@ A padded RoPE Triton kernel (handles non-power-of-2 head dims by padding the rot
 
 vLLM's RoPE kernel applies rotary embedding to Q (and optionally K) in place or out-of-place (the `_out_` variant), with strided access (`query_stride`, `key_stride` at the excerpt tail). This is the inference-server RoPE; the fused QK-norm+RoPE+cache variant is §MLA-2.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">rotary_embedding_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">rotary_embedding_kernel</span>(
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span><span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> positions,  <span class="tok-com">// [batch_size, seq_len] or</span>
                                             <span class="tok-com">// [num_tokens]</span>
     scalar_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> query,           <span class="tok-com">// [batch_size, seq_len, num_heads,</span>
@@ -295,7 +295,7 @@ vLLM's RoPE kernel applies rotary embedding to Q (and optionally K) in place or 
 
 The Vulkan RoPE uses a `.comp` wrapper + `rope_funcs.glsl` shared function library (`rope_neox`, `rope_norm`, `rope_multi`, `rope_vision` all defined in the .glsl); the OpenCL kernel (`rope.cl`) implements `kernel_rope_norm_f32`. Same variant family as CUDA/SYCL.
 
-<code><span class="tok-type">void</span> <span class="tok-fn">rope_neox</span>(<span class="tok-kw">const</span> uint i0, <span class="tok-kw">const</span> uint i1, <span class="tok-kw">const</span> uint i2, <span class="tok-kw">const</span> uint i3, rope_params p) {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">rope_neox</span>(<span class="tok-kw">const</span> uint i0, <span class="tok-kw">const</span> uint i1, <span class="tok-kw">const</span> uint i2, <span class="tok-kw">const</span> uint i3, rope_params p) {
     <span class="tok-kw">if</span> (i0 <span class="tok-op">>=</span> p.ne00) {
         <span class="tok-kw">return</span>;
     }

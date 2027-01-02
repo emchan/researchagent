@@ -7,7 +7,7 @@ Canonical row: [`kernels.md` § Argmax / argsort / top-k](docs/kernels.html). `a
 
 Radix top-k: histogram over bit-ranges, then select the k-th value, then gather. Four kernels (init/histogram/select/gather) implement the radix selection. The README long-tail names `top-k`, `top-k-mask`, `topk_radix` map here; the Vulkan `topk_radix_select.comp` and `topk_nary_search.comp` are twins, and `top-k-mask.cu` is the masked variant.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">top_k_radix_select</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">top_k_radix_select</span>(
         <span class="tok-kw">const</span> <span class="tok-type">int</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> block_histograms,
         top_k_radix_state <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> states,
         <span class="tok-type">int</span> blocks_per_row,
@@ -43,7 +43,7 @@ Radix top-k: histogram over bit-ranges, then select the k-th value, then gather.
 
 Bitonic/radix argsort for sampling (sort logits to sample). The OpenCL `argsort.cl` and Vulkan `argsort.comp`/`argsort_large.comp`/`topk_argsort.comp` are twins. The README long-tail `argsort` maps here.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_argsort_f32_i32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x, <span class="tok-type">int</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols, <span class="tok-type">int</span> ncols_pad) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_argsort_f32_i32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x, <span class="tok-type">int</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols, <span class="tok-type">int</span> ncols_pad) {
     <span class="tok-kw">const</span> <span class="tok-type">int</span> row <span class="tok-op">=</span> <span class="tok-kw">blockIdx</span>.x;
 
     <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x_row <span class="tok-op">=</span> x <span class="tok-op">+</span> row <span class="tok-op">*</span> ncols;
@@ -79,7 +79,7 @@ Bitonic/radix argsort for sampling (sort logits to sample). The OpenCL `argsort.
 
 A JIT-compiled per-row top-k over ragged rows (`fast_topk_kernel<kTopK, kUsePDL>`): naive path for short rows, radix-select for long rows, with PDL (programmatic dependent launch) support (`device::PDLWaitPrimary/TriggerSecondary`). The Python wrapper (`fast_topk.py` L21 `_jit_fast_topk_module`) compiles per-topk-value. This is source fusion of selection + PDL launch optimization.
 
-<code>def <span class="tok-fn">_jit_fast_topk_module</span>(topk<span class="tok-op">:</span> <span class="tok-type">int</span>) <span class="tok-op">-></span> Module<span class="tok-op">:</span>
+<pre><code>def <span class="tok-fn">_jit_fast_topk_module</span>(topk<span class="tok-op">:</span> <span class="tok-type">int</span>) <span class="tok-op">-></span> Module<span class="tok-op">:</span>
     <span class="tok-str">""</span><span class="tok-str">"Compile and cache the JIT fast top-k module for a given k."</span><span class="tok-str">""</span>
 <span class="tok-pre">    # Checks</span> on the compile key live here, <span class="tok-kw">not</span> in `fast_topk`<span class="tok-op">:</span> `cache_once`
 <span class="tok-pre">    # keys</span> on `topk`, so <span class="tok-kw">this</span> runs once per specialisation.
@@ -114,7 +114,7 @@ def <span class="tok-fn">fast_topk</span>(
 
 The `triton_kernels` top-k for MoE routing (grouped top-k): converts FP values to sortable keys (`fpval_to_key`), computes top-masks. The README long-tail names `grouped_topk`, `topk-moe` map to this family (the CUDA `topk-moe.cu` is §MOE-2). The `topk_backward.py` sibling provides gradients.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">fpval_to_key</span><span class="tok-op">(</span>x<span class="tok-op">)</span><span class="tok-op">:</span>
     tm<span class="tok-op">,</span> fm <span class="tok-op">=</span> get_topmask_and_fullmask<span class="tok-op">(</span>x<span class="tok-op">)</span>
     <span class="tok-kw">return</span> x <span class="tok-op">^</span> tl<span class="tok-op">.</span>where<span class="tok-op">(</span><span class="tok-op">(</span>x <span class="tok-op">&</span> tm<span class="tok-op">)</span> <span class="tok-op">!=</span> <span class="tok-num">0</span><span class="tok-op">,</span> fm<span class="tok-op">,</span> tm<span class="tok-op">)</span>

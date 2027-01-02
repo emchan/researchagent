@@ -7,7 +7,7 @@ Canonical row: [`kernels.md` § Softmax](docs/kernels.html). Numerically stable 
 
 Three softmax kernels: `soft_max_f32` (main), `soft_max_f32_short` (short rows), `soft_max_f32_parallelize_cols` (long rows split across columns). The numerically stable recurrence (running max, then exp-sum, then normalize) is the same family as the attention online softmax. The SYCL twin (`softmax.cpp`) and WebGPU `soft_max.wgsl` (§SM-5) mirror it.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">soft_max_f32</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">soft_max_f32</span>(
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x, <span class="tok-kw">const</span> T <span class="tok-op">*</span> mask, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> sinks, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> soft_max_params p) {
     <span class="tok-kw">const</span> <span class="tok-type">int</span> ncols <span class="tok-op">=</span> ncols_template <span class="tok-op">==</span> <span class="tok-num">0</span> <span class="tok-op">?</span> p.ncols <span class="tok-op">:</span> ncols_template;
 
@@ -43,7 +43,7 @@ Three softmax kernels: `soft_max_f32` (main), `soft_max_f32_short` (short rows),
 
 PyTorch's hand-written CUDA softmax (one block per batch sample, shared-memory reduction). The `PersistentSoftmax.cuh` header holds the persistent variant. This is the framework-level softmax that torch.softmax/torch.nn.Softmax dispatch to on CUDA; the attention online softmax (ATT-1) is a different, fused-into-attention implementation.
 
-<code><span class="tok-fn">cunn_SoftMaxForward</span>(outscalar_t <span class="tok-op">*</span>output, <span class="tok-kw">const</span> scalar_t <span class="tok-op">*</span>input, <span class="tok-type">int</span> classes)
+<pre><code><span class="tok-fn">cunn_SoftMaxForward</span>(outscalar_t <span class="tok-op">*</span>output, <span class="tok-kw">const</span> scalar_t <span class="tok-op">*</span>input, <span class="tok-type">int</span> classes)
 {
   <span class="tok-kw">extern</span> <span class="tok-kw">__shared__</span> <span class="tok-type">unsigned</span> <span class="tok-type">char</span> smem[];
   <span class="tok-kw">auto</span> sdata <span class="tok-op">=</span> <span class="tok-kw">reinterpret_cast</span><span class="tok-op"><</span>accscalar_t<span class="tok-op">*></span>(smem);
@@ -115,7 +115,7 @@ The `triton_kernels` reduce machinery implements softmax (and sum/mean/max) redu
 
 SYCL softmax mirroring the CUDA family. Recorded for cross-backend equivalence.
 
-<code><span class="tok-pre">#include</span> <span class="tok-str">"softmax.hpp"</span>
+<pre><code><span class="tok-pre">#include</span> <span class="tok-str">"softmax.hpp"</span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cstdint<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>utility<span class="tok-op">></span>
 <span class="tok-pre">#include</span> <span class="tok-op"><</span>cmath<span class="tok-op">></span>
@@ -150,7 +150,7 @@ SYCL softmax mirroring the CUDA family. Recorded for cross-backend equivalence.
 
 Four backends, one algorithm: numerically stable row softmax with workgroup reduction. The Vulkan `soft_max_large_common.glsl` holds the large-row reduction; the Metal `softmax.metal` has a second kernel (L109+, likely backward or large variant). kernels.md records all four under softmax.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">inter_value</span>(i<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">f32</span> {
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">inter_value</span>(i<span class="tok-op">:</span> <span class="tok-type">u32</span>) <span class="tok-op">-></span> <span class="tok-type">f32</span> {
     <span class="tok-kw">return</span> src[i];
 }
 <span class="tok-kw">fn</span> <span class="tok-fn">update</span>(i<span class="tok-op">:</span> <span class="tok-type">u32</span>, val<span class="tok-op">:</span> <span class="tok-type">f32</span>) {

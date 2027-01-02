@@ -1,4 +1,4 @@
-"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-02 | git: a81e1bd4"
+"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-02 | git: 2d19af04"
 Quantity,Value,Source
 TPU system growth v2→Ironwood,"3600x system, architecture ""barely changed""",IEEE Micro TPU paper (Jouppi/Patterson et al.)
 TPU superpod → target,"~9,600 → 100k → 1M chips",Vahdat CEO Summit talk

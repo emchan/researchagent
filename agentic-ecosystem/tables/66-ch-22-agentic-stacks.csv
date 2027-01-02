@@ -1,4 +1,4 @@
-# Ch 22 — Agentic stacks | section: ch-20-agentic-stacks | generated_at: 2027-01-02 | git: a81e1bd4
+# Ch 22 — Agentic stacks | section: ch-20-agentic-stacks | generated_at: 2027-01-02 | git: 2d19af04
 Row,Managed cloud,Rented substrate,Self-hosted,Hybrid split,Training / RL
 Control plane,Provider unverified,Yours (Ray/K8s),Yours,"Yours, spans providers",Scheduler + checkpoint store
 Sandbox,Provider-managed,Your tier choice,Fully yours,Split by sensitivity,Rollout environments

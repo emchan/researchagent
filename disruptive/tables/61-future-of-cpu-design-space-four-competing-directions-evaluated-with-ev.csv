@@ -1,4 +1,4 @@
-"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-02 | git: a81e1bd4"
+"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-02 | git: 2d19af04"
 Direction,Building it,Evidence
 Feature-rich x86,"Intel (Lunar Lake NPU4, TDX), AMD (SEAM-SNP, XDNA)",topic 18
 Feature-rich unified,"Apple (M4 ANE), NVIDIA (Grace CPU + NVLink-C2C)",vendor docs

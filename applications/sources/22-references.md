@@ -10,7 +10,7 @@ References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted
 | 4 | sierra-research/tau-bench | original τ-bench; telecom addition; "use τ²" pointer | GitHub repo |
 | 5 | tbench.ai · laude-institute/terminal-bench · harbor-framework | Terminal-Bench primary sources; 4.1 = 66 tasks, hardened verifiers | secondary boards corroborate count |
 | 6 | snorkel.ai TB leaderboard · llmbenchmark.ai · benchleader.com | board-dependent TB scores (75.7–84.7%) | aggregator boards |
-| 7 | cekura.ai τ-bench explainer | tau2 text pass^1 board (87.9/85.3/84.8) | aggregator — verify vs repo leaderboard |
+| 7 | <a href="https://cekura.ai">cekura.ai</a> τ-bench explainer | tau2 text pass^1 board (87.9/85.3/84.8) | aggregator — verify vs repo leaderboard |
 | 8 | When Evaluators of AI Agents Disagree — arXiv 2611.14581 | evaluator disagreement on tau2-bench (commit 363133a) | arXiv HTML |
 | 9 | BrowseComp — OpenAI | DR ~51.5% vs o1 9.9%; human 70.8% gave up | vendor page |
 | 10 | DeepResearch Bench · ICLR 2026 proceedings | 100 tasks/22 fields; RACE facets; cited 295 | project page + proceedings PDF |
@@ -37,7 +37,7 @@ References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted
 </div>
 ## Open questions / unchecked
 
-- AgentKernelArena current repo task counts per category (24/148/24 is the README's paper-version record) — recheck github.com/AMD-AGI/AgentKernelArena revision.
+- AgentKernelArena current repo task counts per category (24/148/24 is the README's paper-version record) — recheck <a href="https://github.com/AMD-AGI/AgentKernelArena">github.com/AMD-AGI/AgentKernelArena</a> revision.
 - τ²-bench official leaderboard numbers vs aggregator summaries (cekura/longtermwiki differ: 69.8% best vs 87.9% top).
 - Terminal-Bench 4.1 task count (66) confirmed on secondary boards; confirm on tbench.ai directly.
 - JPMorgan use-case count conflict (400+ vs 450+) — both preserved, never averaged.

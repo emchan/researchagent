@@ -1,4 +1,4 @@
-# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: a81e1bd4
+# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: 2d19af04
 Quantity,Value,Source
 Snapdragon 8 Gen 3 GPU vs NPU,2.8 TFLOPS FP16 vs 73 TOPS INT8,arXiv:2501.14794
 UCIe die-to-die link,~30 GB/s @ <2 ns,arXiv:2509.18355

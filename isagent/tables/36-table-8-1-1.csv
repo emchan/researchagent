@@ -1,4 +1,4 @@
-# Table 8.1.1: | section: ch08 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 8.1.1: | section: ch08 | generated_at: 2027-01-02 | git: 2d19af04
 Generation,Products,Matrix ISA,Wave,Notes
 "GCN (gfx9, Vega/Fiji)",R9 Fury / Vega / MI25 / MI50/60/100,v_mfma_* (4x4x4 / 16x16x16),wave64,first MFMA (gfx900)
 CDNA (MI100/MI200/MI300),MI100 / MI250 / MI300X,V_MFMA_*,wave64,matrix fused-multiply-add; 2:4 sparse (§7.4)

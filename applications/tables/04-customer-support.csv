@@ -1,4 +1,4 @@
-# Customer support | section: customer-support | generated_at: 2027-01-02 | git: a81e1bd4
+# Customer support | section: customer-support | generated_at: 2027-01-02 | git: 2d19af04
 Dimension,Metric,Why it matters,Reported anchors (2026)
 Outcome,task success vs customer satisfaction vs policy adherence,they diverge; success ≠ happy ≠ compliant,resolution medians 58.2–75% by metric name
 State,final database state + required communications,the ground truth τ-bench checks,τ²-bench verifier design

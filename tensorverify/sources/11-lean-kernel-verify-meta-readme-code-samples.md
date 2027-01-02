@@ -28,7 +28,7 @@ report.md / report.json: a verdict per (variant, input, spec), findings at sourc
 ```
 <p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.
 
-<code>git clone https://github.com/facebookresearch/lean_kernel_verify
+<pre><code>git clone https://github.com/facebookresearch/lean_kernel_verify
 cd lean_kernel_verify
 export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean on PATH
 
@@ -81,7 +81,7 @@ This Python reference implements textbook matmul with an explicit sequential acc
 
 Code: This Python reference implements textbook matmul with an explicit sequential accumulation
 
-<code>import numpy as np
+<pre><code>import numpy as np
 
 def matmul_reference(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     M, K = A.shape; _, N = B.shape
@@ -150,7 +150,7 @@ This PyTorch reference computes a numerically stable softmax by subtracting the 
 
 Code: This PyTorch reference computes a numerically stable softmax by subtracting the row maximu
 
-<code>import torch
+<pre><code>import torch
 
 def softmax_reference(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
     x = x - x.max(dim=dim, keepdim=True).values   # prevent exp overflow
@@ -187,7 +187,7 @@ This PyTorch reference computes a numerically stable softmax by subtracting the 
 
 Code: This PyTorch reference computes a numerically stable softmax by subtracting the row maximu
 
-<code>import torch, torch.nn.functional as F
+<pre><code>import torch, torch.nn.functional as F
 
 def attention_reference(q, k, v, scale=None):
     return F.scaled_dot_product_attention(q, k, v, scale=scale)</code></pre>

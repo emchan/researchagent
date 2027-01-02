@@ -1,4 +1,4 @@
-# Table 16.2.2: | section: ch16 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 16.2.2: | section: ch16 | generated_at: 2027-01-02 | git: 2d19af04
 Family,GNU Binutils,LLVM,Closest open reference
 "x86-64 (incl. AVX-512, AMX, APX)",yes,yes,QEMU target
 "AArch64 (incl. SVE/SVE2, SME/SME2)",yes,yes,QEMU target

@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: a81e1bd4
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: 2d19af04
 Kernel subsystem,Responsibility,AI relevance
 DRM,"GPU/compute acceleration device framework, modesetting, GEM, scheduler",Common base for DRM_ACCEL and GPU drivers; shared for ML accelerators
 DMA-BUF,Memory management / buffer sharing between processes and frameworks,"Used by NCCL, DeepEP, ROCm SHMEM, oneDNN, XLA for interop; dma-buf subsystem shared by all frameworks"

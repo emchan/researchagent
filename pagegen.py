@@ -548,6 +548,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
     page = page.replace("</body>", OUTLINE_FIX_SCRIPT + "\n</body>")
     if os.environ.get("PG_DEBUG"):
         print("DBG post-scripts </body>:", page.count("</body>"))
+    page = linkify_visible(page)
     slug = os.path.basename(base.rstrip("/"))
     out = os.path.join(base, f"{slug}-{MODELNAME}-{DATE}.html")
     with open(out, "w", encoding="utf-8") as f:
@@ -555,6 +556,63 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
     import shutil
     shutil.copyfile(out, os.path.join(base, "index.html"))
     return out
+
+
+
+# ---- visible-text linkifier: wrap bare domain pointers in anchors ----
+_TLDS_P = (r"(?:com|org|net|io|ai|dev|app|co|gg|sh|xyz|edu|gov|blog|news|tech|systems|"
+           r"page|site|uk|de|jp|cn|hk|tw|kr|in|br|ca|au|nl|fr|es|it|se|no|fi|pl|ru|tr|"
+           r"il|sg|mx|za)")
+_DOMP = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+" + _TLDS_P +
+                   r"(?:/[A-Za-z0-9._~/?#@!$&'*+,;=%-]*)?", re.I)
+_NOTLDP = re.compile(r"(?<![\w.-])(datacenterdynamics|techpowerup|meta-llama|"
+                     r"electronicsweekly|globenewswire|chipstrat)(?![\w.-])", re.I)
+_ARXP = re.compile(r"(?<![\w/])arXiv\s+(\d{4}\.\d{4,5})(?!\d)")
+_NOTLD_MAP_P = {"datacenterdynamics": "https://www.datacenterdynamics.com",
+                "techpowerup": "https://www.techpowerup.com",
+                "meta-llama": "https://github.com/meta-llama",
+                "electronicsweekly": "https://electronicsweekly.com",
+                "globenewswire": "https://www.globenewswire.com",
+                "chipstrat": "https://chipstrat.com"}
+# regions whose content must stay literal (code, scripts, existing links, ...)
+_LIT_P = re.compile(
+    r"(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<pre\b[^>]*>.*?</pre>|"
+    r"<code\b[^>]*>.*?</code>|<a\b[^>]*>.*?</a>|<title\b[^>]*>.*?</title>|"
+    r"<button\b[^>]*>.*?</button>|<label\b[^>]*>.*?</label>|<!--.*?-->)",
+    re.S | re.I)
+
+
+def _linkify_text(t):
+    if not t or "<a href" in t:
+        return t
+    def dom(m):
+        tok = m.group(0)
+        return '<a class="auto" href="https://%s">%s</a>' % (tok, tok)
+    t = _DOMP.sub(dom, t)
+    t = _NOTLDP.sub(lambda m: '<a class="auto" href="%s">%s</a>' % (_NOTLD_MAP_P[m.group(1).lower()],
+                                                        m.group(1)), t)
+    t = _ARXP.sub(lambda m: 'arXiv <a class="auto" href="https://arxiv.org/abs/%s">%s</a>' % (
+        m.group(1), m.group(1)), t)
+    return t
+
+
+def linkify_visible(page):
+    """Wrap bare domains in visible text nodes only; never touch tags/attrs or
+    literal regions (script/style/pre/code/anchors/title/button/label). Bails
+    out unchanged if a nested anchor would be produced."""
+    out = []
+    for i, seg in enumerate(_LIT_P.split(page)):
+        if i % 2:
+            out.append(seg)
+            continue
+        parts = re.split(r"(<[^>]*>)", seg)
+        for j in range(0, len(parts), 2):
+            parts[j] = _linkify_text(parts[j])
+        out.append("".join(parts))
+    result = "".join(out)
+    if re.search(r"<a\b[^>]*>[^<]*<a\b", result):
+        return page
+    return result
 
 
 def _book_light():

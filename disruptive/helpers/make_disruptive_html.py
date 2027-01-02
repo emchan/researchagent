@@ -31,7 +31,8 @@ Transformations applied to the template (all idempotent w.r.t. the template):
      default = the committed layout; template's own OS-dark media query kept).
 No external assets; all CSS/JS/data inline (self-contained requirement).
 """
-import json, os, re, sys
+import json
+import re, os, re, sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # disruptive/
 HELPERS = os.path.join(BASE, "helpers")
@@ -491,7 +492,38 @@ fnd_json = json.dumps([
     for f in F.values()], separators=(',', ':'))
 
 # ---- source map data (synced with disruptive/README.md Source watchlist, 2026-12-12)
-sources_json = json.dumps([
+
+def _linkify(t):
+    """Wrap bare domain pointers (and arXiv ids) in anchors; skip linked text."""
+    if not t or "<a href" in t:
+        return t
+    def dom(m):
+        tok = m.group(0)
+        return '<a class="auto" href="https://%s">%s</a>' % (tok, tok)
+    t = _DOMP.sub(dom, t)
+    def ntld(m):
+        return '<a href="%s">%s</a>' % (_NOTLD_MAP[m.group(1).lower()], m.group(1))
+    t = _NOTLDP.sub(ntld, t)
+    t = _ARXP.sub(lambda m: 'arXiv <a class="auto" href="https://arxiv.org/abs/%s">%s</a>' % (m.group(1), m.group(1)), t)
+    return t
+
+def _lpd(d):
+    d["pointers"] = _linkify(d.get("pointers", ""))
+    return d
+
+_TLDS = r"(?:com|org|net|io|ai|dev|app|co|gg|sh|xyz|edu|gov|blog|news|tech|systems|page|site|uk|de|jp|cn|hk|tw|kr|in|br|ca|au|nl|fr|es|it|se|no|fi|pl|ru|tr|il|sg|mx|za)"
+_DOMP = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+" + _TLDS + r"(?:/[A-Za-z0-9._~/?#@!$&'*+,;=%-]*)?", re.I)
+_NOTLDP = re.compile(r"(?<![\w.-])(datacenterdynamics|techpowerup|meta-llama|electronicsweekly|globenewswire|chipstrat)(?![\w.-])", re.I)
+_ARXP = re.compile(r"(?<![\w/])arXiv\s+(\d{4}\.\d{4,5})(?!\d)")
+_NOTLD_MAP = {"datacenterdynamics": "https://www.datacenterdynamics.com",
+              "techpowerup": "https://www.techpowerup.com",
+              "meta-llama": "https://github.com/meta-llama",
+              "electronicsweekly": "https://electronicsweekly.com",
+              "globenewswire": "https://www.globenewswire.com",
+              "chipstrat": "https://chipstrat.com"}
+
+
+sources_json = json.dumps([_lpd(x) for x in [
     dict(name='OpenAI', cat='Frontier lab', findings=6, pointers='github.com/openai; openai.com/news/; openai.com/index/browsecomp', status='reported via aggregators; model-lineup claims not primary-verified this pass', url='https://openai.com/news/'),
     dict(name='Anthropic', cat='Frontier lab', findings=5, pointers='anthropic.com/news + /research (221 articles) + /engineering (30 articles); github.com/anthropics', status='PRIMARY vendor source; all 3 surfaces enumerated 2026-12-13; IPO closing (2026-11-20, 1.127B shares @ $83.00) primary-verified; "Fable" family attribution conflicts across aggregators — unverified', url='https://www.anthropic.com/news'),
     dict(name='DeepSeek', cat='Frontier lab', findings=4, pointers='github.com/deepseek-ai; deepseek.com', status='reported; pricing claims secondary; no classic blog (api-docs news 404s)', url='https://www.deepseek.com/'),
@@ -511,7 +543,7 @@ sources_json = json.dumps([
     dict(name='PyTorch (X)', cat='Company news', findings=0, pointers='x.com/PyTorch', status='noted by user 2027-01-01: TLX kernels replace most of SGLang decode path, -19-62% time/output-token on 8x MI350X (reported); routed to hwaccel master table', url='https://x.com/PyTorch/status/2138320024209142140'),
     dict(name='DigiTimes', cat='Analyst/data', findings=0, pointers='digitimes.com (semiconductor trade press)', status='noted by user 2027-01-01: CXMT stake in plasma light-source developer; Huawei DUV multipatterning patent (paywalled beyond lede); routed to disruptive ch.30 ref18', url='https://www.digitimes.com/news/a20261231PD220/cxmt-huawei-duv-technology-advanced-process.html?chid=10'),
     dict(name='vLLM (X)', cat='Company news', findings=0, pointers='x.com/vllm_project', status='noted by user 2027-01-01: vllm-omni-torchtpu on Cloud TPU v7x (Ironwood), zero model-code changes (reported); routed to hwaccel master table', url='https://x.com/vllm_project/status/2138366965593088481'),
-], separators=(',', ':'))
+]], separators=(',', ':'))
 
 # ---- winners/losers flow data (from Analysis / Table 3 rows)
 flows_json = json.dumps(dict(
@@ -1273,6 +1305,7 @@ h = rc.inject(h, "hwstatic", rc.DISRUPTIVE_LIGHT, rc.DISRUPTIVE_DARK,
               layout_css=rc.layout_sidebar_to_tabs(),
               controls_anchor='<header class="book">')
 h = linkify(h)  # bare URLs in text nodes -> anchors (user report 2026-12-22)
+h = pg.linkify_visible(h)
 open(OUT_INDEX, 'w').write(h)
 
 # dated copy = index + back-link paragraph (established convention)

@@ -56,7 +56,7 @@ Per README step 13, the following long-tail names are checked against source. St
 
 Fast Walsh-Hadamard transform (used in some attention/linear-attention paths). Two variants (global + block). The README long-tail name `fwht` maps here; Vulkan/OpenCL twins exist.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">fwht_cuda</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> src, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> n_rows, <span class="tok-kw">const</span> <span class="tok-type">float</span> scale) {
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">fwht_cuda</span>(<span class="tok-kw">const</span> T <span class="tok-op">*</span> src, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> n_rows, <span class="tok-kw">const</span> <span class="tok-type">float</span> scale) {
     <span class="tok-kw">constexpr</span> <span class="tok-type">int</span> warp_size <span class="tok-op">=</span> <span class="tok-fn">ggml_cuda_get_physical_warp_size</span>();
 
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> r <span class="tok-op">=</span> (<span class="tok-type">int64_t</span>) <span class="tok-kw">blockIdx</span>.x <span class="tok-op">*</span> <span class="tok-kw">blockDim</span>.y <span class="tok-op">+</span> <span class="tok-kw">threadIdx</span>.y;
@@ -92,7 +92,7 @@ Fast Walsh-Hadamard transform (used in some attention/linear-attention paths). T
 
 The `snake` activation (periodic + silu-style, used in some diffusion/audio models): `snake_kernel` computes the snake function elementwise. The README long-tail name `snake` maps here; Vulkan `snake.comp` is the twin.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">snake_kernel</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">snake_kernel</span>(
         <span class="tok-kw">const</span> T     <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> x,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> a,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> inv_b,
@@ -128,7 +128,7 @@ The `snake` activation (periodic + silu-style, used in some diffusion/audio mode
 
 Logit softcapping (`softcap_f32`): `dst = softcap * tanh(x / softcap)` elementwise — the Gemma-style logit softcap. The README long-tail name `softcap` maps here; it also appears as the attention template param `Is_softcap` (ATT-1).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">softcap_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">float</span> scale, <span class="tok-kw">const</span> <span class="tok-type">float</span> softcap, <span class="tok-kw">const</span> <span class="tok-type">int</span> k) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">softcap_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> x, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">float</span> scale, <span class="tok-kw">const</span> <span class="tok-type">float</span> softcap, <span class="tok-kw">const</span> <span class="tok-type">int</span> k) {
     <span class="tok-fn">ggml_cuda_pdl_lc</span>();
     <span class="tok-kw">const</span> <span class="tok-type">int</span> i <span class="tok-op">=</span> <span class="tok-kw">blockDim</span>.x<span class="tok-op">*</span><span class="tok-kw">blockIdx</span>.x <span class="tok-op">+</span> <span class="tok-kw">threadIdx</span>.x;
 
@@ -164,7 +164,7 @@ Logit softcapping (`softcap_f32`): `dst = softcap * tanh(x / softcap)` elementwi
 
 Triangular solve (forward/back substitution) for batched small systems — used in some sampling/uncertainty paths. The README long-tail name `solve_tri` maps here; Metal `solve_tri.metal`/`tri.metal`, Vulkan `solve_tri.comp`, OpenCL `solve_tri.cl` are twins.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">solve_tri_f32_fast</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> A,
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">solve_tri_f32_fast</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> A,
                                           <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> B,
                                           <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> X,
                                           <span class="tok-kw">const</span> <span class="tok-type">uint3</span>  ne02,
@@ -200,7 +200,7 @@ Triangular solve (forward/back substitution) for batched small systems — used 
 
 Outer-product kernel (computes out-product pointers/accumulation). The README long-tail name `out-prod` maps here; Vulkan `out_prod.comp` is the twin.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_compute_out_prod_ptrs</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_compute_out_prod_ptrs</span>(
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> src0_d, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> src1_d, <span class="tok-type">float</span> <span class="tok-op">*</span> dst_d,
         <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">**</span> ptrs_a, <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">**</span> ptrs_b, <span class="tok-type">float</span> <span class="tok-op">**</span> ptrs_c,
         <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne2, <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne3,
@@ -236,7 +236,7 @@ Outer-product kernel (computes out-product pointers/accumulation). The README lo
 
 MoE expert-combine weighted reduction: reduces expert outputs with routing weights. The README long-tail name `moe-weighted-reduction` maps here (full 65-line file shown).
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">moe_weighted_reduction_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> experts,
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">moe_weighted_reduction_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> experts,
                                                   <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> expert_scale,
                                                   <span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> weights,
                                                   <span class="tok-type">float</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> dst,
@@ -321,7 +321,7 @@ See §LIN-12. `count-equal` (count of equal elements) supports MoE routing; `cro
 
 The split-KV attention combine: merges partial attention outputs (with their log-sum-exp values) from split-KV decode into a single output via LSE weighting. The flash-attention repo's `flash_fwd_combine.cu` is the analogous combine for FA. This is the `flash_attn_combine`-class kernel the README mentions.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">merge_attn_states_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">merge_attn_states_kernel</span>(
     output_t<span class="tok-op">*</span> output, <span class="tok-type">float</span><span class="tok-op">*</span> output_lse, <span class="tok-kw">const</span> scalar_t<span class="tok-op">*</span> prefix_output,
     <span class="tok-kw">const</span> <span class="tok-type">float</span><span class="tok-op">*</span> prefix_lse, <span class="tok-kw">const</span> scalar_t<span class="tok-op">*</span> suffix_output,
     <span class="tok-kw">const</span> <span class="tok-type">float</span><span class="tok-op">*</span> suffix_lse, <span class="tok-kw">const</span> uint num_tokens, <span class="tok-kw">const</span> uint num_heads,
@@ -383,7 +383,7 @@ TensorRT-LLM's decode attention (XQA) and FMHA v2 are largely precompiled/vendor
 
 The README long-tail name `get_rows_back` maps to this Vulkan shader (backward/scatter variant of get_rows). See §EMB-5 for the gather family.
 
-<code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
+<pre><code><span class="tok-type">void</span> <span class="tok-fn">main</span>() {
     <span class="tok-kw">const</span> uint col <span class="tok-op">=</span> gl_GlobalInvocationID.x;
 
     <span class="tok-kw">if</span> (col <span class="tok-op">>=</span> p.ne20) {
@@ -412,7 +412,7 @@ The README long-tail name `get_rows_back` maps to this Vulkan shader (backward/s
 
 Per README step 13, DRM_ACCEL / DRM_IOCTL_ACCEL accelerator-driver snippets (registration + dispatch + memory + fence + synchronization + capability + queue + runtime + test) are recorded as **driver** findings, not tensor-kernel findings, with canonical details in `drivers.md`. The Linux clone carries `drivers/accel/drm_accel.c` (the DRM accel subsystem core, copyright HabanaLabs) plus vendor accel drivers (`amdxdna`, `ethosu`, `habanalabs`, `ivpu`, `qaic`, `rocket`). This row records the driver-layer presence; the ioctl/dispatch/fence mechanics are canonical in `drivers.md` and not duplicated here.
 
-<code>
+<pre><code>
 <span class="tok-fn">DEFINE_XARRAY_ALLOC</span>(accel_minors_xa);
 
 <span class="tok-kw">static</span> <span class="tok-kw">const</span> <span class="tok-kw">struct</span> device_type accel_sysfs_device_minor <span class="tok-op">=</span> {

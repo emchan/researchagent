@@ -1,4 +1,4 @@
-# Table 3.1: The formula | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 3.1: The formula | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-02 | git: 2d19af04
 Lever,What moves it,Direction,Evidence
 tokens per attempt,"Context discipline, KV reuse, retrieval vs stuffing",↓ with caching + summarization,Price source cache-read tiers
 attempts per solution,"Retry policy, crash-dump replay, partial-credit grading",↓ with replay/recovery (agentic ch. 40),[not-checked] per task class

@@ -7,7 +7,7 @@ Canonical row: [`kernels.md` § get_rows / embedding](docs/kernels.html). Token 
 
 Embedding gather: for each output row, copy the source row indexed by the token id. Four variants (quantized, kq, float, float-vec) handle different src/dst types. The same primitive serves token embeddings and KV-cache row gathering (§PAGED-4). The SYCL/OpenCL/WebGPU/Vulkan twins are inventory-equivalent.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_get_rows</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_get_rows</span>(
         <span class="tok-kw">const</span> <span class="tok-type">void</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> src0, <span class="tok-kw">const</span> <span class="tok-type">int32_t</span> <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> src1, dst_t <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> dst,
         <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne00, <span class="tok-com">/*const int64_t ne01, const int64_t ne02, const int64_t ne03,*/</span>
         <span class="tok-com">/*const int64_t ne10,*/</span> <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne11, <span class="tok-kw">const</span> <span class="tok-type">uint3</span> ne12_fdv, <span class="tok-com">/*const int64_t ne13,*/</span>
@@ -43,7 +43,7 @@ Embedding gather: for each output row, copy the source row indexed by the token 
 
 Scatter: write source rows into destination rows by index (the inverse of gather). `k_set_rows_quant` handles quantized destination (KV-cache insertion into a quantized cache). The WebGPU `set_rows.wgsl`/`set_rows_quant.wgsl`, OpenCL `set_rows.cl`, and Vulkan equivalents complete the family.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_set_rows_quant</span>(<span class="tok-kw">const</span> src_t <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> src0,
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">k_set_rows_quant</span>(<span class="tok-kw">const</span> src_t <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> src0,
                                         <span class="tok-kw">const</span> idx_t <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> src1,
                                         block_type <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> dst,
                                         <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> ne_total,
@@ -79,7 +79,7 @@ Scatter: write source rows into destination rows by index (the inverse of gather
 
 The diffusion timestep embedding (sinusoidal positional embedding for diffusion models): `dst[row, :] = sin/cos(timesteps[row] * freq)` with `max_period` controlling the frequency base. The README long-tail name `tsembd` maps to this kernel. The WebGPU `timestep_embedding.wgsl` is the twin.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">timestep_embedding_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> timesteps, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> nb1, <span class="tok-kw">const</span> <span class="tok-type">int</span> dim, <span class="tok-kw">const</span> <span class="tok-type">int</span> max_period) {
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">timestep_embedding_f32</span>(<span class="tok-kw">const</span> <span class="tok-type">float</span> <span class="tok-op">*</span> timesteps, <span class="tok-type">float</span> <span class="tok-op">*</span> dst, <span class="tok-kw">const</span> <span class="tok-type">int</span> nb1, <span class="tok-kw">const</span> <span class="tok-type">int</span> dim, <span class="tok-kw">const</span> <span class="tok-type">int</span> max_period) {
     <span class="tok-com">// blockIDx.y: idx of timesteps->ne[0]</span>
     <span class="tok-com">// blockIDx.x: idx of ((dim + 1) / 2) / BLOCK_SIZE</span>
     <span class="tok-type">int</span> i <span class="tok-op">=</span> <span class="tok-kw">blockIdx</span>.y;
@@ -115,7 +115,7 @@ The diffusion timestep embedding (sinusoidal positional embedding for diffusion 
 
 The README long-tail name `k_index_select_cat` is a real Triton kernel here: forward + backward index-select-concat (gather rows by index, concatenate). Used in attention/embedding paths. Recorded because the README lists this exact name.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">index_select_cat_fwd_kernel</span><span class="tok-op">(</span>
     output_ptr<span class="tok-op">,</span>  <span class="tok-com"># *Pointer* to output tensor.</span>
     source_ptr<span class="tok-op">,</span>  <span class="tok-com"># *Pointer* to source tensor.</span>
@@ -151,7 +151,7 @@ The README long-tail name `k_index_select_cat` is a real Triton kernel here: for
 
 Three backends carry the gather/scatter family. The Vulkan `get_rows_back.comp` (README long-tail `get_rows_back`) is the backward/scatter variant. kernels.md records these under get_rows/embedding.
 
-<code><span class="tok-kw">fn</span> <span class="tok-fn">copy_elements</span>(src_base<span class="tok-op">:</span> <span class="tok-type">u32</span>, dst_base<span class="tok-op">:</span> <span class="tok-type">u32</span>, offset<span class="tok-op">:</span> <span class="tok-type">u32</span>) {
+<pre><code><span class="tok-kw">fn</span> <span class="tok-fn">copy_elements</span>(src_base<span class="tok-op">:</span> <span class="tok-type">u32</span>, dst_base<span class="tok-op">:</span> <span class="tok-type">u32</span>, offset<span class="tok-op">:</span> <span class="tok-type">u32</span>) {
     dst[(dst_base <span class="tok-op">/</span> <span class="tok-num">4</span>) <span class="tok-op">+</span> offset] <span class="tok-op">=</span> src[(src_base <span class="tok-op">/</span> <span class="tok-num">4</span>) <span class="tok-op">+</span> offset];
 }
 <span class="tok-pre">#endif</span>

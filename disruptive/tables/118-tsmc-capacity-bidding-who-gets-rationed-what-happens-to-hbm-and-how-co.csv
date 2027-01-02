@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: a81e1bd4"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: 2d19af04"
 Quantity,Value,Source
 NVIDIA supply/capacity commitments,$390B (Oct 2026) vs $50.3B a year earlier,NVIDIA 10-Q via BitDepth
 TSMC customer prepayments,NT$234.23B (~$7.3B) end-Q2 2026,TSMC balance sheet via vlsi.kr

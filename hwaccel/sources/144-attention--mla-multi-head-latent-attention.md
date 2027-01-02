@@ -7,7 +7,7 @@ MLA (compressed latent KV, query/key transforms, absorbed vs non-absorbed forms)
 
 The host-side launcher for CUTLASS-based MLA decode on Blackwell: it validates input dtypes (`STD_TORCH_CHECK(false, "Unsupported input data type of MLA")` at L256) and dispatches to the CUTLASS MLA collective. The actual decode kernel lives in `csrc/attention/mla/cutlass_sm100_mla/` (CUTLASS collective mainloop; `not-checked`). The MLA latent-space GEMM (compressed KV) is the kernel-family evidence; the absorbed/non-absorbed form choice is model-side.
 
-<code><span class="tok-com">/*
+<pre><code><span class="tok-com">/*
 Copyright (c) 2025, NVIDIA CORPORATION.  All rights reserved.
 Copyright 2025 SGLang Team. All Rights Reserved.
 

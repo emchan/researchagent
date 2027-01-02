@@ -1,4 +1,4 @@
-# Table 13.2.1: | section: ch14 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 13.2.1: | section: ch14 | generated_at: 2027-01-02 | git: 2d19af04
 isagent topic,aihw source,What it provides
 memory-ordering / coherence models,../aihw/findings-qwen4-35b-a3b.html,x86-TSO vs weak (Arm/RISC-V/POWER) vs GPU relaxed models
 accelerator memory hierarchy,"../aihw/README.md, ../aihw/index.html",cache / LDS / HBM hierarchy context

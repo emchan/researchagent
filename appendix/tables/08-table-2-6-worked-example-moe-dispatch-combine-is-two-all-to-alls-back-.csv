@@ -1,4 +1,4 @@
-# Table 2.6: Worked example: MoE dispatch/combine is two all-to-alls back to back | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 2.6: Worked example: MoE dispatch/combine is two all-to-alls back to back | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-02 | git: 2d19af04
 Token,Origin rank,Chosen expert,Destination rank
 a,0,E2,1
 b,0,E4,2

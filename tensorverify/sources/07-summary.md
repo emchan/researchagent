@@ -25,7 +25,7 @@ This is the TensorLean kernel specification header: it imports the Tensor.* oper
 
 Code: This is the TensorLean kernel specification header: it imports the Tensor.* operator libra
 
-<code>import TensorLean    -- the Tensor.* operator library
+<pre><code>import TensorLean    -- the Tensor.* operator library
 -- H: the number of heads, head < H     (Figure , line )
 -- D, r: the head and rotary dimensions (Figure , line )
 abbrev Key    := Tensor ℝ [1, H, D]
@@ -191,7 +191,7 @@ This producer/consumer warp-pipeline skeleton shows the mbarrier wait/arrive pat
 
 Code: This producer/consumer warp-pipeline skeleton shows the mbarrier wait/arrive pattern betwe
 
-<code>// producer
+<pre><code>// producer
 
 for (int ptile = blockIdx.x;
      ptile < total_blocks;) {

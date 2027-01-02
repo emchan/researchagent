@@ -1,4 +1,4 @@
-"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-02 | git: a81e1bd4"
+"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-02 | git: 2d19af04"
 Question,Patterson,Vahdat,Keller/Tenstorrent
 Center of AI compute,Domain-specific (TPU) + open ISA (RISC-V) control plane,Fabric-first: network defines performance; TPU is one node type,Heterogeneous mesh of small cores; chiplets
 RISC-V role,Verifiable minimalism for control/ISA layer,Not a public focus,Core compute vehicle (Tensix)

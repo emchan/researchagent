@@ -7,7 +7,7 @@ Paged attention (block tables, KV append/insert, cache layout) is source-present
 
 The canonical paged-KV append: for each token, compute the (block, offset) from `slot_mapping`, then scatter K/V into the paged cache layout `[num_blocks, num_heads, head_size/x, block_size, x]` (K) and `[num_blocks, num_heads, head_size, block_size]` (V). The comment block in the signature documents the cache shapes in source. Sibling kernels in the same file: `reshape_and_cache_flash_kernel` (L336), `reshape_and_cache_flash_kernel_asym` (L428), `concat_and_cache_mla_kernel` (L492, §MLA), `convert_fp8_kernel` (L1263, §QUANT), `gather_and_maybe_dequant_cache_page` (L1392), `cp_gather_*` (L1600+).
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">reshape_and_cache_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">reshape_and_cache_kernel</span>(
     <span class="tok-kw">const</span> scalar_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> key,    <span class="tok-com">// [num_tokens, num_heads, head_size]</span>
     <span class="tok-kw">const</span> scalar_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> value,  <span class="tok-com">// [num_tokens, num_heads, head_size]</span>
     cache_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> key_cache,     <span class="tok-com">// [num_blocks, num_heads, head_size/x,</span>
@@ -43,7 +43,7 @@ The canonical paged-KV append: for each token, compute the (block, offset) from 
 
 A source-fused kernel: MLA key concatenation + RoPE + cache insertion in one launch (see §FUSE for the fusion analysis). The filename itself is not the evidence — the kernel body is: it applies rotary embedding to the MLA key part and writes the concat result into the cache. The non-fused chain (separate RoPE kernel + separate cache kernel) is the equivalent unfused baseline.
 
-<code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">concat_and_cache_mla_rope_fused_kernel</span>(
+<pre><code><span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">concat_and_cache_mla_rope_fused_kernel</span>(
     <span class="tok-kw">const</span> <span class="tok-type">int64_t</span><span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> positions,  <span class="tok-com">// [num_tokens]</span>
     qk_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> q_pe,        <span class="tok-com">// [num_tokens, num_q_heads, rot_dim]</span>
     qk_t<span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> k_pe,        <span class="tok-com">// [num_tokens, rot_dim]</span>

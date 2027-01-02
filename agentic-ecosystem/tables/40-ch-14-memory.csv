@@ -1,4 +1,4 @@
-# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-02 | git: a81e1bd4
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-02 | git: 2d19af04
 Level,Mechanism,Domain,Caveat
 Intra-socket,Hardware cache coherence (snoop/directory),One CPU package,Not a bottleneck; not what buyers negotiate
 Multi-socket,Infinity Fabric (AMD) / UPI (Intel),2 sockets (EPYC 9965 is 1P/2P),Numa effects still apply; bandwidth ≠ one socket's local bandwidth

@@ -598,8 +598,8 @@ not a formal taxonomy from a single paper):
 | 30 | AISLE, "12 of 12 OpenSSL vulnerabilities," 26 January 2026; OpenSSL Foundation release, 27 January 2026; B. Schneier, "AI Found Twelve New Vulnerabilities in OpenSSL," Schneier on Security, 18 February 2026. |
 | 31 | Industry compilations of legacy-system statistics: Keyhole Software, "Legacy System Statistics 2026," and Dreamfactory modernization statistics, 2026 (COBOL volume, FAA legacy-system counts, and federal maintenance shares). |
 | 32 | PandaStack, "Portable Firecracker Snapshots Across CPUs," technical report, 2026. |
-| 33 | ai-dynamo/snapshot, issue #543: checkpoint restore across differing CPU feature sets, 2026. https://github.com/ai-dynamo/snapshot/issues/543 |
-| 34 | OpenBLAS, issue #6029: misidentification of a newer x86-64 part as a legacy core type, 2026. https://github.com/OpenMathLib/OpenBLAS/issues/6029 |
+| 33 | ai-dynamo/snapshot, issue #543: checkpoint restore across differing CPU feature sets, 2026. <a href="https://github.com/ai-dynamo/snapshot/issues/543">https://github.com/ai-dynamo/snapshot/issues/543</a> |
+| 34 | OpenBLAS, issue #6029: misidentification of a newer x86-64 part as a legacy core type, 2026. <a href="https://github.com/OpenMathLib/OpenBLAS/issues/6029">https://github.com/OpenMathLib/OpenBLAS/issues/6029</a> |
 | 35 | GnuTLS, merge request !2199: CPUID/XCR0 feature-mask handling and unreachable vector paths, 2026. https://gitlab.com/gnutls/gnutls/-/merge_requests/2199 |
 | 36 | Linux microcode update issue #61: microcode update disabling a vector extension on some x86-64 parts, 2026. |
 | 37 | F. Solt, P. Jattke, and K. Razavi, "RemembERR: Leveraging Microprocessor Errata for Design Testing and Validation," MICRO 2022, pp. 1126–1143. |
@@ -612,7 +612,7 @@ not a formal taxonomy from a single paper):
 | 44 | Red Hat (2014). *Mitigating the shellshock vulnerability (CVE-2014-6271 and CVE-2014-7169)*, Knowledge Base article 1212303. access.redhat.com/articles/1212303 |
 | 45 | T. Ormandy (2014). *Incomplete fix for CVE-2014-6271 (CVE-2014-7169)*, oss-sec mailing list, 24 September 2014 |
 | 46 | NIST. *National Vulnerability Database* entries: CVE-2014-6271, CVE-2014-7169, CVE-2021-4440, CVE-2024-6387. nvd.nist.gov |
-| 47 | rePorter (2026). *Security Patch Backporting Feasibility Reporter* — open-source analysis harness; the §5.9 measurements come from its benchmark runs (December 2026). github.com/emchan/rePorter (MIT) |
+| 47 | rePorter (2026). *Security Patch Backporting Feasibility Reporter* — open-source analysis harness; the §5.9 measurements come from its benchmark runs (December 2026). <a href="https://github.com/emchan/rePorter">github.com/emchan/rePorter</a> (MIT) |
 </div>
 
 <div class="takeaways"><strong>Takeaways — the verification gap</strong>

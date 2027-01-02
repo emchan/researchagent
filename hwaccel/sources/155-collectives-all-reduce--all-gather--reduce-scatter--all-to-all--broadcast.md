@@ -7,7 +7,7 @@ Canonical doc: [`collectives.md`](docs/collectives.html) — this section cross-
 
 The NCCL Low-Latency (LL) protocol: each 8-byte payload word is paired with a 4-byte flag (`ncclLLFifoLine`), and `readLL` spin-waits on the flag via `ld.volatile.global.v4.u32` inline PTX. This flag-in-line protocol avoids a separate fence per message (the latency/bandwidth tradeoff is documented in `collectives.md`). The `readLLBeginAll`/`readLLFinish` batch variants reduce spin overhead. RCCL's `prims_ll.h` differs (see COLL-2).
 
-<code>  <span class="tok-kw">__device__</span> <span class="tok-type">uint64_t</span> <span class="tok-fn">readLL</span>(<span class="tok-type">int</span> offset, <span class="tok-type">int</span> i) {
+<pre><code>  <span class="tok-kw">__device__</span> <span class="tok-type">uint64_t</span> <span class="tok-fn">readLL</span>(<span class="tok-type">int</span> offset, <span class="tok-type">int</span> i) {
     <span class="tok-kw">union</span> ncclLLFifoLine<span class="tok-op">*</span> src <span class="tok-op">=</span> <span class="tok-fn">recvPtr</span>(i) <span class="tok-op">+</span> offset;
     <span class="tok-type">uint32_t</span> flag <span class="tok-op">=</span> <span class="tok-fn">recvFlag</span>(i);
     <span class="tok-type">uint32_t</span> data1, flag1, data2, flag2;
@@ -43,7 +43,7 @@ The NCCL Low-Latency (LL) protocol: each 8-byte payload word is paired with a 4-
 
 RCCL is AMD's ROCm fork of NCCL; its `prims_ll.h` differs from NCCL's (`diff -q` confirms divergence). The LL protocol structure is the same family, but ROCm-specific memory ordering/synchronization details differ. Recorded so the ROCm collectives row is source-backed; `collectives.md` carries the canonical comparison.
 
-<code>  }
+<pre><code>  }
 
   <span class="tok-kw">inline</span> <span class="tok-kw">__device__</span> <span class="tok-type">void</span> <span class="tok-fn">waitSend</span>(<span class="tok-type">int</span> nbytes) {
 <span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT) <span class="tok-op">&&</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_ENTRY)
@@ -79,7 +79,7 @@ RCCL is AMD's ROCm fork of NCCL; its `prims_ll.h` differs from NCCL's (`diff -q`
 
 MSCCL (Microsoft Collective Communication Library) ships hand-written ring/tree all-reduce device code: `runRing` (L15) implements the ring algorithm with chunked send/recv; `runTreeUpDown`/`runTreeSplit` (L103/L183) the tree variants. The `Primitives` template (`prims_ll.h` L9) mirrors NCCL's primitive abstraction. Recorded for the CUDA collectives row; `collectives.md` carries the canonical treatment.
 
-<code>  <span class="tok-kw">__device__</span> <span class="tok-kw">__forceinline__</span> <span class="tok-type">void</span> <span class="tok-fn">runRing</span>(ncclWorkElem <span class="tok-op">*</span>args) {
+<pre><code>  <span class="tok-kw">__device__</span> <span class="tok-kw">__forceinline__</span> <span class="tok-type">void</span> <span class="tok-fn">runRing</span>(ncclWorkElem <span class="tok-op">*</span>args) {
     <span class="tok-kw">const</span> <span class="tok-type">int</span> tid <span class="tok-op">=</span> <span class="tok-kw">threadIdx</span>.x;
     <span class="tok-kw">const</span> <span class="tok-type">int</span> nthreads <span class="tok-op">=</span> args<span class="tok-op">-></span>header.nWarps<span class="tok-op">*</span>WARP_SIZE;
     <span class="tok-kw">const</span> <span class="tok-type">int</span> bid <span class="tok-op">=</span> args<span class="tok-op">-></span>bid;
@@ -151,7 +151,7 @@ DeepEP's expert-parallel dispatch/combine kernels: `dispatch_impl` (templated on
 
 llama.cpp's custom intra-node all-reduce (the `GGML_CUDA_NCCL` feature switch in kernels.md gates an NCCL path; this file is the custom path). Two kernels: `ggml_cuda_ar_kernel` (reduce) and `ggml_cuda_ar_add_kernel` (add). Recorded for the CUDA collectives row; the RCCL/NCCL/oneCCL/XCCL/Gloo/MPI comparison lives in `collectives.md`.
 
-<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">ggml_cuda_ar_kernel</span>(
+<pre><code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">ggml_cuda_ar_kernel</span>(
         <span class="tok-kw">const</span> T_dst  <span class="tok-op">*</span>              sendbuf,
         T_dst        <span class="tok-op">*</span>              recvbuf,
         T_wire       <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> host_mine,

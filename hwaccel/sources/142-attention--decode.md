@@ -43,7 +43,7 @@ Octave decode: `decode_mfma` computes per-head attention with MFMA; `reduce_mfma
 
 SGLang ships Triton sparse-MLA kernels for DeepSeek-style latent attention: `triton_sparse_mla_decode.py` (decode wrapper, references tile-config helpers), `triton_sparse_mla_prefill.py` (three `@triton.jit` kernels at L54/L137/L208). The DSV4 directory (`kernels/ops/attention/dsv4/triton_sparse_decode/`) holds fused decode variants. This is the Triton-backend MLA evidence; the CUDA CUTLASS MLA is §MLA-1.
 
-<code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
+<pre><code><span class="tok-op">@</span>triton<span class="tok-op">.</span>jit
 <span class="tok-kw">def</span> <span class="tok-fn">_sparse_mla_prefill_kernel</span><span class="tok-op">(</span>
     q_ptr<span class="tok-op">,</span>
     kv_ptr<span class="tok-op">,</span>
@@ -92,7 +92,7 @@ The WebGPU backend splits decode attention into vec (per-row), blk (blocked), sp
 
 Vulkan decode attention is a two-phase shader pair (`flash_attn_decode_phase_1.comp`, `flash_attn_decode_phase_2.comp`): phase 1 computes per-workgroup partials (max/sum/acc over a KV slice), phase 2 reduces them. `local_size_x_id` specialization constants select workgroup size. The prefill counterpart (`flash_attn_prefill.comp`, ATT-10) and sparse variant (`flash_attn_sparse_compact.comp`, §SPARSE) complete the set.
 
-<code><span class="tok-pre">#version</span> <span class="tok-num">450</span>
+<pre><code><span class="tok-pre">#version</span> <span class="tok-num">450</span>
 
 <span class="tok-pre">#extension</span> GL_EXT_control_flow_attributes <span class="tok-op">:</span> enable
 <span class="tok-pre">#extension</span> GL_EXT_shader_16bit_storage <span class="tok-op">:</span> require
@@ -128,7 +128,7 @@ Vulkan decode attention is a two-phase shader pair (`flash_attn_decode_phase_1.c
 
 OpenCL decode attention with Q8_0-quantized KV cache (`flash_attn_q8_rows.cl`; the family includes `flash_attn_f32_q4_0.cl`, `flash_attn_f32_q8_0.cl`, `flash_attn_q8_rows.cl`). Quantized KV cache + decode attention is the source-present evidence for the "quantized KV" attention variant.
 
-<code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_fa_q8_rows_f16</span>(
+<pre><code>kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_fa_q8_rows_f16</span>(
         global <span class="tok-kw">const</span> <span class="tok-type">char</span> <span class="tok-op">*</span> src, ulong off_src, ulong nb1, ulong nb2,
         global <span class="tok-type">char</span> <span class="tok-op">*</span> dq, global <span class="tok-type">half</span> <span class="tok-op">*</span> dd,
         <span class="tok-type">int</span> ne0, <span class="tok-type">int</span> nrow, <span class="tok-type">int</span> nhead

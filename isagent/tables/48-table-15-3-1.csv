@@ -1,4 +1,4 @@
-# Table 15.3.1: | section: ch10 | generated_at: 2027-01-02 | git: a81e1bd4
+# Table 15.3.1: | section: ch10 | generated_at: 2027-01-02 | git: 2d19af04
 Concept,SPIR-V/Vulkan meaning,Notes
 Invocation,One shader/kernel lane instance,Similar to CUDA thread / SIMT lane.
 Workgroup,Group of invocations sharing workgroup memory,Similar to CUDA block / OpenCL work-group.
