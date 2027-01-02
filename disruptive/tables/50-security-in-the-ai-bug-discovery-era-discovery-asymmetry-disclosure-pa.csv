@@ -1,4 +1,4 @@
-"# Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications | section: deepdive-11-security-ai-bug-discovery-era | generated_at: 2027-01-02 | git: 2d19af04"
+"# Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications | section: deepdive-11-security-ai-bug-discovery-era | generated_at: 2027-01-02 | git: 6dbe348b"
 Quantity,Value,Source
 CodeRover-S repair rate (OSS-Fuzz),52.4% of 588 vulns,arXiv:2411.03346
 CodeRover-S plausible-patch follow-up,"73.3% (33/45), 12 confirmed",ACM DL 3786880

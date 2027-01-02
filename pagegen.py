@@ -387,6 +387,13 @@ def capture_scripts(raw):
 
 
 # ------------------------------------------------------------------ page shell
+
+# hand-authored SVG figures hard-code the LIGHT values of the theme vars as
+# text fills; map text[fill=...] back to the vars so figures follow dark mode
+# (light mode is unchanged because the light var values equal the hexes)
+THEME_SVG_CSS = ('text[fill="#17203a"]{fill:var(--ink)}'
+                 'text[fill="#4a5a7a"]{fill:var(--muted)}')
+
 SHELL_CSS = """__PAGE_CSS__"""
 
 
@@ -473,7 +480,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<style>{css}{extra_css}{TBL_CSS}{HILITE_CSS}{NARROW_CSS}</style>
+<style>{css}{extra_css}{TBL_CSS}{HILITE_CSS}{THEME_SVG_CSS}{NARROW_CSS}</style>
 </head>
 <body>
 <nav id="outline" aria-label="{html.escape(nav_title)}">

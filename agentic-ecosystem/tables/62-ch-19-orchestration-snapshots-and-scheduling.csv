@@ -1,4 +1,4 @@
-"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: 2d19af04"
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: 6dbe348b"
 Strategy,What it optimizes,Cost / risk,Where it shows up
 Prefix-hash / locality routing,"TTFT + prefill FLOPS on repeated prefixes (system prompts, repo context)",Hotspotting on popular prefixes; affinity fights load balancing,vLLM/SGLang-class prefix caching; gateway-level consistent hashing
 Session affinity (sticky routing),Simplicity; keeps whole session on one replica,Imbalance under fan-out; failover loses KV state,Most managed endpoints; least sophisticated but cheapest to run

@@ -1,4 +1,4 @@
-# Ch 29 — Scenarios | section: ch-27-scenarios | generated_at: 2027-01-02 | git: 2d19af04
+# Ch 29 — Scenarios | section: ch-27-scenarios | generated_at: 2027-01-02 | git: 6dbe348b
 Decision,Build into the plan,Avoid / stop,Rationale
 Capacity commitment,"estimate Shorter terms with delivery penalties and step-in rights; dual-vendor qualification (e.g., Rubin + Helios) before volume commitment","Multi-year prepayment for unreleased silicon (Kyber/NVL576 specs ""in flux""; no official 2026 spec sheet)",Survives bust and financing shock; costs a premium that is cheaper than stranded capacity
 Power and facilities,estimate Queue position acquisition (interconnection rights are appreciating assets in constrained markets: PJM capacity caps $325–333/MW-day),Assuming queue = power (ERCOT realization ~7% vs PJM ~49% — market-dependent),"Power, not chips, is the pacing item in several markets (Ch 12 research)"

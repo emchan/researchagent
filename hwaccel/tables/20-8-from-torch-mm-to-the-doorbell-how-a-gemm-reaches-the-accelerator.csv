@@ -1,4 +1,4 @@
-# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-02 | git: 2d19af04
+# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-02 | git: 6dbe348b
 Component,Typical magnitude,What determines it
 First launch (context init),10–15 ms,"driver/context setup, once per process"
 Launch API call (CPU),~2–2.6 µs stable,"runtime+driver path, no syscall (mapped pushbuffer)"

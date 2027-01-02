@@ -1,3 +1,3 @@
-# Table 14.1.5.1: | section: ch13 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 14.1.5.1: | section: ch13 | generated_at: 2027-01-02 | git: 6dbe348b
 Field,Bits,Meaning,Source (file + symbol/line)
 Data-driven encodings,16/24/32/48/64-bit instruction words per .ISA config,Xtensa instruction widths and formats are defined per-processor in the .ISA description; the disassembler is generated from it,"include/xtensa-isa.h + xtensa-isa-internal.h (data-driven API) [verified]; llvm/lib/Target/Xtensa/XtensaInstrFormats.td:32 XtensaInst24 bits, :43 RRR_Inst op0> [verified]"

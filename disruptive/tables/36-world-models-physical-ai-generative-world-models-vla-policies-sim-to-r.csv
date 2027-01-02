@@ -1,4 +1,4 @@
-"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-02 | git: 2d19af04"
+"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-02 | git: 6dbe348b"
 Quantity,Value,Source
 Genie scale,11B parameters; foundation world model; unsupervised from unlabelled internet video,arXiv:2402.15391
 DreamerV3 scope,single algorithm mastering diverse domains without per-domain tuning,arXiv:2301.04104

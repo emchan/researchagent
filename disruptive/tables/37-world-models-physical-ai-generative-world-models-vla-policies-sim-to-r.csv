@@ -1,4 +1,4 @@
-"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-02 | git: 2d19af04"
+"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-02 | git: 6dbe348b"
 #,Reference,Type,What it supports
 1,"GAIA-1: A Generative World Model for Autonomous Driving (Hu et al., Wayve, 2023) — https://arxiv.org/abs/2309.17080",arXiv,Generative world model for driving
 2,"GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving (Russell et al., 2025) — https://arxiv.org/abs/2503.20523",arXiv,Latent-diffusion multi-view/multi-agent world model

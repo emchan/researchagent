@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: 2d19af04"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: 6dbe348b"
 Company (founded),SC26 story,Grade
 Cerebras (2016),"Wafer-scale + extreme memory bandwidth, hard to copy; revenue +70% YoY with a healthy balance sheet; new disaggregated inference pitch — conventional GPUs prefill, Cerebras decodes for throughput per megawatt; big show presence + cloud partnerships",A- — clearest path to a durable niche
 NextSilicon (2017),"Reconfigurable accelerator adapting hardware to the application; Maverick-2 at Los Alamos, earlier at Sandia; a respectable-but-unpublished HPCG run; AI secondary",C+/B- — lab-to-commercial path still long

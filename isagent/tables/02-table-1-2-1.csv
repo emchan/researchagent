@@ -1,4 +1,4 @@
-# Table 1.2.1: | section: ch01 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 1.2.1: | section: ch01 | generated_at: 2027-01-02 | git: 6dbe348b
 Tag,Meaning
 verified,"Checked against a primary source (vendor spec, official docs, or the ISA's own reference manual) during this build; source URL recorded in the chapter."
 secondary,"Checked against a secondary source (vendor blog, news, wiki, third-party catalog) during this build."

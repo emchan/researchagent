@@ -1,4 +1,4 @@
-# Cross-Project Driver Sharing | section: cross-project-driver-sharing | generated_at: 2027-01-02 | git: 2d19af04
+# Cross-Project Driver Sharing | section: cross-project-driver-sharing | generated_at: 2027-01-02 | git: 6dbe348b
 Kernel Backend,Projects Sharing This Driver,Shared /dev Node Pattern
 /dev/nvidia*,"pytorch, vllm, cutlass, deep-ep, nccl, msccl, cuda-tile, megakernels, triton, tensorflow (API ref)",CUDA driver shared across all CUDA-using projects
 /dev/dri/card*,"llama-cpp, sglang, tvm, xformers, flash-attention, directml","DRM/KMS framebuffer, used by GPU-accelerated stacks"

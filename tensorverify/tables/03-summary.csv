@@ -1,4 +1,4 @@
-# Summary | section: summary | generated_at: 2027-01-02 | git: 2d19af04
+# Summary | section: summary | generated_at: 2027-01-02 | git: 6dbe348b
 #,Source,Language,What it shows
 1,"TensorLean paper, Listing (arXiv:2612.05654v1)",Lean 4,TensorLean kernel specification (operator library import + spec)
 2,TensorLean paper,Lean 4,Happens-before relation (inductive definition)

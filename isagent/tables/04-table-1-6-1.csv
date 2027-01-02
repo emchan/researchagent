@@ -1,4 +1,4 @@
-# Table 1.6.1: | section: ch01 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 1.6.1: | section: ch01 | generated_at: 2027-01-02 | git: 6dbe348b
 Family,Primary reference,Status
 x86-64,Intel SDMs + AVX-512 / AVX10 / APX specs; AMD APM + PPRs; instructionsets.com/x86/ catalog,verified catalog counts
 AArch64,Arm ARM (DDI 0487); instructionsets.com/arm/ catalog; QEMU arm target docs,verified catalog counts

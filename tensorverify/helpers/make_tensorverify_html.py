@@ -11,7 +11,8 @@ import pagegen as pg
 PAGE_CSS = r"""
 .backlink{margin:8px 0 12px}.backlink a{font-weight:600}
 :root{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;}
-@media (prefers-color-scheme: dark){:root{--bg:#f6f8fc;--panel:#ffffff;--panel2:#1e2740;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#d6deef;}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10152a;--panel:#242e4c;--panel2:#1e2740;--ink:#e8edf7;--muted:#9fb0c8;--accent:#5aa0ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#313d63;}}
+:root[data-theme="dark"]{--bg:#10152a;--panel:#242e4c;--panel2:#1e2740;--ink:#e8edf7;--muted:#9fb0c8;--accent:#5aa0ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#313d63;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;overflow-wrap:anywhere}
 a{color:var(--accent);overflow-wrap:anywhere}

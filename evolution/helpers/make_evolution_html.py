@@ -110,6 +110,14 @@ def mine_insights(text, layer):
 
 
 DIAGRAM_CSS = """
+/* Table 7.1 status chips (V verified / A announced / S speculative) */
+.st{display:inline-block;min-width:1.55em;text-align:center;font-size:.72rem;font-weight:700;
+  padding:.05em .45em;border-radius:5px;margin-left:.4em;vertical-align:middle;line-height:1.45;
+  background:color-mix(in srgb,currentColor 15%,transparent)}
+.st-v{color:#0e7a41}.st-a{color:#8a6d00}.st-s{color:#7a5ea8}
+.st-a.s-partial{color:#8a6d00}
+.st-na{background:none;color:#9aa7bf;font-weight:400;margin-left:0;min-width:0}
+
 #evolution-insights .evo-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 #evolution-insights .evo-fchip{font:inherit;font-size:.8rem;border:1px solid var(--line);
   border-radius:999px;padding:.2em .8em;cursor:pointer;background:var(--panel);color:var(--ink)}
@@ -306,6 +314,10 @@ the linked primary sources.</p>
                      controls_anchor="<header")
     out = os.path.join(BASE, f"evolution-{MODELNAME}-{DATE}.html")
     page = rc.linkify(page)  # bare URLs in text -> anchors (user report 2026-12-22)
+    # md table cells are HTML-escaped; restore the Table 7.1 status chips
+    # (<span class="st ...">) that the cell escaper turned into literal text
+    page = re.sub(r'&lt;span class=&quot;st st-([vas]|na)&quot;&gt;(.*?)&lt;/span&gt;',
+                  r'<span class="st st-\1">\2</span>', page)
     page = pg.linkify_visible(page)
     open(out, "w", encoding="utf-8").write(page)
     shutil.copyfile(out, os.path.join(BASE, "index.html"))

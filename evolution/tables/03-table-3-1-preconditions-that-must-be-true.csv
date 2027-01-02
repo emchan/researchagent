@@ -1,4 +1,4 @@
-# Table 3.1: Preconditions that must be true | section: chapter-3--memory-evolution-hbm-pooling-tiering | generated_at: 2027-01-02 | git: 2d19af04
+# Table 3.1: Preconditions that must be true | section: chapter-3--memory-evolution-hbm-pooling-tiering | generated_at: 2027-01-02 | git: 6dbe348b
 Path,Preconditions (what must be true),Status
 Pooled/disaggregated memory becomes mainstream,Memory prices stay high enough that pooling pays; large models dominate workloads so capacity > locality; CXL switch ecosystem reaches ≥2 vendors; latency budget tolerates +100s ns,speculative
 KV tiering becomes standard,Inference stacks treat KV as a managed object across HBM/DRAM/SSD; schedulers migrate KV by priority,announced

@@ -1,4 +1,4 @@
-# Table 2.5: Worked example: one tensor-parallel MLP on 2 ranks | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-02 | git: 2d19af04
+# Table 2.5: Worked example: one tensor-parallel MLP on 2 ranks | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-02 | git: 6dbe348b
 Rank,Owns (hidden slice),Local partial sum
 0,"h₀, h₁ = 1, 2 with weights 1, 2",1·1 + 2·2 = 5
 1,"h₂, h₃ = 3, 4 with weights 3, 4",3·3 + 4·4 = 25

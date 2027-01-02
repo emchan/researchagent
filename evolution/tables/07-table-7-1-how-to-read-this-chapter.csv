@@ -1,12 +1,12 @@
-# Table 7.1: How to read this chapter | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-02 | git: 2d19af04
+# Table 7.1: How to read this chapter | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-02 | git: 6dbe348b
 Path,Compute,Memory,Interconnect,Apps/agents,Ecosystem
-Quantization (FP8/FP4/INT8),Numerics in ISA/engines — V,KV capacity ×2–4 — V,—,Latency/cost wins — V,—
-RL post-training at scale,Rollout+train co-scheduling — A,Rollout KV residency — A,Rollout fan-out fabric — S,Reward/eval pipelines — A,—
-Kernel generation (Triton/Mojo-class),Portability lowers ISA switching cost — V,—,—,—,Opens multi-vendor supply — A
-World models / physical AI,Real-time inference envelopes — A,Scene-state memory — S,Sensor fusion bandwidth — S,Embodied apps — S,—
-Explainability / interpretability,On-chip probe hooks — S,—,—,Trust/compliance pull — V,Regulation — A
-AI safety sandbox escape / security,Isolation primitives (ISA/OS) — V,—,—,Runtime hardening — V,Standards — A
-AI finds bugs / sec of AI code,Formal methods enter toolchain — A,—,—,Verified contracts (tensorverify) — V,—
-Pooled memory mainstream,—,Prices stay high; large models dominate — S,Low-latency fabric — S,—,Supply-chain hedge — S
-Optical mainstream fabric,—,—,Huge transfer volumes; shoreline limits; multi-DC cooperation — A→S,—,Power/land scarcity — S
-Agentic racks,Many-small-sessions shape — V,Per-node memory — V,East-west fabric — A,Orchestration maturity — A,Power/land — A
+Quantization (FP8/FP4/INT8),Numerics in ISA/engines V,KV capacity ×2–4 V,—,Latency/cost wins V,—
+RL post-training at scale,Rollout+train co-scheduling A,Rollout KV residency A,Rollout fan-out fabric S,Reward/eval pipelines A,—
+Kernel generation (Triton/Mojo-class),Portability lowers ISA switching cost V,—,—,—,Opens multi-vendor supply A
+World models / physical AI,Real-time inference envelopes A,Scene-state memory S,Sensor fusion bandwidth S,Embodied apps S,—
+Explainability / interpretability,On-chip probe hooks S,—,—,Trust/compliance pull V,Regulation A
+AI safety sandbox escape / security,Isolation primitives (ISA/OS) V,—,—,Runtime hardening V,Standards A
+AI finds bugs / sec of AI code,Formal methods enter toolchain A,—,—,Verified contracts (tensorverify) V,—
+Pooled memory mainstream,—,Prices stay high; large models dominate S,Low-latency fabric S,—,Supply-chain hedge S
+Optical mainstream fabric,—,—,Volume surge; shoreline limits → multi-DC A→S,—,Power/land scarcity S
+Agentic racks,Many-small-sessions shape V,Per-node memory V,East-west fabric A,Orchestration maturity A,Power/land A

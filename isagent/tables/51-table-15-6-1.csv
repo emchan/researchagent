@@ -1,4 +1,4 @@
-# Table 15.6.1: | section: ch10 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 15.6.1: | section: ch10 | generated_at: 2027-01-02 | git: 6dbe348b
 Target,Verifiable?,Evidence / note
 SPIR-V module validity/structure,"Yes, mechanically checkable secondary",spirv-val enforces structural/spec validity rules (not full semantic correctness).
 SPIR-V/Vulkan memory model,Partly / formally modeled secondary,"The Vulkan Memory Model has formal work/publications and a spec model; this is the strongest formal foundation, but applies to memory-model behavior, not every driver."

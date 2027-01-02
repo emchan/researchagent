@@ -1,4 +1,4 @@
-# Table 6.1: Cache multipliers | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: 2d19af04
+# Table 6.1: Cache multipliers | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: 6dbe348b
 Provider,Cache read (hit),Cache write,Notes,Source & fetch date
 OpenAI (GPT-6.x text),0.05× standard input,30-min write 1.25×; 12-h write 2.5×,cached input = 5% of standard input,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
 "OpenAI (gpt-4o, legacy row)",1.25 $/M (0.5× its 2.50 $/M input),—,older-family cache semantics differ from GPT-6.x,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"

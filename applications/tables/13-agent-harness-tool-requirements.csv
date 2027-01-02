@@ -1,4 +1,4 @@
-# Agent + harness + tool requirements | section: agent-harness-tool-requirements | generated_at: 2027-01-02 | git: 2d19af04
+# Agent + harness + tool requirements | section: agent-harness-tool-requirements | generated_at: 2027-01-02 | git: 6dbe348b
 Layer,Record,Failure mode if omitted
 Model,name + version + provider + date,board scores become unattributable
 Harness,"name + version (mini-swe-agent, Codex CLI, Claude Code…)",76.8 vs 98.2 spreads misread as model quality

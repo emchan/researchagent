@@ -1,3 +1,3 @@
-# Table 14.1.3.1: | section: ch13 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 14.1.3.1: | section: ch13 | generated_at: 2027-01-02 | git: 6dbe348b
 Field,Bits,Meaning,Source (file + symbol/line)
 Fixed 32-bit,opcode[31:26] + operand fields,OpenRISC uses fixed 32-bit instructions; the top 6 bits are the major opcode,opcodes/or1k-opc.h:47 enum cgen_insn_type [verified]; opcodes/or1k-opc.c — [not-checked] line anchors; resolution path: read or1k-opc.c tables

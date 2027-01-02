@@ -1,4 +1,4 @@
-"# Crash dumps, record-and-replay, and state recovery for AI coding agents | section: agent-crash-dumps-replay-recovery | generated_at: 2027-01-02 | git: 2d19af04"
+"# Crash dumps, record-and-replay, and state recovery for AI coding agents | section: agent-crash-dumps-replay-recovery | generated_at: 2027-01-02 | git: 6dbe348b"
 System,What it saves / restores,Mechanism
 agentrr (ip174 / prhks),"every LLM call, tool call, clock read, RNG draw","record boundaries once, replay the deterministic glue offline, halt on divergence — ""rr / time-travel for agents"""
 Chronicle (ACL 2026 Realm),nondeterministic boundaries as immutable envelopes,"cut-point replay: serve a subset from record, run the complement live with new code → turns an incident into a CI regression test (23 µs/crossing, bit-stable)"

@@ -10,10 +10,12 @@ import pagegen as pg
 
 PAGE_CSS = r""".backlink{margin:8px 0 12px}.backlink a{font-weight:600}
 :root{
-  --bg:#f6f8fc; --panel:#ffffff; --panel2:#1e2740; --ink:#17203a; --muted:#4a5a7a;
+  --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
   --accent:#0b63d6; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#d6deef;
   --chip-reported:#2f6f4f; --chip-estimate:#7a5ea8; --chip-unverified:#8a5a2f;
 }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10152a;--panel:#242e4c;--panel2:#1e2740;--ink:#e8edf7;--muted:#9fb0c8;--accent:#5aa0ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#313d63;--chip-reported:#66d98a;--chip-estimate:#c9b1f7;--chip-unverified:#ff9a93;}}
+:root[data-theme="dark"]{--bg:#10152a;--panel:#242e4c;--panel2:#1e2740;--ink:#e8edf7;--muted:#9fb0c8;--accent:#5aa0ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#313d63;--chip-reported:#66d98a;--chip-estimate:#c9b1f7;--chip-unverified:#ff9a93;}
 @media (prefers-color-scheme: light){
   :root{ --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
     --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef; }

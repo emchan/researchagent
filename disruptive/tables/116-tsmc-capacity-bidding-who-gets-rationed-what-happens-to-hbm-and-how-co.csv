@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: 2d19af04"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-02 | git: 6dbe348b"
 Customer,Node placement,What the volume becomes,The real constraint
 Apple,N2 (>50% initial) + N3/N3E,"A20 (iPhone 18), M6 Mac",none — it sets the queue
 NVIDIA,"N4P → N3P → N2 (Feynman, reserved to 2028)","Blackwell, Rubin, networking silicon","CoWoS + HBM, not wafers"

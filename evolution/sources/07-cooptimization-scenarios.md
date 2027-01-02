@@ -9,16 +9,16 @@ statement at that layer; `—` means the layer is not a binding precondition. La
 
 | Path | Compute | Memory | Interconnect | Apps/agents | Ecosystem |
 |---|---|---|---|---|---|
-| Quantization (FP8/FP4/INT8) | Numerics in ISA/engines — V | KV capacity ×2–4 — V | — | Latency/cost wins — V | — |
-| RL post-training at scale | Rollout+train co-scheduling — A | Rollout KV residency — A | Rollout fan-out fabric — S | Reward/eval pipelines — A | — |
-| Kernel generation (Triton/Mojo-class) | Portability lowers ISA switching cost — V | — | — | — | Opens multi-vendor supply — A |
-| World models / physical AI | Real-time inference envelopes — A | Scene-state memory — S | Sensor fusion bandwidth — S | Embodied apps — S | — |
-| Explainability / interpretability | On-chip probe hooks — S | — | — | Trust/compliance pull — V | Regulation — A |
-| AI safety sandbox escape / security | Isolation primitives (ISA/OS) — V | — | — | Runtime hardening — V | Standards — A |
-| AI finds bugs / sec of AI code | Formal methods enter toolchain — A | — | — | Verified contracts (tensorverify) — V | — |
-| Pooled memory mainstream | — | **Prices stay high; large models dominate** — S | Low-latency fabric — S | — | Supply-chain hedge — S |
-| Optical mainstream fabric | — | — | **Huge transfer volumes; shoreline limits; multi-DC cooperation** — A→S | — | Power/land scarcity — S |
-| Agentic racks | Many-small-sessions shape — V | Per-node memory — V | East-west fabric — A | Orchestration maturity — A | Power/land — A |
+| Quantization (FP8/FP4/INT8) | Numerics in ISA/engines <span class="st st-v">V</span> | KV capacity ×2–4 <span class="st st-v">V</span> | <span class="st st-na">—</span> | Latency/cost wins <span class="st st-v">V</span> | <span class="st st-na">—</span> |
+| RL post-training at scale | Rollout+train co-scheduling <span class="st st-a">A</span> | Rollout KV residency <span class="st st-a">A</span> | Rollout fan-out fabric <span class="st st-s">S</span> | Reward/eval pipelines <span class="st st-a">A</span> | <span class="st st-na">—</span> |
+| Kernel generation (Triton/Mojo-class) | Portability lowers ISA switching cost <span class="st st-v">V</span> | <span class="st st-na">—</span> | <span class="st st-na">—</span> | <span class="st st-na">—</span> | Opens multi-vendor supply <span class="st st-a">A</span> |
+| World models / physical AI | Real-time inference envelopes <span class="st st-a">A</span> | Scene-state memory <span class="st st-s">S</span> | Sensor fusion bandwidth <span class="st st-s">S</span> | Embodied apps <span class="st st-s">S</span> | <span class="st st-na">—</span> |
+| Explainability / interpretability | On-chip probe hooks <span class="st st-s">S</span> | <span class="st st-na">—</span> | <span class="st st-na">—</span> | Trust/compliance pull <span class="st st-v">V</span> | Regulation <span class="st st-a">A</span> |
+| AI safety sandbox escape / security | Isolation primitives (ISA/OS) <span class="st st-v">V</span> | <span class="st st-na">—</span> | <span class="st st-na">—</span> | Runtime hardening <span class="st st-v">V</span> | Standards <span class="st st-a">A</span> |
+| AI finds bugs / sec of AI code | Formal methods enter toolchain <span class="st st-a">A</span> | <span class="st st-na">—</span> | <span class="st st-na">—</span> | Verified contracts (tensorverify) <span class="st st-v">V</span> | <span class="st st-na">—</span> |
+| Pooled memory mainstream | <span class="st st-na">—</span> | Prices stay high; large models dominate <span class="st st-s">S</span> | Low-latency fabric <span class="st st-s">S</span> | <span class="st st-na">—</span> | Supply-chain hedge <span class="st st-s">S</span> |
+| Optical mainstream fabric | <span class="st st-na">—</span> | <span class="st st-na">—</span> | Volume surge; shoreline limits → multi-DC <span class="st st-a">A→S</span> | <span class="st st-na">—</span> | Power/land scarcity <span class="st st-s">S</span> |
+| Agentic racks | Many-small-sessions shape <span class="st st-v">V</span> | Per-node memory <span class="st st-v">V</span> | East-west fabric <span class="st st-a">A</span> | Orchestration maturity <span class="st st-a">A</span> | Power/land <span class="st st-a">A</span> |
 
 ## Co-optimization pairs that unlock paths
 

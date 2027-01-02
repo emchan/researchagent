@@ -1,4 +1,4 @@
-# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: 2d19af04
+# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: 6dbe348b
 Tier,Players,Evidence
 Unified-memory SoC,"Apple (ANE+GPU+CPU, M4), Qualcomm (Hexagon+Adreno+Oryon), MediaTek (APU 790), Intel (Lunar Lake on-package LPDDR5X)",topic 18
 Datacenter superchip,"NVIDIA (Grace-Hopper/GB200 NVL72, Vera Rubin + LPU FFN offload), AMD (Instinct MI300/MI350 platforms), Google (TPU pods + OCS)",vendor ref-arch docs

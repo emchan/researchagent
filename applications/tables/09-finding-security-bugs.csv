@@ -1,4 +1,4 @@
-# Finding security bugs | section: security-bugs | generated_at: 2027-01-02 | git: 2d19af04
+# Finding security bugs | section: security-bugs | generated_at: 2027-01-02 | git: 6dbe348b
 Claim,Established by,NOT established by
 """suspicious code exists""","static analysis, LLM review, fuzzing triage",—
 """the bug is reachable""","reachability analysis, PoC in authorized sandbox",pattern matching alone

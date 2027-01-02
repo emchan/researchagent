@@ -1,4 +1,4 @@
-# Table 13.1.1: | section: ch14 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 13.1.1: | section: ch14 | generated_at: 2027-01-02 | git: 6dbe348b
 isagent topic,tensorverify source,What it provides
 AMD CDNA3 MFMA / CDNA5 WMMA,"../tensorverify/notes/mi300x-cdna3-isa.html, ../tensorverify/notes/cdna5-isa.html","verified V_MFMA_* / V_WMMA_* mnemonics, shape spaces, TDM/MWAIT/cluster barriers"
 Intel AMX (CPU matrix),../tensorverify/notes/intel-amx.html,AMX tile / TDPBSSD / TDPBF16PS

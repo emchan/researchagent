@@ -1,4 +1,4 @@
-# Summary table | section: summary-table | generated_at: 2027-01-02 | git: 2d19af04
+# Summary table | section: summary-table | generated_at: 2027-01-02 | git: 6dbe348b
 Project,Principal AI dependencies (declared),Source of embedded AI kernels/library,Backend evidence in findings.db
 pytorch,"CUTLASS, FlashAttention, Composable Kernel, AITER, NCCL, oneDNN, XNNPACK, cuDNN",vendored submodules + third_party/xpu.txt pin,"cuda×14, rocm×11, cpu×8, xpu×6"
 llama-cpp,"torch (CPU tooling), transformers, sentencepiece; ggml is self-contained","19 ggml-* backends, no external kernel dep","vulkan×20, opencl×15, amx×4, webgpu×3"

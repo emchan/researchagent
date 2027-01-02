@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: 2d19af04
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: 6dbe348b
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Artificial Hivemind,"Jiang, Chai, Li, …, Choi",NeurIPS 2025,Best Paper,arXiv,none found,none found,26K-query collective-behavior benchmark; argues evaluation must move from single agents to populations.
 Gated Attention for LLMs (Qwen),Qiu et al. (Qwen team),NeurIPS 2025,Best Paper,arXiv,none found (vendor-internal),Qwen models,Gated attention variant adopted in Qwen3 line; vendor primary = Qwen releases.

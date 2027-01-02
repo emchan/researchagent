@@ -4157,3 +4157,36 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   breaks (3 flagged:1 JS-concat string,2 unquoted-id false positives).
   Runtime browser checks: applications headings/outline/theme ✓,83 auto-links
   rendered ✓.
+- 2027-01-02 — defect wave4 (user "fix 1 & 2"): (1) **llm Evolution Timeline
+  unreadable in dark mode** — root cause was two-layered: the timeline SVG
+  hard-codes light-theme text fills (`#17203a`=`--ink`, `#4a5a7a`=`--muted`)
+  while its background follows `--panel2`; and every generator's dark block
+  was half-applied (only `--panel2`→#1e2740 changed; `--bg/--panel/--ink/
+  --muted/--line` stayed light), so dark mode = dark panels + dark text
+  everywhere (th, cards, chart-wrap, code, timeline). Additionally NO CSS
+  responded to the theme toggle's `data-theme` attr — dark only triggered
+  via OS preference. Fix: (a) pagegen `THEME_SVG_CSS` maps
+  `text[fill="#17203a|4a5a7a"]` → `var(--ink)|var(--muted)` for every page
+  (light-identical: the light var values equal the hexes); (b) full dark
+  palette in llm/aihw/applications/tensorverify replacing the broken media
+  block with dual selectors — `@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){…}}` + `:root[data-theme="dark"]{…}`
+  (bg #10152a, panel #242e4c, panel2 #1e2740, ink #e8edf7, muted #9fb0c8,
+  accent #5aa0ff, line #313d63, chips brightened) — so OS-dark, explicit
+  toggle, and light-override all work; (c) agentic-ecosystem had an INVERTED
+  default (dark panel2 by default) → light default + the same dual dark
+  blocks. Browser-verified on llm: light (bg #f6f8fc/ink #17203a/timeline
+  text #17203a — unchanged), dark (bg #10152a/ink #e8edf7/timeline text
+  #e8edf7, pre/th #1e2740); screenshot-confirmed readable. (2) **evolution
+  Table 7.1 "needs to look better"** — the co-optimization matrix had dense
+  cells ending in bare `— V/A/S` markers. Redesigned: status chips
+  (`<span class="st st-v|a|s|na">`) — color-coded badges (green V / amber A /
+  violet S, color-mix 15% tint bg) for V/A/S, dim gray `—` for non-binding
+  cells; two long bold outcome cells shortened without losing meaning
+  ("Volume surge; shoreline limits → multi-DC" keeps volumes+shoreline+
+  multi-DC). md table cells are HTML-escaped by pagegen, so the evolution
+  writer unescapes exactly the chip pattern before linkify. Verified:50
+  chips (10 V/12 A/9 S/19 na),0 escaped leftovers, computed styles correct
+  (inline-block, tints, radii),10 rows. Gates: check-html0 FAIL (64),
+  liquid0, leaked0/169, build_kb refs983 claims659 graph2210/2267 search407
+  (all stable vs prior commit), broken_links=[].

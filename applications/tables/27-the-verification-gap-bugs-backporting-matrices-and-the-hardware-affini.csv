@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-02 | git: 2d19af04"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-02 | git: 6dbe348b"
 Matrix dimension,What changes across rows,Example failure or evidence class,Minimum evidence
 CPU generation and stepping,"Microarchitecture, errata, supported ISA extensions, performance",Errata-specific and stepping-specific reproductions,Execution on the affected silicon
 ISA feature path,AVX2 vs AVX-512 vs AVX10; NEON vs SVE/SVE2; scalar vs RVV,"CPUID/XCR0 masking; IFUNC dispatch to unsupported routine [34, 35]",Forced-feature and native runs; feature-detection tests

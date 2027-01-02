@@ -1,4 +1,4 @@
-# Table 4.2.1: | section: ch04 | generated_at: 2027-01-02 | git: 2d19af04
+# Table 4.2.1: | section: ch04 | generated_at: 2027-01-02 | git: 6dbe348b
 Component,Representative instructions (AArch64),Notes
 S-int,ADD/SUB/MUL/SMUL?/UMUL?/SDIV/UDIV/NEG/MVN/AND/ORR/EOR/ORN/BIC/BEV?; LSE (LDADD/LDCLR/LDSET/LDEOR/STADD?/CAS/SWP/LDSPB?/LDAPR?); PAC (PACIA/PACDA/AUTIA?/AUTDA?/XPAC?/XAUT?); PAC 14; BTI 1; MTE (IRG/STG/STZG/ADDG?/...); MOPS (CPYF/CPYD/CPYE/SETF/SETD/SETE?); LSE atomics 20,—
 S-fp,FADD/FSUB/FMUL/FDIV/FSQRT/FMAX?/FMIN?/FMOV/FABS/FNEG/FSqrt?; VFP(Float) 43; FP16 (FEAT_FP16 15); BF16 (FEAT_BF16 4); FRINTTS 4; JSCVT 1,—

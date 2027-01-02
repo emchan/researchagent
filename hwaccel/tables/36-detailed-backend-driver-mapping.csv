@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: 2d19af04
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: 6dbe348b
 Interface,Projects,/dev Nodes,Key APIs
 xpuMalloc / xpmem,"deepspeed, diffusers, pytorch (via ipex)",/dev/xpu*,"xpmem_alloc, xpmem_free, xpu_get_device"
 Level Zero,"sycl-compiler, deepspeed","/dev/dri/card, /dev/intel-ipc","zeContextCreate, zeDeviceMemAlloc, zeUSMAlloc"

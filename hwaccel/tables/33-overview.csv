@@ -1,4 +1,4 @@
-# Overview | section: overview | generated_at: 2027-01-02 | git: 2d19af04
+# Overview | section: overview | generated_at: 2027-01-02 | git: 6dbe348b
 Project,Primary Kernel Backends,Key /dev Nodes & Interfaces,Notable Driver APIs,Tools
 pytorch,"cuda, rocm, metal, xpu, cpu, amx, ipex","/dev/nvidia, /dev/dri/card, /dev/kfd, /dev/hsa, /dev/xpu, /dev/intel-ipc","cudaMalloc, cudaMemAdvise, cudaMemPool, hipMalloc, hipMemImportFromShareableHandle, clGetPlatformIDs, clCreateContext, usm_allocator","nvidia-smi, rocm-smi, rocminfo, gpustat, xpu-smi"
 llama-cpp,"cuda, rocm, metal, vulkan, opencl, sycl, amx","/dev/nvidia, /dev/dri/card, /dev/vulkan, /dev/cl, /dev/sycl, /dev/intel-fpga","ggml-cuda, ggml-hip, ggml-metal, ggml-vulkan, ggml-opencl, ggml-sycl, ggml-amx","nvidia-smi, rocm-smi, rocminfo, vulkaninfo, clinfo, sycl-info"

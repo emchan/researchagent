@@ -1,4 +1,4 @@
-# Cross-Project Implications | section: cross-project | generated_at: 2027-01-02 | git: 2d19af04
+# Cross-Project Implications | section: cross-project | generated_at: 2027-01-02 | git: 6dbe348b
 Sibling repo,What it owns,What aihw supplies / consumes
 ../applications/README.md,"Concrete application domains + benchmarks: hardware design, coding agents, generated-kernel optimization, verification, reliability, deployment requirements.",aihw supplies hardware mechanisms + hardware targets; applications consumes them for domain fit and benchmark design.
 ../hwaccel/index.html,"AI hardware acceleration in real software repositories: kernel families per backend (GEMM, quantized matvec, attention, MoE/grouped GEMM, collectives), driver/device-node APIs, per-project findings (CUDA, ROCm/HIP, SYCL, Vulkan, XLA/TPU, Neuron, AMX/SME…), findings.db.","aihw explains why kernels take the shapes they do (tile shapes, memory hierarchy, coherence); hwaccel provides the empirical kernel evidence that validates those explanations."
