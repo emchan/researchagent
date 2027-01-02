@@ -1,4 +1,4 @@
-# Table 10.3.1: | section: ch11 | generated_at: 2027-01-01 | git: ae16af39
+# Table 10.3.1: | section: ch11 | generated_at: 2027-01-01 | git: a80fea6d
 Component,Hexagon HMX,Trainium TensorE,TPU MXU,Ascend Cube,SME,AMX
 int8 matmul,HMX not-checked,TensorE (LoadStationary),MXU,Cube 16x16x16,SME UMOPA,AMX TDPBSSD
 f16/bf16 matmul,HMX not-checked,TensorE,MXU,Cube,SME FMOPA,AMX TDPBF16PS

@@ -1,4 +1,4 @@
-# Table 12.2.1: | section: ch13 | generated_at: 2027-01-01 | git: ae16af39
+# Table 12.2.1: | section: ch13 | generated_at: 2027-01-01 | git: a80fea6d
 Target,TCG notes,Source
 x86_64,"TCG implements AVX-512, AMX (KVM guest enumeration; TCG TDPBSSD/TDPBF16PS execution not-checked), APX (freenode news, secondary)",QEMU docs / news
 aarch64,"TCG supports SVE/SME (sme=on, sve=on, max VL 2048, FEAT_SME/SME2/SME2p1/SME2p2, SME_B16B16, SME_FA64, SME_F16F16, SME_F64F64, SME_F8F16, SME_F8F32); ""SME is not supported by KVM at this time""",QEMU docs verified

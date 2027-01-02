@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: ae16af39
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: a80fea6d
 Segment,Inference / serving,Training / fine-tuning,Why
 Frontier labs,Mixed fleet: Rubin NVL144 (3.6 EF FP4/rack) + MI455X Helios (~2.9–3 EF FP4/rack) — dual-source by design,Own scale-up fabric (NVLink6 / Infinity class); Ironwood pods for Google-internal,GW-scale commitments force supplier diversification (Meta pattern)
 Big cloud providers,Own silicon first: Ironwood $12/chip-hr on-demand reported; Trainium3 2.52 PFLOPS MXFP8/4 reported; NVIDIA for elastic demand,"TPU pods to 9,216 chips; Trainium clusters",Custom silicon de-risks NVIDIA dependence and sets price floor

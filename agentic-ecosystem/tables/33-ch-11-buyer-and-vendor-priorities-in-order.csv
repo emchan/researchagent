@@ -1,4 +1,4 @@
-# Ch 11 — Buyer and vendor priorities in order | section: ch-9-buyer-and-vendor-priorities-in-order | generated_at: 2027-01-01 | git: ae16af39
+# Ch 11 — Buyer and vendor priorities in order | section: ch-9-buyer-and-vendor-priorities-in-order | generated_at: 2027-01-01 | git: a80fea6d
 Vendor,Top priority,Evidence anchor,Main risk,First test
 NVIDIA,Defend scale-up dominance through Rubin ramp; restore roadmap credibility,Vera Rubin NVL144 volume production 2026; reported spec cuts (HBM4 pin 11.7→9.6 Gbps; Rubin CPX slippage) reported/unverified,Buyer power bills → dual-sourcing (Meta pattern),Delivered MFU at customer sites vs roadmap
 AMD,Convert GW headlines into shipped racks and standing fleets,"Helios MI455X shipping end Q3 2026; OpenAI 6GW, Meta 6GW, Anthropic ≤2GW reported",Order book thinner than headlines unverified; software depth vs CUDA,Shipped-volume disclosure + third-party rack benchmarks

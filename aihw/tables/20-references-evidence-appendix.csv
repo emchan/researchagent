@@ -1,4 +1,4 @@
-# References + Evidence Appendix | section: references | generated_at: 2027-01-01 | git: ae16af39
+# References + Evidence Appendix | section: references | generated_at: 2027-01-01 | git: a80fea6d
 #,Document,URL,Access status (2026-12-08/09),Supports
 R1,"AMD ""CDNA5"" Instruction Set Architecture: Reference Guide (MI455X; 823–832 pp; July 2026; LLVM target gfx1250)",amd.com/…/amd-instinct-cdna5-instruction-set-architecture.pdf,"resolved — search returned live PDF content (TOC, cache hierarchy, workgroup clusters, async transfer counters ASYNCcnt/TENSORcnt)","CDNA5 matrix instructions, FP4/FP6/FP8 conversions, block-scaled matmul, Tensor Data Mover, wave64/wave32 behavior (§systolic-arrays, §coherence-matrix)"
 R2,"AMD CDNA3 (MI300X) ISA document (reported dated Aug 5, 2025 by third-party bibliography)",Expected pattern: amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/…,unverified — direct fetch timed out; exact URL not confirmed in this session,MI300X matrix-core semantics; cross-checked via tensorverify notes

@@ -1,4 +1,4 @@
-# Hardware-Failure & Acceptance Tools | section: acceptance-tools | generated_at: 2027-01-01 | git: ae16af39
+# Hardware-Failure & Acceptance Tools | section: acceptance-tools | generated_at: 2027-01-01 | git: a80fea6d
 Category,Tools,What it validates,Safety notes
 GPU memory / bandwidth,"nvbandwidth, rocm_bandwidth_test, gpu_burn, memtest86+, memtester, stressapptest, stress-ng","HBM bandwidth, PCIe/NVLink transfer rates, memory errors under load",Soak tests consume rack power; schedule off-peak
 Collectives,"NCCL Tests (all_reduce_perf, all_gather_perf, reduce_scatter_perf, alltoall_perf, sendrecv_perf), RCCL tests, nccl-tests","Bus bandwidth, algorithm choice (ring/tree/NVLS), correctness of reductions",Run full-mesh across all nodes; compare p50/p99

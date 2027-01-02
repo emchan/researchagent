@@ -1,4 +1,4 @@
-# Table 5.1: Preconditions that must be true | section: chapter-5--applications--agent-layer-evolution | generated_at: 2027-01-01 | git: ae16af39
+# Table 5.1: Preconditions that must be true | section: chapter-5--applications--agent-layer-evolution | generated_at: 2027-01-01 | git: a80fea6d
 Path,Preconditions,Status
 Agent runtimes become the dominant app shape,Tool-use reliability crosses a task-completion threshold; cost-per-task falls below human-alternative; standards for tool interfaces converge,announced
 Agentic racks scale,Per-node cost + network shape favor many small nodes; power/land availability; orchestration software matures,announced

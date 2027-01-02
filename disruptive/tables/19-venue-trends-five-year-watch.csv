@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: ae16af39
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: a80fea6d
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Shape Space Spectra,"Chang, Benchekroun, Chiaramonte, Chen, Grinspun",SIGGRAPH 2025,Best Paper,SIGGRAPH blog · arXiv,none found,none found,"Shape-space eigenanalysis; differentiable, discretization-agnostic."
 CAST: component-aligned 3D scene reconstruction from RGB,"Yao, Zhang, …, Yu (ShanghaiTech + Yingmou)",SIGGRAPH 2025,Best Paper,SIGGRAPH blog · arXiv · project,none found,none found,Single-image open-vocabulary 3D scene reconstruction.

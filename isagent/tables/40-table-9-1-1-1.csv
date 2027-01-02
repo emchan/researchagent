@@ -1,4 +1,4 @@
-# Table 9.1.1.1: | section: ch08 | generated_at: 2027-01-01 | git: ae16af39
+# Table 9.1.1.1: | section: ch08 | generated_at: 2027-01-01 | git: a80fea6d
 Field,Bits,Meaning,Source (file + symbol/line)
 Enc32 / Enc64,32-bit and 64-bit instruction words,AMDGPU uses Enc32 (SI/CI/VI...) and Enc64 (GFX9+) encoding classes; the opcode field position varies by encoding class and instruction category (SOP1/SOP2/SOPC/VOP1/VOP3/...),llvm/lib/Target/AMDGPU/SIInstrFormats.td:295-300 Enc32/Enc64 [verified]; per-category opcode fields in the VOP*/SOP*/BUF/DS/FLAT/MIMG .td files [verified present]
 Vendor machine-readable ISA,AMD GPU-Open ISA XML,AMD publishes machine-readable instruction/encoding XML for CDNA/RDNA — the authoritative encoding reference,https://gpuopen.com/machine-readable-isa/ [verified HTTP 200 on 2026-12-17]; also cited by tensorverify README

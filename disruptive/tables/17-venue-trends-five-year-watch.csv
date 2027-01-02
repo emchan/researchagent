@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: ae16af39
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: a80fea6d
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 FlashInfer: efficient customizable attention engine,"Ye, Lai, …, Chen, Kasikci, Krishnamurthy, Ceze",MLSys 2025,Outstanding Paper (Best Paper per CMU),CMU news · repo · arXiv,github.com/flashinfer-ai/flashinfer,none (library),Paper->production in <12 months; used across inference engines.
 The Hidden Bloat in Machine Learning Systems,"Zhang, Ali-Eldin Hassan",MLSys 2025,Outstanding Paper,MLSys awards,none found,none found,Negativa-ML debloating; up to 75% GPU-code reduction.

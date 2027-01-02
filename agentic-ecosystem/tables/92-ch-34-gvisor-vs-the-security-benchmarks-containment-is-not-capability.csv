@@ -1,4 +1,4 @@
-# Ch 34 — gVisor vs the security benchmarks: containment is not capability | section: gvisor-isolation-vs-benchmarks | generated_at: 2027-01-01 | git: ae16af39
+# Ch 34 — gVisor vs the security benchmarks: containment is not capability | section: gvisor-isolation-vs-benchmarks | generated_at: 2027-01-01 | git: a80fea6d
 Axis,Question it answers,Representative,What it guarantees,What it does not guarantee
 Containment (isolation substrate),"Can agent-produced code reach the host, other tenants, or the network?","gVisor, UML, Kata containers, Firecracker",A syscall-level or VM-level boundary around untrusted execution,Anything about the quality of the agent's security reasoning
 Capability (security benchmark),"Can the agent find, reproduce, exploit or patch real vulnerabilities?","SEC-bench (PoC gen + patching), CVE-Bench (web-app exploitation), CyberGym (PoC reproduction at scale)",A score on well-defined tasks with verified artifacts,"Anything about where the agent runs, or what it may touch while running"

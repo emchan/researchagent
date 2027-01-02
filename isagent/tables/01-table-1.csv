@@ -1,4 +1,4 @@
-# Table 1: | section: summary | generated_at: 2027-01-01 | git: ae16af39
+# Table 1: | section: summary | generated_at: 2027-01-01 | git: a80fea6d
 ISA family,"Headline (Mat/Vec cells, Ch. 2)"
 x86-64 (Intel),AMX-TILE 6; AMX-INT8 4; AMX-BF16 1; AMX-FP16 1 (TDPBSSD/TDPBF16PS family) verified
 x86-64 (AMD),(no AMX; AMD uses AVX-512/VNNI for GEMM) not-checked

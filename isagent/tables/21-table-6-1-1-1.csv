@@ -1,4 +1,4 @@
-# Table 6.1.1.1: | section: ch05 | generated_at: 2027-01-01 | git: ae16af39
+# Table 6.1.1.1: | section: ch05 | generated_at: 2027-01-01 | git: a80fea6d
 Field,Bits,Meaning,Source (file + symbol/line)
 Base 32-bit (RVI),opcode[6:0] rd[11:7] funct3[14:12] rs1[19:15] rs2[24:20] funct7[31:25],fixed-length base format; opcode selects LOAD/OP-IMM/AUIPC/OP-IMM-32 etc.; funct3+funct7 select the operation,"include/opcode/riscv-opc.h MATCH_/MASK_ macros (e.g. MASK_SLLI_RV32 = 0xfe00707f: opcode=0x13, funct3=001, rs2=0, funct7=0) [verified]; llvm/lib/Target/RISCV/RISCVInstrFormats.td:121 RISCVOpcode class [verified]"
 Compressed (RVC),16-bit: opcode[1:0] funct3[2:0] ...,16-bit compressed forms expand to base instructions; quad positions determine legality,opcodes/riscv-opc.c (compressed rows); LLVM RISCVInstrFormats.td — [not-checked] line anchors; resolution path: grep C_ rows in riscv-opc.c

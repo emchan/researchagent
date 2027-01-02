@@ -1,4 +1,4 @@
-# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: ae16af39
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: a80fea6d
 Provider,Named customer / partner,Deployment,Implied agent workload
 AMD (silicon) via deployment partners,"OpenAI (6GW), Meta (6GW custom MI450), Anthropic (≤2GW)",Helios racks (72× MI455X + 18 Venice EPYC; 31TB HBM4/rack) online from H2 2026; shipments began end Q3 2026,Frontier training bursts + large-scale serving
 Google Cloud,Internal + external tenants (Ironwood pods),"7th-gen TPU pods to 9,216 chips; $12/chip-hr on-demand (us-central1)",Gemini-class serving; batch research agents

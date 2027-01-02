@@ -1,4 +1,4 @@
-# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: ae16af39
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: a80fea6d
 Workload family,Typical session,Token pattern,Dominant resource,Latency sensitivity
 Coding agent (IDE/terminal harness),Minutes–hours; dozens–hundreds of tool calls per task; context re-sent or cached across turns,"Large input (repo files, diffs, test output), moderate output; highly repetitive prefill across turns → prefix-cache friendly (estimate)",Accelerator HBM capacity for KV + host CPU/RAM for sandboxes (Design C/E); prefill compute bursts,TTFT matters per turn; total task wall-clock usually dominates UX (estimate)
 Deep-research swarm (fan-out subagents),Minutes–hours wall clock; N parallel subagents merging into one report,"Very large aggregate input (sources), moderate output per subagent; fan-out multiplies concurrent KV demand ~N×",Aggregate prefill throughput + scale-out network; HBM pool across many sessions,Swarm wall-clock matters; individual subagent latency less so (estimate)

@@ -1,4 +1,4 @@
-# Table 4.1.1: | section: ch04 | generated_at: 2027-01-01 | git: ae16af39
+# Table 4.1.1: | section: ch04 | generated_at: 2027-01-01 | git: a80fea6d
 Feature,Architecture version,Instruction count (catalog),Notes
 Base (AArch64),ARMv8.0,Base 159; Base(Atomic) 19; Base(System) 4,A64 base integer/FP
 Advanced SIMD (NEON),ARMv8.0,NEON(SIMD) 211,fixed 128-bit SIMD

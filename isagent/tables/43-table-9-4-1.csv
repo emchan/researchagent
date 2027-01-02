@@ -1,4 +1,4 @@
-# Table 9.4.1: | section: ch09 | generated_at: 2027-01-01 | git: ae16af39
+# Table 9.4.1: | section: ch09 | generated_at: 2027-01-01 | git: a80fea6d
 Component,Intel DPAS,NVIDIA mma/wgmma,AMD MFMA/WMMA,Arm SME,Apple simdgroup_matrix
 int8 dot,DPAS (int8),mma.sync s8,MFMA/WMMA I8,SME UMOPA,not-checked
 f16/bf16 matmul,DPAS (f16/bf16),mma/wgmma,MFMA/WMMA,SME FMOPA,simdgroup_matrix not-checked

@@ -1,4 +1,4 @@
-# Ch 11 — Buyer and vendor priorities in order | section: ch-9-buyer-and-vendor-priorities-in-order | generated_at: 2027-01-01 | git: ae16af39
+# Ch 11 — Buyer and vendor priorities in order | section: ch-9-buyer-and-vendor-priorities-in-order | generated_at: 2027-01-01 | git: a80fea6d
 #,Priority,Why now,When,Test of success
 1,Secure power and grid position,ERCOT queue ~420–474 GW requested vs ~37 GW approved / ~9 GW energized reported; PJM capacity at $325–333/MW-day caps,Immediately; queues move in years,Contracted MW with delivery dates; time-to-energize per MW
 2,Lock memory (HBM) allocations,HBM4 commercial ramp (Samsung Feb 2026); SK Hynix ~50–62% share concentration reported,Next procurement cycle,Allocated GB per accelerator; substitution plan if rationed

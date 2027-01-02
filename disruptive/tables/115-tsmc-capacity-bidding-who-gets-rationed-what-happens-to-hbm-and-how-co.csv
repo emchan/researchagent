@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: ae16af39"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: a80fea6d"
 Customer,2026 CoWoS (est.),2027 CoWoS (est.),Notes
 NVIDIA,~53–60% (~595–780k wafers),~45–49% (987k–1.222M),Blackwell/Rubin; largest but declining share
 Broadcom,~15–22% (~150–300k),~484k,"Custom ASICs: Google TPU ~90k, Meta ~50k, OpenAI ~10k (2026)"
