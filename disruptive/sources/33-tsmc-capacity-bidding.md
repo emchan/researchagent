@@ -131,6 +131,21 @@ The N2 split (2026–27 estimates): Apple 50–55%, AMD 12–15%, Qualcomm 6–8
 
 **The verdict.** The lead node is not rationed by loyalty; it is rationed by balance-sheet credibility and multiyear roadmaps — a list that gets shorter every quarter. Hyperscalers have bought their way in through ASIC partners, AMD has bought a credible #2 position at a ~13× discount to NVIDIA's commitments, and a pure GPU challenger cannot assemble all four layers at NVIDIA scale before 2028.
 
+## SC26 scorecard: the alt-accelerators grade their niches
+
+The Register's SC26 wrap (2027-01-01) grades four long-running challengers on one question — can they build a durable niche by the end of 2027, or remain science projects? The framing matters: none of them claims to replace the general-purpose accelerator. The pitches are narrower (certain scientific codes, certain inference patterns, certain efficiency targets), while NVIDIA and AMD "will sell every unit they can produce over the next year (probably two)."
+
+| Company (founded) | SC26 story | Grade |
+|---|---|---|
+| **Cerebras** (2016) | Wafer-scale + extreme memory bandwidth, hard to copy; revenue +70% YoY with a healthy balance sheet; new **disaggregated inference** pitch — conventional GPUs prefill, Cerebras decodes for throughput per megawatt; big show presence + cloud partnerships | **A-** — clearest path to a durable niche |
+| **NextSilicon** (2017) | Reconfigurable accelerator adapting hardware to the application; Maverick-2 at Los Alamos, earlier at Sandia; a respectable-but-unpublished HPCG run; AI secondary | **C+/B-** — lab-to-commercial path still long |
+| **SambaNova** (2017) | Reconfigurable dataflow units paired with conventional GPUs for disaggregated inference; SC26 air-cooled setup with Intel D-series cards doing prefill and SN50 doing decode — the brownfield pitch (no liquid-cooling retrofit); academic + paying enterprise users | **C** — coherent story for constrained sites, early on volume |
+| **Inspire Semiconductor** (2020) | Dense RISC-V array for HPC with native FP64 and an open software path; Thunderbird taped out and in validation, fuller version expected May 2027 | **Incomplete** — silicon timeline puts volume after the window |
+
+**Structural supports for the niches:** AI-assisted coding tools are lowering — not erasing — the CUDA porting barrier; national labs are willing to try new architectures; inference splitting (prefill/decode) lets a specialist be good at exactly one part; and air-cooled/open-software pitches land at sites that refuse another liquid-cooled rack.
+
+**Read against ch33's contender analysis:** the scorecard confirms the supply-side verdict from the conference floor — nobody at SC26 is bidding for NVIDIA-scale CoWoS or HBM. The viable challengers sidestep the four scarce layers instead: Cerebras and SambaNova split the workload (decode or prefill only), SambaNova piggybacks on Intel's air-cooled cards, NextSilicon and Inspire target national-lab/HPC niches where a single-node or FP64-open story suffices. Verdict: no large share of the accelerator market in the next twelve months — but "everything runs on the same GPU" is being tested at the edges, some workloads now have a second or third option worth measuring, and a few of the long-runners may hold a durable foothold going into 2028.
+
 ## The concentration risk, in three layers
 
 1. **Leading-edge logic:** TSMC ~74–75% of pure-play foundry revenue (record 74% in Q3 2026, $46.7B of $62.3B; the Q4 2025 TSMC–Samsung gap was 63.2 points, the largest on record) and **>90% of advanced chips (<5nm) produced in Taiwan** — with TSMC "effectively setting process standards and prices." By foundry *location* Taiwan is ~21% of global capacity (falling to ~19% by 2031), but Taiwanese firms hold ~70% of the *open* foundry market — the concentration is in who designs the leading edge, not just where wafers run.
@@ -193,6 +208,7 @@ The Arizona/Kumamoto/Dresden builds (TSMC's $265B US commitment; fifth US fab gr
 | Broadcom secured supply | AI revenue $115B in2027 (2×), $230B line-of-sight2028; Anthropic3.5GW TPU +5GW TPU8i; OpenAI Jalapeno1.3GW | Broadcom Q3'26 call; Tom's Hardware |
 | HBM demand2027 | NVIDIA ~37–43%, Google ~31–36%, AMD ~12–13% — top3 ≈85% of supply | Morgan Stanley/Omdia/market tracker (Nov–Dec2026) |
 | Prepayment firepower | NVIDIA $390B chain commitments vs AMD $29–30B purchase commitments (~13×) | NVIDIA10-Q; AMD Citi TMT transcript |
+| SC26 alt-accelerator grades | Cerebras A-, NextSilicon C+/B-, SambaNova C, Inspire Semiconductor Incomplete (durable niche by end-2027) | The Register,2027-01-01 |
 
 ## Cross-links to sibling subprojects
 
@@ -293,6 +309,7 @@ Allocation and price figures are analyst and trade estimates (Morgan Stanley, DI
 | 62 | NVIDIA's HBM share to fall below50% (MK Business,2026-12-27, Omdia) — https://www.mk.co.kr/en/business/12243709 | aggregation | Omdia: NVIDIA71%(2025)→57%(2026)→43%(2027); ASIC demand growth |
 | 63 | The Memory Wall: HBM and the AI Buildout (Stack & State,2026-09-23, upd.2026-12-23) — https://www.stackandstate.com/articles/memory-wall-hbm-ai-buildout/ | analysis | Micron29 SCAs take-or-pay through2030 (~$100B min-price RPO); Morgan Stanley2027 split37/36/12 |
 | 64 | NVIDIA's weakening dominance to benefit Samsung (Korea Times,2026-11-16) — https://www.koreatimes.co.kr/business/tech-science/20261116/nvidias-weakening-ai-chip-dominance-to-benefit-samsung-analysts | press | KB/Macquarie/JPMorgan HBM mixes; Samsung-AMD preferred-HBM4 MOU |
+| 65 | The rise of the alt AI accelerators (SC26 wrap; The Register,2027-01-01) — https://www.theregister.com/hpc/2027/01/01/the-rise-of-the-alt-ai-accelerators/5313280 | press | four-company grade card (Cerebras A- …); disaggregated-inference niches; CUDA-barrier easing |
 
 ### Paywalled
 
@@ -300,6 +317,6 @@ Allocation and price figures are analyst and trade estimates (Morgan Stanley, DI
 
 | # | Reference | Type | What it supports |
 |---|---|---|---|
-| 65 | Apple-TSMC: The Partnership That Built Modern Semiconductors (SemiAnalysis,2026-01-08) — https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built | analysis (subscription) | two anchor tenants; NVIDIA N2 share →48%; node-behind economics |
-| 66 | The Reordering To AI/HPC: TSMC's2026 Outlook (The Diligence Stack,2026-01-20) — https://www.thediligencestack.com/p/the-reordering-to-aihpc-tsmcs-2026 | analysis (subscription) | Bajarin model: NVDA $33B/22%, Apple $27B/18%; Broadcom →4th |
-| 67 | The Great AI Silicon Shortage (SemiAnalysis,2026-03-12) — https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage | analysis (subscription) | AMD on N3/MI400 XCD on N2; tightness worsens into2027 |
+| 66 | Apple-TSMC: The Partnership That Built Modern Semiconductors (SemiAnalysis,2026-01-08) — https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built | analysis (subscription) | two anchor tenants; NVIDIA N2 share →48%; node-behind economics |
+| 67 | The Reordering To AI/HPC: TSMC's2026 Outlook (The Diligence Stack,2026-01-20) — https://www.thediligencestack.com/p/the-reordering-to-aihpc-tsmcs-2026 | analysis (subscription) | Bajarin model: NVDA $33B/22%, Apple $27B/18%; Broadcom →4th |
+| 68 | The Great AI Silicon Shortage (SemiAnalysis,2026-03-12) — https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage | analysis (subscription) | AMD on N3/MI400 XCD on N2; tightness worsens into2027 |

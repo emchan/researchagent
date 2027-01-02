@@ -1,4 +1,4 @@
-# Table 10.2.1: | section: ch11 | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 10.2.1: | section: ch11 | generated_at: 2027-01-01 | git: 302536be
 Family,Vendor,Matrix path,QEMU,Documentation status
 Ethos-U (Ethos-U55/U65),Arm,command stream / micro-kernels (NPU command streamer),none,not-checked (Arm Ethos-U tech docs)
 XDNA / AIE,AMD,AIE tile array (scalar + vector + matrix),none,not-checked (AMD XDNA / Vitis AI docs)

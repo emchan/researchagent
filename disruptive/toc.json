@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "91e8fbf9",
+ "git": "302536be",
  "chapters": [
   {
    "id": "top-trends",
@@ -1982,6 +1982,11 @@
      "level": 3,
      "text": "Could an NVIDIA contender get enough supply?",
      "id": "could-an-nvidia-contender-get-enough-supply"
+    },
+    {
+     "level": 3,
+     "text": "SC26 scorecard: the alt-accelerators grade their niches",
+     "id": "sc26-scorecard-the-alt-accelerators-grade-their-niches"
     },
     {
      "level": 3,

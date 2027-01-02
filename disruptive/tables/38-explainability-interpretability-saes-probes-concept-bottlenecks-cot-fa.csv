@@ -1,4 +1,4 @@
-"# Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness | section: deepdive-05-explainability-interpretability | generated_at: 2027-01-01 | git: 91e8fbf9"
+"# Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness | section: deepdive-05-explainability-interpretability | generated_at: 2027-01-01 | git: 302536be"
 Quantity,Value,Source
 Polysemanticity mechanism,superposition stores >1 concept/dimension,arXiv:2209.10652
 SAE feature recovery,overcomplete sparse bottleneck → monosemantic features,arXiv:2309.08600

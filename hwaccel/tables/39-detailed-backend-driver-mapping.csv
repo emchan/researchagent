@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 91e8fbf9
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 302536be
 Interface,Projects,/dev Nodes,Key APIs
 OpenCL platform,"tensorflow, llama-cpp, directml (reference), tvm","/dev/cl, /dev/dri/card","clGetPlatformIDs, clGetDeviceIDs, clCreateContext"
 OpenCL kernels,"flash-attention, sglang (fallback)",/dev/cl*,"clCreateKernel, clBuildProgram, clEnqueueNDRangeKernel"

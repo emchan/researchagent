@@ -1,4 +1,4 @@
-# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 91e8fbf9
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 302536be
 Lab,Revenue / compute signal,Commitments,Notes
 OpenAI,Not verified in this pass (revenue figures out of scope),6GW AMD GPU deployment (announced 2025-10-06); Helios racks from H2 2026 via deployment partners,Multi-vendor posture: AMD + Microsoft/NVIDIA; announced capacity ≠ energized capacity
 Meta,Capex guidance up to $145B for 2026 (Fortune) reported,6GW custom MI450; dual-source NVIDIA,The dual-source template; custom silicon commitment at GW scale

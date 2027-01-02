@@ -1,4 +1,4 @@
-"# Ch 36 — Agent harnesses, subagents, and swarms | section: agent-harnesses-subagents-swarms | generated_at: 2027-01-01 | git: 91e8fbf9"
+"# Ch 36 — Agent harnesses, subagents, and swarms | section: agent-harnesses-subagents-swarms | generated_at: 2027-01-01 | git: 302536be"
 Pattern,Control flow,Systems analogue,Token cost vs one agent,Best fit
 Sequential pipeline,"fixed order, stage artifacts",make / build stages,1× per stage,deterministic transforms
 Parallel fan-out,dispatcher + merge,fork() + wait(),~1× per branch,"breadth-first research, batch analysis"

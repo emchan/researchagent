@@ -1,4 +1,4 @@
-# lean_kernel_verify (Meta) — README code samples | section: lean-kernel-verify-meta-readme-code-samples | generated_at: 2027-01-01 | git: 91e8fbf9
+# lean_kernel_verify (Meta) — README code samples | section: lean-kernel-verify-meta-readme-code-samples | generated_at: 2027-01-01 | git: 302536be
 Area,Form,Meaning / notes
 Language basics,def f (x : T) : U := e,definition (computational content; may be evaluated by #eval)
 theorem t : P := proof / lemma,a proof of proposition P (theorem and lemma are the same kernel object)

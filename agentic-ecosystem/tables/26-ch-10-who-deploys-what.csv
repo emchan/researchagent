@@ -1,4 +1,4 @@
-# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 91e8fbf9
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 302536be
 Operator,Agent pattern,Hardware posture,Confidence
 OpenAI,Frontier training + serving; agent products at scale,6GW AMD GPU deployment (announced 2025-10-06); Helios racks online through deployment partners from H2 2026; plus Microsoft/NVIDIA footprint,reported (newsroom.amd.com; datacenterdynamics.com)
 Meta,Llama-class training + product agents (Muse/Instinct — blocked by some banks),6GW custom MI450 commitment; dual-source with NVIDIA,reported

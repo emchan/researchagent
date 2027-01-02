@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 91e8fbf9
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 302536be
 Accelerator,Reported status,Memory,Compute / bandwidth (reported),Interconnect / scale,Pricing signal
 Google TPU Ironwood (TPU7x),"reported — GA pricing published; two liquid-cooled sizes (256 and 9,216-chip configs, datacenterdynamics)",192 GiB HBM/chip,"2,307 TFLOPS BF16 / 4,614 TFLOPS FP8; ~7.37 TB/s; 4× 256×256 MXU (IEEE Micro arXiv 2606.15870)","6 ICI links @200 GB/s; pods to 9,216 chips (~1,769 TB HBM/pod, arithmetic estimate)",$12.00 on-demand / $8.40 1-yr / $5.40 3-yr per chip-hr us-central1 reported (cloud.google.com)
 AWS Trainium3,reported — specs via builder.aws.com / acecloud.ai,144 GB HBM3e,2.52 PFLOPS MXFP8/MXFP4; 4.9 TB/s,NeuronLink within UltraServer-class instances (details beyond snapshot: unverified),Instance-based EC2 pricing; per-chip-hr not confirmed here unverified

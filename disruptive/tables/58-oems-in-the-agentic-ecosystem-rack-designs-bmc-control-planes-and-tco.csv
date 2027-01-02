@@ -1,4 +1,4 @@
-"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: 91e8fbf9"
+"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: 302536be"
 Role,Players,Notes
 OEM BMC planes,Dell iDRAC9/10 + OpenManage; HPE iLO 6/7 + OneView; Lenovo XCC + XClarity; Supermicro BMC + IPMI/Redfish,Redfish-uniform query layer
 Standard body,"DMTF (Redfish DSP2046, v1.25.0 Sept 2026); SNIA/ OCP for rack specs",redfish.dmtf.org

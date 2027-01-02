@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 91e8fbf9
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 302536be
 Framework Layer,Kernel Component,AI Projects Consumed / Provided,Notes
 Compute Acceleration framework,drivers/accel/ (DRM_ACCEL),all AI accelerator drivers,"Provides shared allocator, scheduler, GEM/shmem, FW loader, fault isolation"
 AMD AI Engine,"drivers/accel/amdxdna/ (DRM_ACCEL_AMDXDNA, module amdxdna)","sglang, vllm (via DeepEP/DeepGEMM), deepspeed, pytorch (ROCm/ROCm-NPU)","NPU integrated into AMD client CPUs (Ryzen AI series, e.g. Strix Point, Gorgon Point); selected for ML workloads"

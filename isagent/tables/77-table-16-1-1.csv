@@ -1,4 +1,4 @@
-# Table 16.1.1: | section: ch15 | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 16.1.1: | section: ch15 | generated_at: 2027-01-01 | git: 302536be
 Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
 MOVAPS / MOVAPD / MOVDQA vector moves,— see detailed docs (VEX/EVEX forms),instructionsets.com/x86,Ch. 3
 TILELOADD / TILESTORED (AMX tile load/store),Tile rows/bytes from the tile config loaded by LDTILECFG (XTILECFG state),instructionsets.com/x86 · Intel AMX note,Ch. 3

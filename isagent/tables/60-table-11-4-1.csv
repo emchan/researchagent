@@ -1,4 +1,4 @@
-# Table 11.4.1: | section: ch12 | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 11.4.1: | section: ch12 | generated_at: 2027-01-01 | git: 302536be
 Concept,x86,AArch64,RISC-V V,POWER,NVIDIA PTX,AMD GPU
 unit-stride load,VMOVDQA64/VMOVDQU64,SVE LD1B/LD1W?,VLE/VSE,xvlsbb?/lxvd2x,ld.global,buffer_load
 gather / scatter,VPGATHERDD?/VSCATTERDD?,SVE LD1 (gather)?,VLOX/VSOX (indexed),pxvd2x?,ld.global.v*?,(none)

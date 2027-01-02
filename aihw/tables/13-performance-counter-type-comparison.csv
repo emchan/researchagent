@@ -1,4 +1,4 @@
-# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-01 | git: 91e8fbf9
+# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-01 | git: 302536be
 Counter / event,Hardware,What it counts,Scope,Access / tool
 CPU,cycles (CPU_CLK_UNHALTED.THREAD),Core cycles not halted,Per-core,perf
 CPU,instructions (INST_RETIRED),Instructions retired,Per-core,perf

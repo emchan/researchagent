@@ -1,4 +1,4 @@
-# Table 5.2.1: | section: ch05 | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 5.2.1: | section: ch05 | generated_at: 2027-01-01 | git: 302536be
 Family,Real mnemonics (examples),Notes
 integer add/sub,"VADD.VV/VADD.VI, VSUB, VASUB.VV, VAADD.VV, VASUBU.VV",widening/narrowing saturating variants
 logic,"VAND.VI/VAND.VV, VOR, VXOR, VNOT?",—

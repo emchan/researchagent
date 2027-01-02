@@ -1,30 +1,6 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 91e8fbf9"
-Quantity,Value,Source
-NVIDIA supply/capacity commitments,$390B (Oct 2026) vs $50.3B a year earlier,NVIDIA 10-Q via BitDepth
-TSMC customer prepayments,NT$234.23B (~$7.3B) end-Q2 2026,TSMC balance sheet via vlsi.kr
-2026 CoWoS concentration,NVIDIA ~53–60%; top-3 >85%; all others <15%,Morgan Stanley/36kr/analyst compilations
-2027 CoWoS,demand ~2.0–2.7M wafers; NVIDIA share →45–49%; ASICs →33–37%,DIGITIMES/analyst compilations
-Capacity ramp,"1.275M (2026) → 2.73M (2027, +114%) → 3.48M (2028) wafers",Goldman Sachs via TrendForce
-Price moves,CoWoS +10–20%; wafers +3–6% from Jan 2027 (2/3nm steepest); equipment lead times6–8 mo,Commercial Times/Liberty Times (Oct 2026)
-Test-time growth,Blackwell ~4× Hopper; Rubin ~7×,Nomura via Seoul Economic Daily
-HBM pricing,"ASP +121–122% in 2027;12h36GB HBM4 stack ~$600 → ~$1,300",TrendForce/industry estimates
-HBM sold-out status,Samsung 2027 sold out; SK hynix LTAs >50% of 2027–28 (14 customers); Micron sold out CY2027,Q3 2026 company calls
-HBM share flip 2027,Samsung 31→40% shipments; SK hynix 46→37%,Counterpoint (Dec 2026)
-DRAM-wafer shift for HBM,~20% of global DRAM capacity now → ~30% next year,Samsung memory EVP (via SEDaily)
-HBM4 base die,>20% of stack cost; foundry-made3–4× in-house cost; Samsung4nm >½ assigned to base dies (15→30k wpm),TechInsights teardown/vlsi.kr/Digitimes
-TSMC foundry share,74–75% pure-play revenue; >90% advanced logic in Taiwan; TSMC–Samsung gap63.2pp (Q4 2025 record),TrendForce via Techstrong/ChosunBiz
-Intel foundry external revenue,$32M (Q3 2025) → $411M (Q3 2026),Counterpoint via EE Times Asia
-Google TPU at Intel,"reported3M+ TPUs through 2028; EMIB-T volume 2027, ~90% EMIB yield",The Information/TrendForce/Wccftech
-N2 wafer price,"~$30k (TSMC) vs ~$20k (Samsung SF2, reported)",TrendForce/Tom's Hardware via ChipDecoder
-US/overseas diversification,TSMC US commitment $265B; ~10% capacity shift target (from ~3%); Arizona N2 only by 2028,Yole/EE Times/East Asia Forum
-TSMC2026 revenue split (est.),NVIDIA ~22% ($33B) > Apple ~16% ($27B); AMD ~11%; Broadcom/QCOM/INTC/MTK ~7% each; top-7 =77%,JPMorgan AI Tracker (Sep2026); Creative Strategies
-TSMC2025 audited split,"Customer A (NVIDIA)19% (from12%), Customer B (Apple)17% (from22%); top-10 =76–78%","TSMC Form20-F (SEC,2026-04-16)"
-N2 lead times / allocation,"78–104 weeks, booked through2028; Apple >50% initial N2; AMD ~12–15%; NVIDIA ~5–7%",Culpium/Paradox/SpecForge (Feb–Sep2026)
-TSMC tail,"534 customers (2025);12,682 products;305 technologies; top-10 =78% → tail ~22% ≈$26B/yr",TSMC2025 annual report ch5; Scrutica
-Samsung foundry customers,121 (end-2025) vs35 (2017); MP-customer plan2.9× (2026) →3.9× (2029); HPC mix28%→66%,FN News; Samsung IR
-Tesla-Samsung contract,"$16.544B,2025-07-26 →2033-12-31 (AI6 exclusive; A16+A15 orders)",Samsung1Q26 interim report; SEDaily
-GlobalFoundries tail,>250 customers; ~64% single-sourced design wins; comms/DC +80.6% to$316M (Q3'26),TelecomLead/Counterpoint
-2027 unit race,custom ASICs ~13.1M units (Google TPU ~7.2M) vs NVIDIA ~9.5M GPUs (~1.4×),ToAlpha (2026-11-16)
-Broadcom secured supply,"AI revenue $115B in2027 (2×), $230B line-of-sight2028; Anthropic3.5GW TPU +5GW TPU8i; OpenAI Jalapeno1.3GW",Broadcom Q3'26 call; Tom's Hardware
-HBM demand2027,"NVIDIA ~37–43%, Google ~31–36%, AMD ~12–13% — top3 ≈85% of supply",Morgan Stanley/Omdia/market tracker (Nov–Dec2026)
-Prepayment firepower,NVIDIA $390B chain commitments vs AMD $29–30B purchase commitments (~13×),NVIDIA10-Q; AMD Citi TMT transcript
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 302536be"
+Company (founded),SC26 story,Grade
+Cerebras (2016),"Wafer-scale + extreme memory bandwidth, hard to copy; revenue +70% YoY with a healthy balance sheet; new disaggregated inference pitch — conventional GPUs prefill, Cerebras decodes for throughput per megawatt; big show presence + cloud partnerships",A- — clearest path to a durable niche
+NextSilicon (2017),"Reconfigurable accelerator adapting hardware to the application; Maverick-2 at Los Alamos, earlier at Sandia; a respectable-but-unpublished HPCG run; AI secondary",C+/B- — lab-to-commercial path still long
+SambaNova (2017),Reconfigurable dataflow units paired with conventional GPUs for disaggregated inference; SC26 air-cooled setup with Intel D-series cards doing prefill and SN50 doing decode — the brownfield pitch (no liquid-cooling retrofit); academic + paying enterprise users,"C — coherent story for constrained sites, early on volume"
+Inspire Semiconductor (2020),"Dense RISC-V array for HPC with native FP64 and an open software path; Thunderbird taped out and in validation, fuller version expected May 2027",Incomplete — silicon timeline puts volume after the window

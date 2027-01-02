@@ -1,4 +1,4 @@
-# 9. Collective dispatch across machines: NCCL / RCCL all-reduce | section: 9-collective-dispatch-across-machines-nccl--rccl-all-reduce | generated_at: 2027-01-01 | git: 91e8fbf9
+# 9. Collective dispatch across machines: NCCL / RCCL all-reduce | section: 9-collective-dispatch-across-machines-nccl--rccl-all-reduce | generated_at: 2027-01-01 | git: 302536be
 Boundary,Intra-node path,Cross-node path,Mechanism (source),Evidence
 GPU ↔ GPU data,"NVLink/NVSwitch, C2C, PCIe, XGMI peer access",—,"P2P transport; PATH_NVB/C2C/PIX/PXB/PHB, XGMI-as-NVL (RCCL)",source-backed (§9.3–9.4.1)
 GPU → host/NIC,—,"PCIe (PATH_P2C), rail aggregation (PATH_PXN)",host fifo buffers + GDR when registered,GDR source-backed; staging inferred (§9.4.2)

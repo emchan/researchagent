@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 91e8fbf9"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 302536be"
 Meaning,Claim established,Typical evidence,Hardware and trust profile,Dominant failure mode
 1. Regression / exhaustive testing,The code passes the tested behaviours across the sampled matrix,"Executed test suites, PoC oracles, regression oracles, matrix coverage","Dense many-core CPUs, large memory and storage; hardware-matched target nodes",Coverage gaps; tests that encode the bug or miss the exploit path
 2. Formal verification / machine-checked proof,A theorem about a model of the code holds and has been checked by a trusted kernel,"Proof script, kernel check, proof artifact","Commodity CPUs with many cores and RAM; trust root is the small kernel checker, not the accelerator",Statement mismatch; proof about a model rather than the artifact; unproved axioms; unchecked native code

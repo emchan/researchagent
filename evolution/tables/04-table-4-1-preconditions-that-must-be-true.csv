@@ -1,4 +1,4 @@
-# Table 4.1: Preconditions that must be true | section: chapter-4--interconnect-evolution-scale-up-scale-out-optical | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 4.1: Preconditions that must be true | section: chapter-4--interconnect-evolution-scale-up-scale-out-optical | generated_at: 2027-01-01 | git: 302536be
 Path,Preconditions (what must be true),Status
 Optical becomes mainstream fabric,Very large data-transfer volumes (collective traffic grows superlinearly with domain); shoreline/reticle limits make electrical I/O the bottleneck; multi-datacenter cooperation (shared power/land) makes long-reach links economical,announced→speculative
 Open scale-up (multi-vendor) succeeds,≥2 vendor ecosystems adopt one link/protocol spec; switch silicon ships,announced

@@ -1,4 +1,4 @@
-# Table 7.4: Levers that would move these prices (structural) | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 7.4: Levers that would move these prices (structural) | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-01 | git: 302536be
 Lever,Mechanism,Direction,What breaks / risk
 Larger accelerator memory per device,fewer devices per model shard → fewer interconnect hops per token,↓ cost/token at fixed utilization,memory-capacity cliffs force re-parallelization; see aihw memory chapters
 Higher CPU density (sandbox hosts),more sandboxes per dollar of host,↓ per-sandbox cost,syscall-heavy workloads pay containment latency

@@ -1,4 +1,4 @@
-# Table 15.4.1: | section: ch10 | generated_at: 2027-01-01 | git: 91e8fbf9
+# Table 15.4.1: | section: ch10 | generated_at: 2027-01-01 | git: 302536be
 Category,Representative opcodes,Verification / pitfall note
 Misc/structure,"OpCapability, OpExtension, OpMemoryModel, OpEntryPoint, OpExecutionMode, OpDecorate",Wrong capability/memory-model declarations invalidate the module.
 Types/constants,"OpTypeInt, OpTypeFloat, OpTypeVector, OpTypePointer, OpConstant, OpSpecConstant",Types are explicit; width/signedness matter.

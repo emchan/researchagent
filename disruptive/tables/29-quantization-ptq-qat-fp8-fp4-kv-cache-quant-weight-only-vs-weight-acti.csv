@@ -1,4 +1,4 @@
-"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 91e8fbf9"
+"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 302536be"
 Quantity,Value,Source
 10B 4-bit model footprint,"~3 GB, up to 3.25x FP16 throughput @ batch 1 (A100)","GPTQ, arXiv:2210.17323"
 NVFP4-pretrained 12B,"BF16-matched loss, 3.7% lower training cost; 3.7x FP8 throughput at scale",arXiv:2509.25149
