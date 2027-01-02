@@ -1,4 +1,4 @@
-"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: dbdfa59a"
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: a81e1bd4"
 Capacity tier,Interruption risk (documented),Checkpoint / resume cost,Fit for snapshot-resumable agents,Source (accessed 2026-12-16)
 On-demand / pay-as-you-go,None capacity-driven; host maintenance events still apply (GCP: standard GPU VMs get 1 h advance notice),Not required for capacity reasons; carried anyway for host-failure resume,"Control plane, latency-critical decode, anything with an SLA obligation",reported vendor pricing pages below
 "Committed / reserved (Savings Plans, CUDs, Azure Reservations; TPU ladder $12/$8.40/$5.40 per chip-hour)","No capacity interruption; the risk is commitment term, not eviction",None required; checkpoint for host failure only,Baseline floor capacity; the only tier that belongs in an availability SLA,reported vendor pricing pages

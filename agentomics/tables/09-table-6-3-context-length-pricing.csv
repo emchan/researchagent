@@ -1,4 +1,4 @@
-# Table 6.3: Context-length pricing | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: dbdfa59a
+# Table 6.3: Context-length pricing | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-02 | git: a81e1bd4
 Provider,Boundary,Effect above boundary,Source & fetch date
 OpenAI,"272,000 input tokens","long rates apply to ALL request tokens: input 2×, output 1.5× (e.g. Astra 8→16 in, 40→60 out)","agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
 Anthropic,prompt length (Haiku 5.5: >100K),"Haiku input 5× ($0.10→$0.50), output 5× ($0.50→$2.50); per-request pricing","platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"

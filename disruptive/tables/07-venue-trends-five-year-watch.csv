@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: dbdfa59a
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-02 | git: a81e1bd4
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 The Flexibility Trap: arbitrary order in diffusion LMs,"Ni, Wang, Yue, …, Huang",ICML 2026,Outstanding Paper,ICML oral,none found,none found,Counter-intuitive failure mode: dLLMs bypass high-uncertainty 'forking' tokens; proposes JustGRPO RL recipe.
 High-Accuracy Sampling for Diffusion Models and Log-Concave Distributions,"Chen, Chewi, Daskalakis, Rakhlin",ICML 2026,Outstanding Paper,ICML oral,none found,none found,First-order rejection sampling achieves polylog(1/eps) steps — exponential improvement for score-based sampling.

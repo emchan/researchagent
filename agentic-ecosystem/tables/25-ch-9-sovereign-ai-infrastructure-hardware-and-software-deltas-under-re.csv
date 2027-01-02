@@ -1,4 +1,4 @@
-"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-02 | git: dbdfa59a"
+"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-02 | git: a81e1bd4"
 Layer,Delta,Why it is forced,Stack reference
 Placement & scheduling,"Residency as a first-class scheduling constraint, not a post-filter; placement-aware routing tables reviewed like DPIAs",Transfer restrictions; erasure reach,Ch 7; Ch 19 orchestration,reported
 Control plane,Sovereign / national cloud stacks and on-prem profiles; federation vs centralization chosen per workload class,Sovereignty procurement; jurisdiction control,Ch 10 who deploys what,estimate

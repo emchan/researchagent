@@ -4093,3 +4093,23 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   Dated copies re-issued as `*2027-01-02.html` (12 old withdrawn). Gates:
   check-html0 FAIL (88 checks), liquid0, leaked0/169 (census181),
   build_kb broken_links=[] (refs976, search407).
+- 2027-01-02 — applications coding-agents chapter: "Code graphs for context"
+  (user directive: look into code graphs for coding agents). New section
+  covering the tree-sitter → property-graph → MCP pattern: Codebase-Memory
+  (arXiv:2603.27277 — graph agent83% vs file-explorer92% quality at10× fewer
+  tokens/2.1× fewer tool calls, <1ms vs10–30s structural queries, index once
+ 6s/49K nodes; graph-native wins19/31 languages; explorer keeps full-source
+ 16/31 + exhaustive-grep10/31 + macro-heavy C0.58/1.00), the tool spectrum
+  (code-graph-mcp tiers/RRF/context-compression, CodeGraphContext, infigraph,
+  PHAROS with self-reported nDCG0.394→0.697 and35–56% call resolution,
+  central-code-knowledge-graph multi-repo), ClickHouse Loom buyer's-guide
+  framing, alternatives table (grep-first / LSP / chunk-RAG vs graph), honest
+  gaps (static-only: dynamic dispatch+reflection+macros invisible; small
+  author-graded evals; single-maintainer betas — PHAROS fails its own memory
+  eval, disclosed). In-repo precedent cross-linked (hwaccel Python AST index +
+  call-graph chapters; kb/graph.json at page scale).7 reference rows added
+  (22-references Table16: rows24–30, all fetch-verified200). Takeaway: ~10%
+  quality for ~10× tokens on structural queries — never a substitute for
+  line-level reading; record tool/index-date/call-coverage behind any
+  graph-sourced claim. Gates: check-html0 FAIL, liquid0, leaked0/169,
+  build_kb broken_links=[].

@@ -1,4 +1,4 @@
-"# Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models | section: deepdive-02-rl-post-training | generated_at: 2027-01-02 | git: dbdfa59a"
+"# Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models | section: deepdive-02-rl-post-training | generated_at: 2027-01-02 | git: a81e1bd4"
 #,Reference,Type,What it supports
 1,"Training language models to follow instructions with human feedback (Ouyang et al., 2022) — https://arxiv.org/abs/2203.02155",arXiv,InstructGPT RLHF recipe; 1.3B-vs-175B preference result
 2,"Proximal Policy Optimization Algorithms (Schulman et al., 2017) — https://arxiv.org/abs/1707.06347",arXiv,PPO clipped objective

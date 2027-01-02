@@ -2,7 +2,7 @@
  "project": "applications",
  "title": "Applications & benchmarks for agentic AI — research report",
  "generated_at": "2027-01-02",
- "git": "dbdfa59a",
+ "git": "a81e1bd4",
  "chapters": [
   {
    "id": "executive-summary",
@@ -42,7 +42,13 @@
   {
    "id": "coding-agents",
    "title": "Coding agents",
-   "headings": []
+   "headings": [
+    {
+     "level": 3,
+     "text": "Code graphs for context: the structural alternative to grep",
+     "id": "code-graphs-for-context-the-structural-alternative-to-grep"
+    }
+   ]
   },
   {
    "id": "security-bugs",

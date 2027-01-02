@@ -1,4 +1,4 @@
-"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-02 | git: dbdfa59a"
+"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-02 | git: a81e1bd4"
 #,Reference,Type,What it supports
 1,"Constitutional Classifiers (Anthropic, 2025) — https://arxiv.org/abs/2501.18837",arXiv,86% → <5% jailbreak
 2,"LlamaFirewall (Meta, 2025) — https://arxiv.org/abs/2505.03574",arXiv,ASR 17.6% → 1.75%

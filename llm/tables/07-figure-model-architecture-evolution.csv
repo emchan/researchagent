@@ -1,4 +1,4 @@
-# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-02 | git: dbdfa59a
+# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-02 | git: a81e1bd4
 Limit row,Grounding,Canonical home
 Compute costs for pre-training,"frontier training cost is analyst-estimated, not published; [not-checked] per vendor. Inference-side price ladder is dated and fetched: output prices differ ~8× across tiers within one provider family (fetched 2026-12-22/29)",agentomics Ch. 4 tokenomics matrix
 Inference latency for long sequences,"FlashAttention made attention IO-aware (arXiv:2205.14135); attention arithmetic intensity stays 0.5–1.0 FLOP/byte regardless of batch (arXiv:2503.08311, via disruptive topic 10) — batching does not remove the memory bound",disruptive topic 10

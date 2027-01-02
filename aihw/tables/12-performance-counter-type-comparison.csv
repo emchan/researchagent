@@ -1,4 +1,4 @@
-# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-02 | git: dbdfa59a
+# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-02 | git: a81e1bd4
 Hardware,Counter Type,Class,Scope,Tool,Availability
 CPU (Intel/AMD),PMU (Performance Monitoring Unit),"Cycle, instruction, cache, TLB, branch, NUMA","Per-core, per-socket","perf, PAPI, LIKWID, VTune, μProf",Hardware + software events
 GPU (NVIDIA),CUPTI (CUDA Profiling Tools Interface),"SM occupancy, memory bandwidth, tensor core utilization","Per-SM, per-kernel","Nsight Compute (ncu), Nsight Systems (nsys)","Hardware counters, software instrumentation"

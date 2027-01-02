@@ -26,9 +26,23 @@ Coding agents / Table 8 — reference implementations & sources (from the projec
 </div>
 Evaluation discipline for coding agents: hidden + visible tests, regression checks, test gaming detection, patch size/correctness, unseen repositories, commit/environment reproducibility, flaky tests, hallucinated APIs, dependency safety, and model+harness+tool+benchmark version attribution. Test passage on one suite does not equate to correctness, security, maintainability, or transfer.
 
+## Code graphs for context: the structural alternative to grep
+
+**The problem.** File-reading-and-grep agents burn thousands of tokens per query without structural understanding — every question re-discovers the same definition/caller/import facts. The emerging answer is to parse the repository once (tree-sitter ASTs, plus LSP-style type resolution for Go/C/C++ where receivers and pointer indirection break naive matching), build a persistent **property graph** (nodes: files, functions, classes, routes; edges: CALLS, IMPORTS, CONTAINS, INHERITS, HTTP_CALLS, TESTS…), and expose it to the agent as typed MCP tools — `search_graph`, `trace_call_path`, Cypher-like `query_graph`, git-diff impact analysis — so structure becomes a lookup instead of a search.
+
+**Measured tradeoff** (Codebase-Memory, arXiv:2603.27277 —31 repos ×31 languages, Claude Opus 4.6 for both arms): the graph agent reaches **83% answer quality vs 92% for a file-explorer** (90% of explorer) at **~10× fewer tokens and 2.1× fewer tool calls**, with structural queries answered in <1 ms versus 10–30 s of grep-read-parse looping; the index cost is paid once (6 s for 49K nodes) and amortized. Graph-native queries (hub detection, caller ranking) win or tie in 19 of 31 languages — closest in functional languages — while the explorer keeps the edge wherever line-level truth matters: full source context (16/31), exhaustive call-site grep (10/31), and macro-heavy C, where macros never enter the AST (0.58 vs 1.00).
+
+**The tool spectrum (dated 2026-12/2027-01):** Codebase-Memory (single static binary, 66 tree-sitter grammars, SQLite, 14 MCP tools, file-watcher incremental re-index); code-graph-mcp (tiered full/smoke/limited extraction per language, BM25 + vector RRF, HTTP-route tracing, dead-code and impact analysis, L0→L3 context compression, Claude Code plugin); CodeGraphContext (CLI/MCP/HTTP gateway + mermaid architecture export); intuit/infigraph (Neo4j Cypher + BM25/Model2Vec hybrid); PHAROS (git-indexed PostgreSQL, keyword/dense/hybrid/call-graph modes, `path:line`-cited context); central-code-knowledge-graph (multi-repo Neo4j with architecture-map coupling warnings). The buyer's-guide framing (ClickHouse Loom, 2026-12-30): a code graph answers the three questions text search leaves open — where a symbol is defined, who calls it, and what changes with it.
+
+**Where it sits against the alternatives:** grep-first agents (zero setup, but re-discover structure every query); LSP/symbol servers (precise lookup, no edges or blast-radius); chunk-embedding RAG (semantic recall, no structure); and the graph (index once, traverse fast — but only over what was statically extracted).
+
+**Honest gaps:** static structure only — dynamic dispatch, reflection and macros are invisible (macro-heavy C was the worst measured case); call-site resolution is conservative in practice (PHAROS resolves 35–56% of call sites; the rest routes to stdlib/dependencies); freshness needs watchers (Merkle/incremental indexing in the better tools); quality still trails file exploration for source-context questions; evals are small and often author-graded (Codebase-Memory's answers were graded by the first author); and several tools are single-maintainer betas — PHAROS reports that its repository-memory evaluation *failed its own primary measure*, which is exactly the disclosure discipline to demand of this class.
+
+**In-repo precedent:** this report's own hwaccel work is a worked example at small scale — a Python AST index of key functions and their callers plus a Mermaid call graph of capability entry points — and the knowledge base's `kb/graph.json` applies the same property-graph idea at page rather than code scale.
+
 <div class="takeaways"><strong>Takeaways — coding agents</strong>
 
 - Board + harness explain the 76.8–98.2% SWE-bench spread; always record harness, board, attempt budget, and date with any score.
 - Reference implementations (Claude Code Action, mcpfs, Terraform provider) carry explicit maturity caveats — mcpfs is a developer demo, not production.
-- Never equate one suite's passage with security, maintainability, or transfer; check what was actually run.
+- Code graphs trade ~10% of answer quality for ~10× fewer tokens on structural queries — but never replace line-level reading for macros or dynamic dispatch; record the tool, index date, and call-resolution coverage behind any graph-sourced claim.
 </div>

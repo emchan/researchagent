@@ -1,4 +1,4 @@
-# Table 1.5.1: | section: ch01 | generated_at: 2027-01-02 | git: dbdfa59a
+# Table 1.5.1: | section: ch01 | generated_at: 2027-01-02 | git: a81e1bd4
 QEMU system target,ISA family,Notes
 qemu-system-i386 / x86_64,x86-64,TCG + KVM/HVF/WHL; AMX/AVX-512 see x86 chapter
 qemu-system-aarch64,AArch64 (Arm),TCG supports SVE/SME (see Arm chapter)

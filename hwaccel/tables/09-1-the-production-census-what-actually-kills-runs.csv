@@ -1,4 +1,4 @@
-# 1. The production census: what actually kills runs | section: 1-the-production-census-what-actually-kills-runs | generated_at: 2027-01-02 | git: dbdfa59a
+# 1. The production census: what actually kills runs | section: 1-the-production-census-what-actually-kills-runs | generated_at: 2027-01-02 | git: a81e1bd4
 Component (Meta Table 5),Count,% of 419,Notes
 Faulty GPU (incl. NVLink),148,30.1%,the largest single category
 GPU HBM3 memory,72,17.2%,ECC-correctable vs uncorrectable mix

@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: dbdfa59a
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: a81e1bd4
 Interface,Projects,/dev Nodes,Key APIs
 mudnn.cu,"sglang, llama-cpp",/dev/musa*,"muDNN kernel, custom collective paths"
 MUSA runtime,sglang,/dev/musa*,"Memory management, kernel dispatch"

@@ -1,4 +1,4 @@
-# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-02 | git: dbdfa59a
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-02 | git: a81e1bd4
 Customer,Cloud / provider,Public deployment,Workload,Infrastructure signal,Confidence
 OpenAI,"AMD (announced 2025-10-06, ""AAI 2026 OpenAI update"")",6GW AMD GPU deployment; Helios racks online through deployment partners starting H2 2026,Frontier training + inference,"AMD Helios: 72× MI455X/rack, 31TB HBM4, ~2.9–3 EF FP4/rack; shipments began end Q3 2026",reported (newsroom.amd.com; datacenterdynamics.com)
 Meta,AMD,6GW custom MI450 commitment,Frontier training + inference (Llama-class),Dual-source posture alongside NVIDIA; custom silicon at GW scale,reported

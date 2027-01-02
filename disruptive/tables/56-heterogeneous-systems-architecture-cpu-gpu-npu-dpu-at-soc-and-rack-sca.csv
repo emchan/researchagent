@@ -1,4 +1,4 @@
-# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: dbdfa59a
+# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-02 | git: a81e1bd4
 #,Reference,Type,What it supports
 1,Cohet: A CXL-Driven Coherent Heterogeneous Computing Framework — https://arxiv.org/abs/2511.23011,arXiv,chapter-sourced
 2,Next-Gen Computing Systems with Compute Express Link: a Comprehensive Survey — https://arxiv.org/abs/2412.20249,arXiv,chapter-sourced

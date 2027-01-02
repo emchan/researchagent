@@ -1,4 +1,4 @@
-# 6. Cross-hardware applicability | section: 6-cross-hardware-applicability | generated_at: 2027-01-02 | git: dbdfa59a
+# 6. Cross-hardware applicability | section: 6-cross-hardware-applicability | generated_at: 2027-01-02 | git: a81e1bd4
 Focus area,Hardest targets,What the formal methods contribute,Residual risk after proof
 Data movement,"CDNA 3 (no TMA), TPU/Trainium (DMA engines, scatter-gather lists)","Layout-aware footprints (SentryWard swizzle-aware overlap), TMA byte-count phase accounting (TensorLean), DMA semaphore models",Microarchitectural timing of DMA completion; compiler-inserted syncs (Trainium/TPU) are trusted
 Kernel fusion,All: fusion duplicates code across kernels (18 of TensorLean’s 66 bugs were duplicated-code bugs),Tensor-level specs shared across instances; per-instance layouts as cases; bug-amplification analysis (Types 1–4),Fused kernels change synchronization structure; each fusion variant re-enters the Uniform/NotLapped conditions

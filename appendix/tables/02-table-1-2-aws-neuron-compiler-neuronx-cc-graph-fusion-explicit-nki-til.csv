@@ -1,4 +1,4 @@
-# Table 1.2: AWS Neuron Compiler (neuronx-cc): graph fusion + explicit NKI tiling | section: 1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse | generated_at: 2027-01-02 | git: dbdfa59a
+# Table 1.2: AWS Neuron Compiler (neuronx-cc): graph fusion + explicit NKI tiling | section: 1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse | generated_at: 2027-01-02 | git: a81e1bd4
 Fusion kind,What it does,Rewrites math?
 DotLogistic,dot + logistic (sigmoid),no
 Elementwise,"seeded greedy upward grower: seeds at reduce/concatenate/reshape, walks SSA def-use operand-ward, pulls in elementwise producers under a single-cluster legality rule",no

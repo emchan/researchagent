@@ -1,4 +1,4 @@
-# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-02 | git: dbdfa59a
+# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-02 | git: a81e1bd4
 Function,AWS,Microsoft,Google,Meta
 Hypervisor / virt offload,Nitro card,Azure Boost (endpoint),IPU (E2000) + Titanium,host CPU (no endpoint DPU) [not-checked]
 Network vSwitch / vNet,Nitro + EFA,Azure Boost,IPU offloads Andromeda,switch-level fabric (DSF) carries it instead

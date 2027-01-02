@@ -1,4 +1,4 @@
-# AI Hardware Taxonomy | section: taxonomy | generated_at: 2027-01-02 | git: dbdfa59a
+# AI Hardware Taxonomy | section: taxonomy | generated_at: 2027-01-02 | git: a81e1bd4
 Class,Examples,Compute Model,Memory,Interconnect,Deployment
 GPU (SIMT + tensor),"NVIDIA H100/B200/Rubin, AMD MI300X/MI455X",SIMT warps + tensor cores (MMA),"HBM3/HBM4, L2 cache, shared memory","NVLink, NVSwitch, PCIe Gen5/6","Datacenter, cloud, on-prem"
 TPU (systolic),Google TPU v4/Ironwood,"2D systolic array (MXU), SparseCores","HBM, on-chip SRAM",ICI (Inter-Chip Interconnect),"Google Cloud, TPU pods"

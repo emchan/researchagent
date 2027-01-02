@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: dbdfa59a
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-02 | git: a81e1bd4
 Interface,Projects,/dev Nodes,Key APIs
 cudaMalloc / cudaFree,"pytorch, vllm, cutlass, deep-ep, nccl, msccl, cuda-tile, megakernels, triton","/dev/nvidia0, /dev/nvidia-uvm*","cudaError_t, cudaDeviceSynchronize, cudaGetErrorString"
 cudaMemAdvise,"pytorch, deepspeed, cutlass",/dev/nvidia*,"cudaMemAdviseSetPreferredLocation, SetAccessedBy"

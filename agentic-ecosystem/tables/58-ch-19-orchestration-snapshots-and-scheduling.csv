@@ -1,4 +1,4 @@
-"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: dbdfa59a"
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-02 | git: a81e1bd4"
 Isolation tier,Used by / typical role,Start / resume,Trade-off
 Bare metal / dedicated host,"Frontier training clusters; highest-confidentiality inference; regulated enterprise anchors (Design D, Ch 17)","Cold: minutes–hours (provision, image, join fleet); resume: reboot-scale","Strongest boundary (physical/tenant), worst density and elasticity; idle capacity is pure waste"
 OS container (runc / Kubernetes),"General serving fleets, CI-style sandboxes, internal tooling",Cold: ~100 ms–seconds (image pull usually dominates); resume: process restart,"Shared kernel: fast and dense, but weaker tenant isolation; syscall surface is the whole kernel"

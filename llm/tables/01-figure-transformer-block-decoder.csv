@@ -1,4 +1,4 @@
-# Figure: Transformer block (decoder). | section: overview-of-popular-llm-models | generated_at: 2027-01-02 | git: dbdfa59a
+# Figure: Transformer block (decoder). | section: overview-of-popular-llm-models | generated_at: 2027-01-02 | git: a81e1bd4
 Concept,Formula,Meaning
 Input embedding,x_t ∈ R^d,Token t becomes a dense vector x_t (a row of the embedding table).
 Positional encoding (RoPE),rotate pairs of x_t by angle ∝ t,"Intersection-free way to inject order: dimensions are rotated, so relative distance is preserved."
