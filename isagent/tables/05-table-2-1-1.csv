@@ -1,4 +1,4 @@
-# Table 2.1.1: | section: ch02 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 2.1.1: | section: ch02 | generated_at: 2027-01-01 | git: ae16af39
 Component,x86-64 (Intel),x86-64 (AMD),AArch64 (Arm),RISC-V (RV64),POWER (Power ISA),s390x (z/Arch),MIPS / LoongArch / other QEMU
 S-int,Base 144 + Base(64) 15; BMI1 6 / BMI2 8; ADX 2; TBM 9 verified,Base; BMI1/2; ADX; TBM; SVM 6; XOP 18; KEYLOCKER 7+4 verified,Base 159; Base(Atomic) 19; LSE(Atomics) 20; PAC 14; BTI 1; MTE 13 verified,RV64I 12; Zba 4 / Zbb 17 / Zbc 1 / Zbs 8; Zicond 2; Zcb 4 verified,Base 264 (+6 obsolete); Privileged 32; Prefixed 26 verified,Base (z/Arch); CPACF; vector secondary,"MIPS: Base/MDX? not-checked; LoongArch: Base/LSX? not-checked; SPARC V9 / AVR32 / m68k / OpenRISC / RX / Xtensa / Tricore / HPPA / Alpha / Microblaze / SH4: QEMU TCG targets, catalogs not-checked"
 S-fp,x87 FPU 45 (+9 P6+); F16C 2; FMA3 8 verified,x87; FMA3; F16C verified,Floating Point 61; Float 3; VFP(Float) 43; VFP(Half) 2; VFPv4 6 verified,F 30 / D 32; Zfh 22 / Zfhmin 4; Zfa 6 verified,Floating-Point 80; Decimal FP 59; Paired-Single 6 verified,HFP/RFP? not-checked,MIPS FPU / LoongArch LSX? not-checked

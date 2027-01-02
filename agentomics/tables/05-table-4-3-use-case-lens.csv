@@ -1,4 +1,4 @@
-# Table 4.3: Use-case lens | section: tokenomics-the-cross-provider-price-landscape | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 4.3: Use-case lens | section: tokenomics-the-cross-provider-price-landscape | generated_at: 2027-01-01 | git: ae16af39
 Use case,Dominant cost term,Cheapest structural lever (from the dated rows)
 "RAG (long input, short output)",input tokens,cache reads (0.025×–0.1×) + batch 0.5× for offline indexing
 "Coding agent (long input+output, tool loop)",output tokens + retries,output discipline; stable-prefix cache; batch/background for non-interactive phases

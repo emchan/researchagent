@@ -1,4 +1,4 @@
-# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 6ce4158e
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: ae16af39
 Kernel,NCCL (CUDA),RCCL (ROCm),Difference
 Low-latency LL,nccl/src/device/prims_ll.h,rccl/src/device/prims_ll.h,shared lineage; RCCL adds Navi4 LL enablement/tuning (9545ae0)
 LL128,prims_ll128.h,prims_ll128.h,NCCL tunes LL128 perf (22ee0247); AMD gates on 128B atomicity

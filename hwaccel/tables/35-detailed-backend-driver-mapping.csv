@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 6ce4158e
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: ae16af39
 Interface,Projects,/dev Nodes,Key APIs
 hipMalloc / hipFree,"pytorch, rccl, sglang, triton, tvm, deepspeed","/dev/dri/card, /dev/rocm","hipError_t, hipDeviceSynchronize, hipGetErrorString"
 hipMemImportFromShareableHandle,"pytorch, deepspeed",/dev/dri/card*,HIP memory import from shared handles

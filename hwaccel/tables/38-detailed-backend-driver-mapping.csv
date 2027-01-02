@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 6ce4158e
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: ae16af39
 Interface,Projects,/dev Nodes,Key APIs
 Vulkan instance,"tensorflow, llama-cpp, tvm","/dev/vulkan, /dev/dri/card","vkCreateInstance, vkPhysicalDevice, vkDeviceCreate"
 Vulkan memory allocation,tvm,/dev/vulkan*,"VkMemoryAllocateInfo, VkMemoryRequirements"

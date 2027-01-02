@@ -1,4 +1,4 @@
-# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-01 | git: 6ce4158e
+# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-01 | git: ae16af39
 Property,AWS SRD,"RoCEv2 (Meta BE, generic)",UEC 1.x (Pollara/Vulcano),Maia ATL,InfiniBand
 Ordering,"relaxed (out-of-order, endpoint reassembles)",strict per-QP (RC-like),spec-defined congestion/loss handling [not-checked] details,vendor-defined,strict (credit-based)
 Multipath,"up to 64 paths per block, sender-controlled ECMP",flow-level ECMP (limited),multipath by design,NIC-driven,adaptive routing

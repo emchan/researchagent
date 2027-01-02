@@ -1,4 +1,4 @@
-# Table 7.1.1.1: | section: ch06 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 7.1.1.1: | section: ch06 | generated_at: 2027-01-01 | git: ae16af39
 Field,Bits,Meaning,Source (file + symbol/line)
 Base 32-bit,opcode[31:26] (6-bit major),"6-bit major opcode selects the form class: X-form (extended opcode in bits[20:29]), MD-form, L-form, etc.","opcodes/ppc-opc.c:5330 powerpc_opcodes[]; include/opcode/ppc.h:41 struct powerpc_opcode {unsigned int opcode, mask, flags; ...} [verified]; llvm/lib/Target/PowerPC/PPCInstrFormats.td:13 class I opcode> [verified]"
 Extended-opcode forms,XO / XFX / XFL / XDS / DQ / XFT fields,"many major opcodes are extended by an in-instruction extension field (e.g. Rc, OE, reserved bits)",opcodes/ppc-opc.c (form macros) — [not-checked] per-form bit positions; resolution path: read the form macros above powerpc_opcodes[]

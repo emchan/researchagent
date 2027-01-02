@@ -1,4 +1,4 @@
-# Table 7.1.7.1: | section: ch06 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 7.1.7.1: | section: ch06 | generated_at: 2027-01-01 | git: ae16af39
 Field,Bits,Meaning,Source (file + symbol/line)
 16-bit word + extension,opcode bits[15:6]-ish; extension words follow,m68k instructions start with a 16-bit word whose top bits are the opcode; most ops carry 0-3 extension words (immediates/displacements),opcodes/m68k-opc.c:35 m68k_opcodes[] [verified]; llvm/lib/Target/M68k/M68kInstrFormats.td MxEnc* classes — [not-checked] line anchors; resolution path: read M68kInstrFormats.td
 ColdFire,variable-length encodings,ColdFire (m68k family) adds variable-length instructions beyond the classic m68k frame,opcodes/m68k-dis.c (ColdFire rows); ch. 13 — [not-checked]; resolution path: grep COLDFIRE in m68k-dis.c

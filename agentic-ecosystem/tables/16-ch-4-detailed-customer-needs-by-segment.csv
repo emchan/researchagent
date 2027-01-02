@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 6ce4158e
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: ae16af39
 Domain,Recommendation,Verified anchor,Confidence
 Scale-out training fabric,Match accelerator vendor reference fabric; demand measured all-reduce vs spec before acceptance,"ConnectX-9 with Vera Rubin NVL144 reported; 260TB/s NVLink per rack is scale-up, scale-out is separate",reported anchor; config = estimate
 KV-transfer / storage network,Separate rail or QoS-classed VLAN; size for checkpoint storms (training) or snapshot restore (agentic),AgentKernelArena-style checkpoint traffic patterns (Ch 10),estimate

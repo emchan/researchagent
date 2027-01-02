@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 6ce4158e
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: ae16af39
 Interface,Projects,/dev Nodes,Key APIs
 MPS API,"pytorch, llama-cpp, transformers, xformers","/dev/metal*, MPS frameworks","MPSCreateCommandQueue, MPSImageNode, MPSFilterNode"
 MTLDevice,"llama-cpp, tvm",/dev/metal*,"Metal device creation, heap allocation"

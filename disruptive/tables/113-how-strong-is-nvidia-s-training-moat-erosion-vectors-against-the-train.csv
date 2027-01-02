@@ -1,4 +1,4 @@
-# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: 6ce4158e
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: ae16af39
 #,Reference,Type,What it supports
 1,"Co-Packaged Optics Race: Strategic Approaches from NVIDIA and Broadcom (IDTechEx, 2026-03-11) — https://www.idtechex.com/en/research-article/co-packaged-optics-race-strategic-approaches-from-nvidia-and-broadcom/34467",analysis,COUPE/SoIC-X convergence; platform vs modular strategies
 2,"The Industry is Striving for Custom Memory (Part 2) (EE Times, 2026-03-12) — https://www.eetimes.com/beyond-bandwidth-the-industry-is-striving-for-custom-memory-part-2/",trade press,Marvell base-die controller; +25% die area; −45–70% I/O power

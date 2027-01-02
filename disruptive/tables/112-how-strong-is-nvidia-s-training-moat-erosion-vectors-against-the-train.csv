@@ -1,4 +1,4 @@
-# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: 6ce4158e
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: ae16af39
 #,Disruption,Impact on the training-rack moat,Effort to realize,Where it bites
 1,RL rollout disaggregation (the rollout equation),High — erodes: 49–95% of RL step time is inference; the rack's addressable training workload shrinks structurally,"Low — shipping now (WEAVE, RolloutPipe, RLBoost, INTELLECT-3)",Update-phase fabric idles; rollout pools scale on spot and cross-datacenter fleets
 2,"Training-free adaptation (multi-LoRA, steering, training-free alignment)",High — erodes alignment and post-training demand,"Low — software-only; multi-LoRA production-proven (>1,000 adapters)","Attacks the workload, not the benchmark"

@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 6ce4158e"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: ae16af39"
 Study,Corpus,Reported finding,Caveat
 "Schreiber & Tippe, 2025 [12]","7,703 files explicitly attributed to AI coding tools on public GitHub; CodeQL analysis",12.1% of files contained at least one CWE-mapped finding; 87.9% had no identifiable CWE; Python had higher rates than JavaScript/TypeScript,Attribution is inferred from tool usage; static analysis only; 39% of collected files were documentation-generation outputs
 "Cotroneo, Improta & Liguori, 2025 [13]","Over 500,000 Python and Java samples; AI-generated vs human-written","AI code was simpler and more repetitive, with more unused constructs and hardcoded debugging; human code had more maintainability issues; AI code contained more high-risk vulnerabilities",Three specific models; corpus construction affects generality

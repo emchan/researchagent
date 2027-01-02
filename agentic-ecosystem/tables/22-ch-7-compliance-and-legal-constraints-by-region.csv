@@ -1,4 +1,4 @@
-# Ch 7 — Compliance and legal constraints by region | section: ch-7-compliance-and-legal-constraints-by-region | generated_at: 2027-01-01 | git: 6ce4158e
+# Ch 7 — Compliance and legal constraints by region | section: ch-7-compliance-and-legal-constraints-by-region | generated_at: 2027-01-01 | git: ae16af39
 Requirement,Rack meaning,Status / source
 "China ""secure and reliable"" procurement list",Only listed silicon may serve secure/relevant procurement; fleet composition is curated,"reported — 9 domestic AI chips listed (tomshardware.com; scmp.com), accessed 2026-12-08"
 US federal authorization (FedRAMP-style),Cloud boundary + continuous monitoring for federal workloads; affects where agent state may live,unverified — category-level reference; specifics not re-verified this pass

@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "6ce4158e",
+ "git": "ae16af39",
  "chapters": [
   {
    "id": "top-trends",
@@ -1977,6 +1977,11 @@
      "level": 3,
      "text": "HBM supply: sold out, repriced, and now tied to TSMC logic wafers",
      "id": "hbm-supply-sold-out-repriced-and-now-tied-to-tsmc-logic-wafers"
+    },
+    {
+     "level": 3,
+     "text": "Could an NVIDIA contender get enough supply?",
+     "id": "could-an-nvidia-contender-get-enough-supply"
     },
     {
      "level": 3,

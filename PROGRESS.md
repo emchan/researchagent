@@ -4041,3 +4041,26 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   ch33:56 main +2 paywalled; TSMC IR PDF = blocked-class403). Gates:
   check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
   (references960, graph2,192 nodes); internal links0 dead.
+- 2027-01-01 — ch33 contender-supply section (user follow-up: "how much
+  competition for the lead node; could an NVIDIA contender get enough
+  supply"). Lead-node competition in three tiers: Apple anchor (>50% N2,
+  inelastic), AI-compute tier (N2 booked through2028 at78–104wk; AMD
+  ~12–15%, QCOM/MTK6–8% each, NVIDIA ~5–7% + Feynman reserve, Intel3–5%,
+  custom-silicon pool8–12%; N3100% util6 quarters; new3nm kick-offs
+  suspended to steer to2nm; CoWoS demand ~2× supply), tail at MPW/residual.
+  By2027 units: custom ASICs ~13.1M (TPU ~7.2M) vs NVIDIA ~9.5M GPUs
+  (ToAlpha — ASICs1.4× NVIDIA). Contender verdict by class: hyperscaler
+  ASICs YES-secured (Broadcom "secured supply" $115B2027/$230B2028 against
+  wafers+substrates+HBM; Google LTA through2031; Anthropic3.5GW+5GW TPU;
+  OpenAI Jalapeno1.3GW; HBM3E chips bypass HBM4 squeeze; NVIDIA HBM share
+ 55%→42–43%2027 with Google~31%, top3 ≈85% per Morgan Stanley37/36/12);
+  AMD YES-but-capped ($29–30B commitments = ~13× less than NVIDIA's $390B;
+  "wrestle packaging slots"; Samsung preferred HBM4 for MI455X); GPU
+  challenger at NVIDIA scale NO before2028 (four layers simultaneously:
+  wafers at78–104wk, CoWoS53–60% NVIDIA + pre-funded substrate/test chain,
+  HBM sold out with take-or-pay SCAs through2030, test4×; realistic paths =
+  node-behind N3P/N5, Intel EMIB-T, SRAM/wafer-scale HBM bypass, Samsung
+  second-source, or the2028+ capacity window).9 new refs (refs ch33:64 main
+  +3 paywalled; SemiAnalysis shortage note = subscription). Gates:
+  check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
+  (references969, graph2,201 nodes); internal links0 dead.

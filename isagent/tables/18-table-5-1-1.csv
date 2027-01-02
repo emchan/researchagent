@@ -1,4 +1,4 @@
-# Table 5.1.1: | section: ch05 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 5.1.1: | section: ch05 | generated_at: 2027-01-01 | git: ae16af39
 Extension,Status,Forms,Key instructions / notes
 Base (RV32I/RV64I),ratified,RV32I 38; RV64I 12,ADD/ADDI/ADDW/ADDIW/SLL/SRL/SRA/SLT/SLTU/AND/OR/XOR/...
 M (mul/div),ratified,13,MUL/MULH/MULHU/MULHSU/DIV/DIVU/REM/REMU

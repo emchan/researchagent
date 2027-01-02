@@ -1,4 +1,4 @@
-"# Ch 35 — How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress | section: frontier-lab-agent-containment | generated_at: 2027-01-01 | git: 6ce4158e"
+"# Ch 35 — How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress | section: frontier-lab-agent-containment | generated_at: 2027-01-01 | git: ae16af39"
 Boundary type,Used by,Why there
 "MicroVM (hardware virtualization, own guest kernel)","AWS AgentCore (Firecracker per session), Meta Muse (per-user VM), Anthropic cloud sessions, OpenAI internal training agents, Kata-on-Kubernetes deployments, E2B","Strongest boundary: escape needs guest-kernel and hypervisor break; session density still adequate (~125 ms Firecracker boot, <2s cold start in AgentCore)"
 Userspace kernel (gVisor Sentry),"Anthropic claude.ai code execution, Google GKE Sandbox option, Modal",Near-container density/startup with syscall interception in memory-safe Go; no guest kernel to patch; weaker than a VM if the Sentry itself is compromised (but Sentry runs under seccomp with a tiny host-syscall surface)

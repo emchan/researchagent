@@ -1,4 +1,4 @@
-"# Formal verification of AI code: vericoding benchmarks, proof synthesis, verified generation | section: deepdive-09-formal-verification-of-ai-code | generated_at: 2027-01-01 | git: 6ce4158e"
+"# Formal verification of AI code: vericoding benchmarks, proof synthesis, verified generation | section: deepdive-09-formal-verification-of-ai-code | generated_at: 2027-01-01 | git: ae16af39"
 #,Reference,Type,What it supports
 1,A benchmark for vericoding: formally verified program synthesis (2025) — https://arxiv.org/abs/2509.22908,arXiv,"12,504 specs; Dafny 82%/Verus 44%/Lean 27%"
 2,AutoVerus: Automated Proof Generation for Rust Code (2024) — https://arxiv.org/abs/2409.13082,arXiv,91.3% of 150 tasks proved

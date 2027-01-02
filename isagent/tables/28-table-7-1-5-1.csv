@@ -1,4 +1,4 @@
-# Table 7.1.5.1: | section: ch06 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 7.1.5.1: | section: ch06 | generated_at: 2027-01-01 | git: ae16af39
 Field,Bits,Meaning,Source (file + symbol/line)
 V9 32-bit,op[31:30]/op[31:22]/op[31:19]/op[31:13]/op[31:12] depending on form,"SPARC V9 uses mixed 8-bit/32-bit instruction formats: the top bits select the form (op field widths vary: 2, 10, 12, 19, 22 bits)",opcodes/sparc-opc.c:133 sparc_opcode_archs[] [verified]; include/opcode/sparc.h:38 struct pa_opcode [verified]; llvm/lib/Target/Sparc/SparcInstrFormats.td — [not-checked] line anchors; resolution path: read SparcInstrFormats.td format classes
 V8 (32-bit SPARC),legacy 8-bit opcode space,SPARC32 (V8) keeps the original 8-bit opcode + 13-bit operand fields,opcodes/sparc-opc.c (sparc_opcode_v8) — [not-checked]; resolution path: same file

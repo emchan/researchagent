@@ -1,4 +1,4 @@
-# References + Evidence Appendix | section: references | generated_at: 2027-01-01 | git: 6ce4158e
+# References + Evidence Appendix | section: references | generated_at: 2027-01-01 | git: ae16af39
 Tag,Definition,Usage rule in this report
 reported,"Explicitly stated in a named source (vendor doc, standard, government filing, trade press).","Used with a reference number below; vendor claims kept neutral, dated."
 estimate,"Inferred or numerically approximate; computed from other facts (e.g., bandwidth = lanes × rate × encoding).",Never presented as a vendor spec; arithmetic shown where possible.

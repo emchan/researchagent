@@ -1,4 +1,4 @@
-# Table 7.1.4.1: | section: ch06 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 7.1.4.1: | section: ch06 | generated_at: 2027-01-01 | git: ae16af39
 Field,Bits,Meaning,Source (file + symbol/line)
 Instruction space,fixed 32-bit; low 5 bits = instruction low (the 19-bit instruction space),"LoongArch encodes instructions in a 19-bit space indexed by the low 5 bits; the high bits select the instruction class (i-type, r-type, 2R, 3R, ...)",opcodes/loongarch-opc.c (table family above) [verified]; include/opcode/loongarch.h — [not-checked] line anchors; resolution path: read loongarch-opc.c table headers
 LSX/LASX vector,vector register field + major opcode,LSX/LASX add vector instructions using new major opcodes in the same 32-bit frame,opcodes/loongarch-opc.c (LSX rows); ch. 06 — [not-checked]; resolution path: grep LSX in loongarch-opc.c

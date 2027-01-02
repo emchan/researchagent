@@ -1,4 +1,4 @@
-# How LLM evolution evolves hardware | section: hardware-coevolution | generated_at: 2027-01-01 | git: 6ce4158e
+# How LLM evolution evolves hardware | section: hardware-coevolution | generated_at: 2027-01-01 | git: ae16af39
 Coupling,Quantified reading,Source (canonical home)
 Compute vs bandwidth vs fabric growth,peak server FLOPs ~3.0×/2yr vs DRAM bandwidth ~1.6×/2yr vs interconnect ~1.4×/2yr,"""AI and Memory Wall,"" arXiv:2403.14123 via disruptive topic 10"
 Memory-bound decode,A100 critical arithmetic intensity 156 FLOP/byte (312 TFLOP bf16 ÷ 2 TB/s HBM),arXiv:2405.08944 via disruptive topic 10

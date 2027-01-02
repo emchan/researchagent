@@ -1,4 +1,4 @@
-# Table 7.1.2.1: | section: ch06 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 7.1.2.1: | section: ch06 | generated_at: 2027-01-01 | git: ae16af39
 Field,Bits,Meaning,Source (file + symbol/line)
 Instruction formats,RR / RRR / RRRD / RXE / RSY / RSY-a / ...,"s390x uses named format classes: RR (register-register), RRR (three registers), RXE (extended 16-bit base+displacement), RSY (storage with 12-bit displacement), etc.; the format name is the key in the opcode table","opcodes/s390-opc.txt (format column, e.g. '5a a RX_RRRD'); opcodes/s390-mkopc.c generates s390-opc.c [verified]; llvm/lib/Target/SystemZ/SystemZInstrFormats.td:13 class InstSystemZ [verified]"
 Opcode field,primary opcode 8 bits (bits[31:24] of the first halfword),the first byte of the instruction is the primary opcode; remaining bytes are format-dependent operands/displacements,opcodes/s390-opc.txt; opcodes/s390-dis.c — [not-checked] line anchors; resolution path: read s390-dis.c decode tables

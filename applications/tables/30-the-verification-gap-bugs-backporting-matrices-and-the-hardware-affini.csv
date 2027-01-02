@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 6ce4158e"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: ae16af39"
 Workload,Character,Dominant bottleneck,Primary affinity,Secondary / notes
 Compilation and build matrix,"Many independent compile/link jobs across flags and releases; bursty, restartable",Single-thread compile and linker latency; parallel job count,High-clock CPU cores,Dense cores multiply throughput; memory bandwidth and storage help
 Test execution and backtest matrix,Thousands of short-lived VMs/containers across OS versions and hardware generations,"Core count, storage IOPS, snapshot restore, memory per sandbox",Dense many-core CPUs,Retained older-generation nodes for field-matching rows; fast local storage

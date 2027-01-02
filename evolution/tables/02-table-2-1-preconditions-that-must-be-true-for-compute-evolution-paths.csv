@@ -1,4 +1,4 @@
-# Table 2.1: Preconditions that must be true for compute evolution paths | section: chapter-2--compute-evolution-cpus-gpus-accelerators | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 2.1: Preconditions that must be true for compute evolution paths | section: chapter-2--compute-evolution-cpus-gpus-accelerators | generated_at: 2027-01-01 | git: ae16af39
 Path (from disruptive),Preconditions (what must be true),Status
 Continued accelerator scaling,Node yield + packaging economics hold; HBM supply grows; power envelope per rack rises ~2×/gen,announced
 Near-/in-memory compute,Memory vendors ship logic-in-DRAM or HBM-logic stacks; compilers expose it,speculative

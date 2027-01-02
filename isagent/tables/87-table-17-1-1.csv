@@ -1,4 +1,4 @@
-# Table 17.1.1: | section: ch17 | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 17.1.1: | section: ch17 | generated_at: 2027-01-01 | git: ae16af39
 Feature class,Present in,Unique to,Missing from,Cost of not having it,Compiler compensates?
 Matrix / tensor MAC,"x86 AMX, AArch64 SME/SVE2, RISC-V matrix TG [not-ratified], POWER MMA, NVIDIA PTX mma, AMD MFMA/WMMA, Intel DPAS","AMD CDNA5 block-scaled FP4/6/8 (V_WMMA_SCALE*); sparse 2:4 (NVIDIA, CDNA3+)",fp8 on x86 / SVE / RISC-V / POWER not-checked,quantized train/infer throughput; FP8/FP4 memory win,"partial — emulate MAC as outer-product/scalar loops, but at a fraction of the hardware rate; cannot add fp8/sparsity"
 Vector / SIMD,"x86 AVX-512, AArch64 SVE/SVE2, RISC-V V, POWER VSX/VMX",SVE scalable vectors + predication; AVX-512 mask registers,none fundamental (width varies),peak width; portability of vector code,yes — auto-vectorization + loop transforms recover width; predication vs masks is a codegen choice

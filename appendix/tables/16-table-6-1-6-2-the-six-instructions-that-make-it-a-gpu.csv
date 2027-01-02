@@ -1,4 +1,4 @@
-# Table 6.1: 6.2 The six instructions that make it a GPU | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 6ce4158e
+# Table 6.1: 6.2 The six instructions that make it a GPU | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: ae16af39
 Instruction,What it does,GPU analogue
 wspawn,activate a number of wavefronts at a given PC,launch a thread block / grid
 tmc,set the thread mask (which lanes of a wavefront are active),"warp/vote masks, __ballot"
