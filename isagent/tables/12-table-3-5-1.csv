@@ -1,4 +1,4 @@
-# Table 3.5.1: | section: ch03 | generated_at: 2027-01-01 | git: a80fea6d
+# Table 3.5.1: | section: ch03 | generated_at: 2027-01-01 | git: 91e8fbf9
 Component,x86-64,AArch64,RISC-V,POWER,s390x
 int8 dot product,VDPBUSD/VDPBSSD (AVX-512 VNNI); AMX TDPBSSD,SME FMOPA (int8)? / SDOT/UDOT (FEAT_DotProd),Zvkned? / matrix TG,MMA xvi8ger4,(vector)
 matrix tile,AMX TDPBSSD/TDPBF16PS,SME FMOPA/FMOPNT? (bf16/f16),"matrix TG (IME/VME/AME, not ratified)",MMA xvf16ger2,(vector)

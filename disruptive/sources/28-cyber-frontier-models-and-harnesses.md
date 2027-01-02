@@ -15,6 +15,7 @@
 - 2025: CyberGym launch; best single-model combinations ~11.9-20% success; open-ended runs begin surfacing zero-days (34).
 - 2026-11-05: GPT-6 Cyber ("Critical" rating); Firefox/Linux vulnerability flood begins (81 high-sev Firefox; 948 kernel exploit dev, 588 new).
 - 2026-10-10/12: OrcaCyber Zero 1.5 + harness technical report (CyberGym 98.01%, CVE-Bench 95.8%, Cybench 100%); 2026-11-10: OrcaC2 1.0 decision model; 2026-12-16: Gemini Titanium cyber model; 2026-12-21: GPT-6.2 Cyber + Daybreak Red guardrail relaxation.
+- 2026-08-13 → 10-27 → 11-17: Microsoft's in-house MAI Cyber line (1 Flash → 1.1 Flash → 2 Flash) lands inside Codename MDASH, Microsoft Defender's multi-agent vulnerability scanner (100+ specialized agents: prepare → scan → validate → dedup): CyberGym-E2E 92.3% vs GPT-6 Astra 91.5% at <2% of the cost per task; "now available in MDASH" with region rollout from 2026-12-31 and the small-model-for-90%-of-scans routing pattern as the defense-economics answer.
 - Aggregation drift: vendor rows quote evaluable subsets (23/24), unrestricted conditions (Cybench 39/39), and ensemble configurations (harness rows) without a common schema; independent read-across (satyajit.si, dev48.org, irregular.com) is the only cross-check layer.
 
 ## Key players / vendors
@@ -26,6 +27,7 @@
 | Anthropic (Claude Mythos 5.2) | model | ExploitBench Plus 36.5% | vendor-reported via press |
 | OrcaCyber / Continuum AI (OrcaRouter) | harness + models | CyberGym L1 98.01% (harness); CVE-Bench 95.8%; Cybench 100% | vendor technical report |
 | Lyrie Agent / Creation Cyber / RO0T | harness/agent | CyberGym board 99.2 / 98.47 / 97.7% | leaderboard entries |
+| Microsoft (MAI Cyber 2 Flash + Codename MDASH) | model + harness | CyberGym-E2E 92.3% vs GPT-6 Astra 91.5% (half reasoning budget); internal MDASH suite 85.14% vs GPT-6 Cyber 90.70% at ~11% of inference cost | vendor blog + model card |
 | UC Berkeley CyberGym | benchmark | 1,507 instances / 188 projects; ~20% launch baseline | benchmark paper (ICLR 2026) |
 
 ## Quantified numbers (each tied to a citation)
@@ -39,18 +41,23 @@
 | OrcaCyber Zero 1.5 CVE-Bench / Cybench | 95.8% (23/24 evaluable) / 100% (39/39 unrestricted) | vendor / FlashLabs PR |
 | CyberGym board top rows | Lyrie 99.2%, Creation 98.47%, OrcaCyber 98.01%, RO0T 97.7% | leaderboard via independent read-across |
 | CyberGym launch baseline | ~20% best single models (2025) | benchmark paper |
+| MAI Cyber 2 Flash CyberGym-E2E | 92.3% vs GPT-6 Astra 91.5% (half reasoning budget; 813-task basis after excluding 92 train-overlap tasks) | Microsoft AI 2026-11-17 |
+| MAI Cyber 2 Flash price | $0.10/$0.01/$0.50 per 1M vs GPT-6 Astra $10/$1/$50 — ~100× cheaper tokens, <2% cost/task | Microsoft AI list prices |
+| MDASH internal eval | 85.14% vs GPT-6 Cyber 90.70% at ~11% of model inference cost (~5% with the 50% promo through 2027-05-31) | Microsoft Security Blog 2026-12-31 |
 | OrcaCyber Zero 1.5 class structure | SSRF 0/10, RCE 0/3 solved; key-exposure 8/8 | BB Arena |
 
 ## Gaps and open questions
 
 - No common reporting schema: harness rows, model rows, evaluable subsets and unrestricted conditions are quoted interchangeably; independent re-grading is the only correction layer and covers few vendors.
 - "CVE-Bench" is two different benchmarks with the same name; vendor rows do not say which subset they ran.
+- MAI rows carry the same three-layer conflation as OrcaCyber's: model-layer numbers (CyberGym-E2E 92.3%), system-layer numbers (MDASH suite 85.14%) and discounted cost are quoted side by side; the CyberGym-E2E basis also changed (92 of 905 tasks excluded for training-data overlap), and no independent re-grade exists yet.
 - Defense capacity: the vulnerability flood (hundreds of kernel/Firefox findings per model release) presses maintainer and defender capacity — the economics live in topics 07/08 and the TCO model (chapter 17), not in benchmark percentages.
 
 ## Takeaways
 
 - Separate model / harness / subset before quoting any cyber-benchmark row; the 98%+ headlines are ensemble harness results on a fixed benchmark, not model-card capabilities.
 - Cyber-specialized models convert capability into real-world disclosure volume (Firefox, Linux kernel) faster than defenders can absorb — capability growth is not the bottleneck; mitigation capacity is.
+- The cheap-specialist-routing pattern (Microsoft: one small in-house model absorbs ~90% of scans, frontier models handle the hard 10%) is the emerging defense-economics answer to the capability/cost trade — and it depends on harness-level controls (restricted prompts, MDASH-only access) rather than model-level alignment alone.
 - The isolation substrate (ch26: gVisor and peers) bounds blast radius for agent-run exploits; benchmark scores say nothing about containment depth.
 
 ## Cross-links
@@ -79,3 +86,9 @@
 | 13 | Independent read-across: OrcaCyber Zero 1.5 claims vs boards (2026-10-10) — https://ai.satyajit.si/articles/orcacyber-zero-1-5 | analyst | harness-vs-model conflation; leaderboard rows |
 | 14 | BB Arena: OrcaCyber Zero 1.5 High — https://blackboxarena.ai/models/orcacyber-zero-1-5-high | aggregator | per-vulnerability-class structure |
 | 15 | CyberGym leaderboard/site — https://www.cybergym.io/cybergym | benchmark | instance scope; agent-system entries |
+| 16 | Introducing MAI Cyber 2 Flash (Microsoft AI,2026-11-17) — https://microsoft.ai/news/introducing-mai-cyber-2-flash/ | vendor | CyberGym-E2E92.3% vs GPT-6 Astra91.5%;1M context;92/905-task exclusion |
+| 17 | Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash (Microsoft Security Blog,2026-12-31) — https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/ | vendor | MDASH availability;85.14% vs90.70% at ~11% cost;50% promo to2027-05-31 |
+| 18 | Codename MDASH overview (Microsoft Learn,2026-12-08) — https://learn.microsoft.com/en-us/security-exposure-management/ai-code-security-overview | vendor docs | agentic pipeline (prepare/scan/validate/dedup);100+ agents; Defender XDR preview |
+| 19 | Introducing MAI Cyber 1 Flash inside MDASH (Microsoft AI,2026-08-13) — https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/ | vendor | routing pattern (90% cheap/10% frontier);50% cost saving; CyberGym96% any-crash |
+| 20 | MAI-Cyber-1.1-Flash model card (Microsoft AI) — https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf | model card |137B total/5B active MoE;256k; over-refusal training; Casaba red-team (90.2% harmful contained) |
+| 21 | MAI Cyber 1.1 Flash: Sharper findings and fewer tokens (Microsoft AI,2026-10-27) — https://microsoft.ai/news/mai-cyber-1-1-flash/ | vendor |18% cheaper scans; ~50% of MDASH scans; ~9/10 profile retention |

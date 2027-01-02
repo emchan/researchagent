@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: a80fea6d
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 91e8fbf9
 Interface,Projects,/dev Nodes,Key APIs
 NeuronCore,"tgi, transformers, diffusers",/dev/neuron*,"neuron, Neural Network Compiler, XLA delegate"
 neuron-cc,"transformers, diffusers",/dev/neuron*,"Compiler for Trainium, graph optimizations"

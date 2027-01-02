@@ -1,4 +1,4 @@
-"# AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon | section: deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding | generated_at: 2027-01-01 | git: a80fea6d"
+"# AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon | section: deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding | generated_at: 2027-01-01 | git: 91e8fbf9"
 #,Source,URL,Type
 1,A graph placement methodology for fast chip design (Nature 2021),https://www.nature.com/articles/s41586-021-03544-w,journal
 4,"Reevaluating Google's RL for IC Macro Placement (CACM, Madden & Markov)",https://dl.acm.org/doi/full/10.1145/3676845,journal

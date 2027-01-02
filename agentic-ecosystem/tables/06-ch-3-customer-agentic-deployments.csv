@@ -1,4 +1,4 @@
-# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: 91e8fbf9
 Deployment,Announced,Shipped,Measured (independent),What the evidence does not show
 OpenAI × AMD 6GW,reported 2025-10-06 announcement,reported Helios racks online through deployment partners from H2 2026; shipments began end Q3 2026,unverified none public,"Installed rack count vs commitment, utilization, training-vs-inference split, per-rack power actually drawn"
 Meta 6GW custom MI450,reported,unverified no independent shipping confirmation this pass,unverified,"Whether ""6GW"" is committed power, delivered silicon, or both; timeline per GW"

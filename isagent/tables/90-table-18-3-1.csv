@@ -1,4 +1,4 @@
-# Table 18.3.1: | section: ch19 | generated_at: 2027-01-01 | git: a80fea6d
+# Table 18.3.1: | section: ch19 | generated_at: 2027-01-01 | git: 91e8fbf9
 Feature (vendor names),What it buys containers
 "Virtualization + nested paging (Intel VT-x/EPT, AMD-Vi/NPT)","VM-based / sandboxed containers (Kata, gVisor KVM platform); EPT/NPT cut the memory-virtualization cost"
 "RDT: CAT (L3 cache allocation), MBA (memory bandwidth), CMT/MBM (monitoring)",per-container cache + bandwidth QoS — the noisy-neighbor fix; container density without cache thrash

@@ -1,4 +1,4 @@
-# Table 10.1.1.1: | section: ch09 | generated_at: 2027-01-01 | git: a80fea6d
+# Table 10.1.1.1: | section: ch09 | generated_at: 2027-01-01 | git: 91e8fbf9
 Field,Bits,Meaning,Source (file + symbol/line)
 SPIR-V,32-bit word stream: word0 = opcode[15:0] | operand-count[31:16],"SPIR-V is a container IR (word stream), not a machine ISA; LLVM's SPIRV target is MCTargetDesc-only (no Disassembler/)",llvm/lib/Target/SPIRV/MCTargetDesc/ [verified present]; word layout per SPIR-V spec (ch. 10 cites Khronos registry)
 Intel Xe / vISA,proprietary,Intel's Xe GPU machine ISA (vISA/DXGS) is documented only by vendor tools (IGC) — no open objdump/LLVM machine-code path,gap recorded honestly; ch. 09 already covers Intel Xe at documentation level

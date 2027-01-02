@@ -1,4 +1,4 @@
-# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 91e8fbf9
 Offering,Indicative price,Basis / caveat,Confidence
 Google Cloud TPU Ironwood,$12 / chip-hr on-demand (us-central1),List price; committed-use and regional prices differ; snapshot 2026-12-08,reported (mlq.ai; developers.googleblog.com)
 AWS Trainium3 instances,Not captured in this pass,Console pricing varies by commitment; check at purchase,unverified

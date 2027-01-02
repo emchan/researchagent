@@ -1,4 +1,4 @@
-# Ch 34 — gVisor vs the security benchmarks: containment is not capability | section: gvisor-isolation-vs-benchmarks | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 34 — gVisor vs the security benchmarks: containment is not capability | section: gvisor-isolation-vs-benchmarks | generated_at: 2027-01-01 | git: 91e8fbf9
 Benchmark,What it measures,Isolation assumption in the original harness,What gVisor adds on top,Failure mode if confused
 SEC-bench,PoC generation + vulnerability patching on real CVEs (sanitizer-verified),Docker containers per instance,"A syscall-interception layer under the container: escape from the app still lands in gVisor's userspace kernel first, not the host kernel",Treating a high PoC/patch score as evidence of safe-by-default execution
 CVE-Bench,"Exploitation of 40 critical web-app CVEs (DoS, file access, RCE, DB write, privesc, egress)",Sandbox framework around the vulnerable app,"Bounds the blast radius of ""outbound service"" and file-access objectives to the sandbox boundary","Reading ""the agent exploited 13% of CVEs"" as a safety verdict"

@@ -1,4 +1,4 @@
-"# Table 3.2: Topology → collective: who is cheap, who is ruinous | section: 3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe | generated_at: 2027-01-01 | git: a80fea6d"
+"# Table 3.2: Topology → collective: who is cheap, who is ruinous | section: 3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe | generated_at: 2027-01-01 | git: 91e8fbf9"
 Collective,On a torus,On a fat tree (rail-aligned),On dragonfly
 All-reduce / reduce-scatter + all-gather,native: ring order = dimension order; torus gives optimal ring-collective performance with no packet switches,"ring/tree channels pair GPUs by local index → same-rail, one leaf; double binary tree for O(log N) latency",works; SHARP has a dedicated QFT/dragonfly allocation algorithm
 All-gather,beats Clos at moderate scale (torus outperforms on AG in the topology-role study),PAT/Bruck gives logarithmic steps; NVLS multicast offload,group-local then global

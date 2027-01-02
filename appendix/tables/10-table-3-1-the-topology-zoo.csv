@@ -1,4 +1,4 @@
-# Table 3.1: The topology zoo | section: 3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe | generated_at: 2027-01-01 | git: a80fea6d
+# Table 3.1: The topology zoo | section: 3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe | generated_at: 2027-01-01 | git: 91e8fbf9
 Topology,Type,Routing,Diameter,Bisection scaling,Production examples
 Fat tree / Clos,indirect (switch-only switches exist),"ECMP, adaptive, DLB; lossless via PFC/ECN/DCQCN",O(log N) tiers,O(N) at 1:1,every GPU cloud; NVIDIA SuperPOD; Meta RoCE; Spectrum-X
 Rail-optimized fat tree,indirect + wiring discipline,"same, but NIC i of every server → rail i leaf",1 switch intra-rail,O(N) intra-rail,"DGX SuperPOD (H100/GB200/Rubin), HGX B300"

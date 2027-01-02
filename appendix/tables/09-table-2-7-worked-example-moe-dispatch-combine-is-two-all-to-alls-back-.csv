@@ -1,4 +1,4 @@
-# Table 2.7: Worked example: MoE dispatch/combine is two all-to-alls back to back | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: a80fea6d
+# Table 2.7: Worked example: MoE dispatch/combine is two all-to-alls back to back | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 91e8fbf9
 Origin ↓ / Dest →,0,1,2,3
 0,0,1 (a),1 (b),0
 1,1 (c),0,0,1 (d)

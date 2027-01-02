@@ -1,4 +1,4 @@
-# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 91e8fbf9
 Cloud / provider context,Customer,Reported outcome
 Self-controlled fleet (multi-vendor),JPMorgan Chase,400+ production AI use cases by early 2026 (Forbes/Councils); alternative count 450+ with ~$1.5B annual value (neuralfactory.ai); outside agents blocked from account access (CNBC 2026-10-13)
 JPMorgan payments network (Kinexys),Hyundai Card + JPMorgan,"Agentic-payments PoC: digitally signed AI agent mandate managing Euro liquidity; doctrine: ""enforceable controls, not prompts"""

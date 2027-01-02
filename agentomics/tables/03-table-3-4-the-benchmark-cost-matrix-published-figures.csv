@@ -1,4 +1,4 @@
-# Table 3.4: The benchmark cost matrix (published figures) | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-01 | git: a80fea6d
+# Table 3.4: The benchmark cost matrix (published figures) | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-01 | git: 91e8fbf9
 Benchmark,Published cost figure,Source (dated),Note
 "SWE-bench Verified (same agent, model varies)",US$0.059 – US$7.08 per resolved issue,"public cost audit, 2026 [5]",model tier dominates the spread
 "SWE-bench, 147k coding-agent runs",US$1.94 – US$12.57 per issue; unresolved runs absorb 58% (OpenHands) / 92% (SWE-agent) of spend,"SSRN study, 2026 [6]",the failure tax: most spend buys failures

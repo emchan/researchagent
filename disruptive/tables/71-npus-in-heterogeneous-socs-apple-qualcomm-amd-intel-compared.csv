@@ -1,4 +1,4 @@
-"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-01 | git: a80fea6d"
+"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-01 | git: 91e8fbf9"
 Vendor,NPU,TOPS (2026 client),Precision,Memory coupling,Stack
 Apple,"ANE (16-core, M4)",38,INT8/FP16,"unified UMA, no copies",Core ML (opaque)
 Qualcomm,Hexagon (X Elite / 8 Gen3),45 / 73,INT8 (+quant engines),integrated LPDDR5X,QNN / AI Engine Direct

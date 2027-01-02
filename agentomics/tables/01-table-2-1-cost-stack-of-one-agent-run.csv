@@ -1,4 +1,4 @@
-# Table 2.1: Cost stack of one agent run | section: agent-fleet-economics-what-a-running-agent-costs-beyond-tokens | generated_at: 2027-01-01 | git: a80fea6d
+# Table 2.1: Cost stack of one agent run | section: agent-fleet-economics-what-a-running-agent-costs-beyond-tokens | generated_at: 2027-01-01 | git: 91e8fbf9
 Layer,What it bills for,Typical magnitude,Who pays,Notes
 Tokens (input/output/cache),Model inference,See price source,Operator or customer,Cache read is 5-25× cheaper than fresh input; KV reuse is the first-order lever
 Sandbox / isolation,"gVisor/UML/Kata/Firecracker overhead, snapshot/restore",~0 CPU-idle cost per paused sandbox; syscall-heavy workloads see 1.2-3× syscall latency [not-checked],Operator,"Paused sandboxes are near-free storage; resumed sandboxes pay wake-up latency, not compute"

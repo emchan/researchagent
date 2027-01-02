@@ -1,4 +1,4 @@
-# Table 7.1: How to read this chapter | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-01 | git: a80fea6d
+# Table 7.1: How to read this chapter | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-01 | git: 91e8fbf9
 Path,Compute,Memory,Interconnect,Apps/agents,Ecosystem
 Quantization (FP8/FP4/INT8),Numerics in ISA/engines — V,KV capacity ×2–4 — V,—,Latency/cost wins — V,—
 RL post-training at scale,Rollout+train co-scheduling — A,Rollout KV residency — A,Rollout fan-out fabric — S,Reward/eval pipelines — A,—

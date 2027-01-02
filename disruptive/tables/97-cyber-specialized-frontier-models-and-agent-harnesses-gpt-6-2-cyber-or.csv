@@ -1,4 +1,4 @@
-"# Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics | section: deepdive-28-cyber-frontier-models-and-harnesses | generated_at: 2027-01-01 | git: a80fea6d"
+"# Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics | section: deepdive-28-cyber-frontier-models-and-harnesses | generated_at: 2027-01-01 | git: 91e8fbf9"
 Quantity,Value,Source
 GPT-6.2 Cyber ExploitBench Plus,82.7% (Chrome RCE),OpenAI / press 2026-12-21
 GPT-6.2 Cyber ExploitGym,78.3% → 75.4% with ASLR/canaries,OpenAI system card
@@ -7,4 +7,7 @@ OrcaCyber harness CyberGym L1,"98.01% (1,477/1,507); ~66 min, $3.32/task, 19.45M
 OrcaCyber Zero 1.5 CVE-Bench / Cybench,95.8% (23/24 evaluable) / 100% (39/39 unrestricted),vendor / FlashLabs PR
 CyberGym board top rows,"Lyrie 99.2%, Creation 98.47%, OrcaCyber 98.01%, RO0T 97.7%",leaderboard via independent read-across
 CyberGym launch baseline,~20% best single models (2025),benchmark paper
+MAI Cyber 2 Flash CyberGym-E2E,92.3% vs GPT-6 Astra 91.5% (half reasoning budget; 813-task basis after excluding 92 train-overlap tasks),Microsoft AI 2026-11-17
+MAI Cyber 2 Flash price,"$0.10/$0.01/$0.50 per 1M vs GPT-6 Astra $10/$1/$50 — ~100× cheaper tokens, <2% cost/task",Microsoft AI list prices
+MDASH internal eval,85.14% vs GPT-6 Cyber 90.70% at ~11% of model inference cost (~5% with the 50% promo through 2027-05-31),Microsoft Security Blog 2026-12-31
 OrcaCyber Zero 1.5 class structure,"SSRF 0/10, RCE 0/3 solved; key-exposure 8/8",BB Arena

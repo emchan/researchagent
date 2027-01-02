@@ -1,4 +1,4 @@
-# Table 7.1.3.1: | section: ch06 | generated_at: 2027-01-01 | git: a80fea6d
+# Table 7.1.3.1: | section: ch06 | generated_at: 2027-01-01 | git: 91e8fbf9
 Field,Bits,Meaning,Source (file + symbol/line)
 Base 32-bit,opcode[31:26] rs[25:21] rt[20:16] rd[15:11] ...,6-bit major opcode; R-type splits the remaining 26 bits into rs/rt/rd/funct/shamt fields,opcodes/mips-opc.c:445 mips_builtin_opcodes[] [verified]; opcodes/mips-formats.h operand macros [verified]; llvm/lib/Target/Mips/MipsInstrFormats.td — [not-checked] line anchors; resolution path: read MipsInstrFormats.td format classes
 nanoMIPS / microMIPS,16-bit compressed forms,nanoMIPS (Intel) and microMIPS (MIPS) add 16-bit compressed encodings alongside the 32-bit base,opcodes/mips-opc.c (compressed rows); ch. 06 — [not-checked]; resolution path: grep nanoMIPS in mips-opc.c

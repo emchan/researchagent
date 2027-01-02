@@ -1,4 +1,4 @@
-"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: a80fea6d"
+"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: 91e8fbf9"
 #,Reference,Type,What it supports
 1,PIM Is All You Need: A CXL-Enabled GPU-Free System for LLM Inference — https://arxiv.org/abs/2502.07578,arXiv,chapter-sourced
 2,Amplifying Effective CXL Memory Bandwidth for LLM Inference via Transparent Near-Data Processing — https://arxiv.org/abs/2509.03377,arXiv,chapter-sourced

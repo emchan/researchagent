@@ -1,4 +1,4 @@
-# Ch 27 — Vendor claims: a critical audit | section: ch-25-vendor-claims-a-critical-audit | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 27 — Vendor claims: a critical audit | section: ch-25-vendor-claims-a-critical-audit | generated_at: 2027-01-01 | git: 91e8fbf9
 Quantity,Working value,Basis
 Rubin rack inference throughput for capacity planning,estimate Use 3.6 EF FP4 only as a peak ceiling; plan capacity at 30–50% achieved MFU until bake-off results exist,estimate Writer planning arithmetic from reported peak spec and typical large-model serving MFU ranges; not measured
 MI455X sustained memory bandwidth,unverified Plan at the lower cited figure (19.6 TB/s) until AMD states sustained bandwidth officially,Conservative reading of the 23.3 vs 19.6 TB/s discrepancy (Ch 27 / Claim-by-claim audit table)

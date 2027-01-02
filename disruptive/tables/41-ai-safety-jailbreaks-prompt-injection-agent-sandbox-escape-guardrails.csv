@@ -1,4 +1,4 @@
-"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: a80fea6d"
+"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 91e8fbf9"
 #,Reference,Type,What it supports
 1,Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks (2024) — https://arxiv.org/abs/2404.02151,arXiv,Adaptive jailbreak defeats static alignment
 2,Prompt Injection attack against LLM-integrated Applications (2023) — https://arxiv.org/abs/2306.05499,arXiv,Application-layer injection exploit

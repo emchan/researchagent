@@ -1,4 +1,4 @@
-# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: a80fea6d
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: 91e8fbf9
 Quantity,Value,Source
 NVLink domain vs scale-out fabric,"~900 GB/s/GPU, 7–10× the IB/Ethernet scale-out",InferenceX v2 (2026-02)
 FoE all-to-all reduction,"Θ(min(k, r)); prefill −5.88×, TTFT −3.66×",arXiv:2605.06206

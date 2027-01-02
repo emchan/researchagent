@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: a80fea6d"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 91e8fbf9"
 System or benchmark,Venue / status,Dataset,Headline result,Key caveat
 PortGPT [1],IEEE S&P 2026; code and dataset public,"1,815 existing backport cases; 146 complex cases",89.15% on existing cases; 62.33% on complex cases; 9 merged kernel patches,Evaluation is patch-port success; not production assurance across hardware generations
 BackportBench [2],arXiv 2025; code and data public,"202 tasks: PyPI, Maven, npm; executable environments",Agentic methods beat traditional porting; language-dependent results,"Benchmark, not an assurance system"

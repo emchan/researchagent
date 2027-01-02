@@ -1,4 +1,4 @@
-"# Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models | section: deepdive-02-rl-post-training | generated_at: 2027-01-01 | git: a80fea6d"
+"# Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models | section: deepdive-02-rl-post-training | generated_at: 2027-01-01 | git: 91e8fbf9"
 Quantity,Value,Source
 InstructGPT 1.3B + RLHF vs 175B base,preferred by humans over 100x-larger base,arXiv:2203.02155
 GRPO vs PPO (math),matches PPO at lower memory (no critic),arXiv:2402.03300

@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 91e8fbf9
 Rank,Optimization point,Gain,Cost,Test of success
 1,"Memory bandwidth per dollar (channel population, DDR5/MRDIMM speed, NUMA locality)",Decode tokens/s per rack scales with aggregate bandwidth; the binding resource for decode-heavy families (Ch 18 anatomy table),DIMM cost + power per channel; dense E-core SKUs trade per-core speed for channels (Design E Intel vs AMD table),"Matched decode throughput (tokens/s) at equal rack power, same model + precision + batch, on both candidate hosts"
 2,"Sandbox density per watt (cores/RU, warm-pool hit rate)",Sessions per kW is the unit economics of agent platforms; Design E lands ~18–23 kW/rack air-cooled (estimate) vs 150 kW+ liquid classes,"NUMA contention, serviceability, burst headroom for task-shaped arrival spikes (Ch 18)","Concurrent sandbox sessions per kW at SLA (p95 resume latency bounded), measured over a 24 h burst profile"

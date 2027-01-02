@@ -1,4 +1,4 @@
-"# Quantum computing vs cryptography, and quantum's pull on traditional logic fabs | section: deepdive-29-quantum-crypto-and-fab-impact | generated_at: 2027-01-01 | git: a80fea6d"
+"# Quantum computing vs cryptography, and quantum's pull on traditional logic fabs | section: deepdive-29-quantum-crypto-and-fab-impact | generated_at: 2027-01-01 | git: 91e8fbf9"
 #,Reference,Type,What it supports
 1,"NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, Oct 27 2026) — https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",standards,deprecation/disallow dates; federal 2030/2031
 2,NIST: Report provides guidelines for transition to PQC (Oct 27 2026) — https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography,standards,EO 14412 acceleration; NSM-10 2035

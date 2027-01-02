@@ -1,4 +1,4 @@
-# Ch 13 — Rack architecture design | section: ch-11-rack-architecture-design | generated_at: 2027-01-01 | git: a80fea6d
+# Ch 13 — Rack architecture design | section: ch-11-rack-architecture-design | generated_at: 2027-01-01 | git: 91e8fbf9
 Dimension,GPU / accelerator rack,CPU sandbox rack
 Scale-up domain,NVLink6 260 TB/s per Rubin rack; Helios 1.4 PB/s scale-up (72 GPUs) reported,Usually none; socket-level coherence only (UPI/Infinity Fabric)
 Scale-out fabric,800G-class (CX9); collectives-sensitive; wants non-blocking leaf-spine reported,25–200G per node often sufficient; message-rate/jitter bound estimate

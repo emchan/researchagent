@@ -1,4 +1,4 @@
-# Deep-dive topics | section: deep-dive-topics | generated_at: 2027-01-01 | git: a80fea6d
+# Deep-dive topics | section: deep-dive-topics | generated_at: 2027-01-01 | git: 91e8fbf9
 Chapter,Reference rows,Census (≥10 bar)
 01-quantization,16,PASS (>=10)
 02-rl-post-training,19,PASS (>=10)
@@ -27,7 +27,7 @@ Chapter,Reference rows,Census (≥10 bar)
 25-security-bug-market-cpu-requirements,0,SHORTFALL recorded in 25-security-bug-market-cpu-requirements/PROGRESS.md
 26-gvisor-isolation-vs-agent-security-benchmarks,12,PASS (>=10)
 27-broadcom-marvell-custom-silicon,16,PASS (>=10)
-28-cyber-frontier-models-and-harnesses,15,PASS (>=10)
+28-cyber-frontier-models-and-harnesses,21,PASS (>=10)
 29-quantum-crypto-and-fab-impact,16,PASS (>=10)
 30-bis-remote-access-rule-china,15,PASS (>=10)
 31-epoch-capabilities-index,13,PASS (>=10)

@@ -1,4 +1,4 @@
-"# Key functions and their callers (Python, ast) | section: key-functions-and-their-callers-python-ast | generated_at: 2027-01-01 | git: a80fea6d"
+"# Key functions and their callers (Python, ast) | section: key-functions-and-their-callers-python-ast | generated_at: 2027-01-01 | git: 91e8fbf9"
 Repo,Callee (file:line),Backend,Callers (enclosing function @ file:line)
 sglang,get_device_capability @ sglang/python/sglang/multimodal_gen/runtime/platforms/cuda.py:623,cuda,get_device_info @ sglang/python/sglang/check_env.py:95; is_arch_support_pdl @ sglang/python/sglang/kernels/aot/python/sgl_kernel/utils.py:51; _device_supported @ sglang/python/sglang/kernels/cake_kernels/sampling.py:19; get_compile_arch @ sglang/python/sglang/kernels/jit/utils/arch.py:118
 sglang,get_device_capability @ sglang/python/sglang/multimodal_gen/runtime/platforms/cuda.py:930,cuda,get_device_info @ sglang/python/sglang/check_env.py:95; is_arch_support_pdl @ sglang/python/sglang/kernels/aot/python/sgl_kernel/utils.py:51; _device_supported @ sglang/python/sglang/kernels/cake_kernels/sampling.py:19; get_compile_arch @ sglang/python/sglang/kernels/jit/utils/arch.py:118

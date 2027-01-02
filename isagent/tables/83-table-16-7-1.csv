@@ -1,4 +1,4 @@
-# Table 16.7.1: | section: ch15 | generated_at: 2027-01-01 | git: a80fea6d
+# Table 16.7.1: | section: ch15 | generated_at: 2027-01-01 | git: 91e8fbf9
 Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
 DPAS / DPASW (Xe dot-product accumulate),— see detailed docs,Intel vISA note,Ch. 9
 LSC load/store cache ops (Xe),— see detailed docs,Intel vISA note,Ch. 9

@@ -1,4 +1,4 @@
-"# Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics | section: deepdive-28-cyber-frontier-models-and-harnesses | generated_at: 2027-01-01 | git: a80fea6d"
+"# Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics | section: deepdive-28-cyber-frontier-models-and-harnesses | generated_at: 2027-01-01 | git: 91e8fbf9"
 #,Reference,Type,What it supports
 1,OpenAI: Introducing GPT-6.2 Cyber (2026-12-21) — https://openai.com/index/introducing-gpt-6-2-cyber,vendor,"model positioning, Daybreak Red, appliance chain"
 2,GPT-6.2 Cyber system card (2026-12-21) — https://deploymentsafety.openai.com/gpt-6-2-cyber,vendor,ExploitGym/ScanBench/ExploitBench rows
@@ -15,3 +15,9 @@
 13,Independent read-across: OrcaCyber Zero 1.5 claims vs boards (2026-10-10) — https://ai.satyajit.si/articles/orcacyber-zero-1-5,analyst,harness-vs-model conflation; leaderboard rows
 14,BB Arena: OrcaCyber Zero 1.5 High — https://blackboxarena.ai/models/orcacyber-zero-1-5-high,aggregator,per-vulnerability-class structure
 15,CyberGym leaderboard/site — https://www.cybergym.io/cybergym,benchmark,instance scope; agent-system entries
+16,"Introducing MAI Cyber 2 Flash (Microsoft AI,2026-11-17) — https://microsoft.ai/news/introducing-mai-cyber-2-flash/",vendor,CyberGym-E2E92.3% vs GPT-6 Astra91.5%;1M context;92/905-task exclusion
+17,"Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash (Microsoft Security Blog,2026-12-31) — https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",vendor,MDASH availability;85.14% vs90.70% at ~11% cost;50% promo to2027-05-31
+18,"Codename MDASH overview (Microsoft Learn,2026-12-08) — https://learn.microsoft.com/en-us/security-exposure-management/ai-code-security-overview",vendor docs,agentic pipeline (prepare/scan/validate/dedup);100+ agents; Defender XDR preview
+19,"Introducing MAI Cyber 1 Flash inside MDASH (Microsoft AI,2026-08-13) — https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/",vendor,routing pattern (90% cheap/10% frontier);50% cost saving; CyberGym96% any-crash
+20,MAI-Cyber-1.1-Flash model card (Microsoft AI) — https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf,model card,137B total/5B active MoE;256k; over-refusal training; Casaba red-team (90.2% harmful contained)
+21,"MAI Cyber 1.1 Flash: Sharper findings and fewer tokens (Microsoft AI,2026-10-27) — https://microsoft.ai/news/mai-cyber-1-1-flash/",vendor,18% cheaper scans; ~50% of MDASH scans; ~9/10 profile retention

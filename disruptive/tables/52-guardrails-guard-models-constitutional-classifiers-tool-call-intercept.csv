@@ -1,4 +1,4 @@
-"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-01 | git: a80fea6d"
+"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-01 | git: 91e8fbf9"
 Quantity,Value,Source
 Constitutional Classifiers jailbreak,86% → <5%,arXiv:2501.18837
 Constitutional Classifiers overhead,"0.38% refusals, 23.7% inference",arXiv:2501.18837
